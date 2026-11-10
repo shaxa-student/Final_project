@@ -1,0 +1,42 @@
+{
+  "scope": "General parser/call-path fixes; no model-weight, threshold, hash, family-name, package-name or domain detection changes.",
+  "source_freeze_sha256": "c3ef5dcf7bbd11b67b31308e2de254994a73d1cdafbd1064ecf344e9d1d882af",
+  "effective_freeze_file_mtime_utc": "2026-10-21T06:23:21.331611+00:00",
+  "freeze_metadata_note": "created_at in the source manifest is inherited from the original baseline; effective final freeze time is recorded here. Source hashes were checked before and will be checked after both final runs.",
+  "excluded_preliminary_fresh_hashes": [
+    "0b75a8de0acd2f86806c794fd29437c6676dad026f68225f0431a4f4d8b43e43",
+    "1c32dcfc1eac9b34b181da2e3f7d7048df3910b022181e7ef07f1a32e9bb9557",
+    "2fedbe67d11b51a8a21ebc202caf00fb771e4c4be6dde24387b73d95ea2d9237",
+    "63cb0e4e97a02de706c68c44b4bda211b037a5c21176fadf12e1cea88d25f1a0",
+    "b4822eeb71c83e4aab5ddfecfb58459e5c5e10d382a2364da1c42621f58e119b"
+  ],
+  "preliminary_run_note": "Preliminary runs superseded after a synthetic incoming-branch negative test exposed provenance leakage; all preliminary fresh hashes excluded regardless of outcome. Original baseline remains unchanged.",
+  "validation": {
+    "backend_tests": 192,
+    "typecheck": "7 changed analysis modules passed",
+    "ui_ports": [
+      3000,
+      3001
+    ],
+    "ui_widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "additional_benign_controls": 5,
+    "additional_benign_high_risk_alerts": 0
+  },
+  "runtime_note": "First workflow attempt shared CPU with the static batches and had an AI timeout. The final workflow retry starts after static batches completed. Neither is a controlled performance comparison.",
+  "static_detector_archive": {
+    "path": "var/android-generalization-20261021/frozen-static-detector.zip",
+    "sha256": "6ba69080aba5f9124929157ceca1b2f9c91c52d976049177acbf2d326dac771c"
+  },
+  "completed_static_results": {
+    "regression_combined": "29/30",
+    "regression_signature_independent": "25/30",
+    "fresh_combined": "24/40",
+    "fresh_signature_independent": "23/40"
+  }
+}

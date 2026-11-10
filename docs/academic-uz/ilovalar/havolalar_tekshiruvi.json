@@ -1,0 +1,380 @@
+[
+  {
+    "id": "lamda",
+    "url": "https://huggingface.co/datasets/IQSeC-Lab/LAMDA",
+    "checked_at_utc": "2026-10-23T07:42:46.781792+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://huggingface.co/datasets/IQSeC-Lab/LAMDA",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "lamdapaper",
+    "url": "https://arxiv.org/abs/2505.18551",
+    "checked_at_utc": "2026-10-23T07:42:46.783027+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/2505.18551",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "extractor",
+    "url": "https://github.com/IQSeC-Lab/LAMDA/tree/7728bfafcd5539a286b5f8c47b6f1e3b2d1f4249/code/dataset_preparation/drebin-feature-extractor",
+    "checked_at_utc": "2026-10-23T07:42:46.783847+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/IQSeC-Lab/LAMDA/tree/7728bfafcd5539a286b5f8c47b6f1e3b2d1f4249/code/dataset_preparation/drebin-feature-extractor",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "drebin",
+    "url": "https://www.ndss-symposium.org/ndss2014/ndss-2014-programme/drebin-effective-and-explainable-detection-android-malware-your-pocket/",
+    "checked_at_utc": "2026-10-23T07:42:46.784552+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://www.ndss-symposium.org/ndss2014/ndss-2014-programme/drebin-effective-and-explainable-detection-android-malware-your-pocket/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "id": "pscout",
+    "url": "https://security.csl.toronto.edu/blog/wp-publications/auccs2012/",
+    "checked_at_utc": "2026-10-23T07:42:46.785176+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://security.csl.toronto.edu/blog/wp-publications/auccs2012/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "id": "lightgbmpaper",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html",
+    "checked_at_utc": "2026-10-23T07:42:46.785866+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "lightgbm",
+    "url": "https://lightgbm.readthedocs.io/en/stable/",
+    "checked_at_utc": "2026-10-23T07:42:46.786292+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://lightgbm.readthedocs.io/en/stable/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "maleval",
+    "url": "https://huggingface.co/datasets/Xinzxr/MalEval",
+    "checked_at_utc": "2026-10-23T07:42:46.786666+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://huggingface.co/datasets/Xinzxr/MalEval",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "malevalrepo",
+    "url": "https://github.com/ZhengXR930/MalEval",
+    "checked_at_utc": "2026-10-23T07:42:47.220587+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/ZhengXR930/MalEval",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "ashish",
+    "url": "https://github.com/ashishb/android-malware/tree/3097faef00fb38afaf4bb90e25167907047ec607",
+    "checked_at_utc": "2026-10-23T07:42:47.235484+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/ashishb/android-malware/tree/3097faef00fb38afaf4bb90e25167907047ec607",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "fdroid",
+    "url": "https://f-droid.org/en/packages/",
+    "checked_at_utc": "2026-10-23T07:42:47.285756+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://f-droid.org/en/packages/",
+    "content_type": "text/html"
+  },
+  {
+    "id": "fossify",
+    "url": "https://github.com/FossifyOrg",
+    "checked_at_utc": "2026-10-23T07:42:47.361181+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/FossifyOrg",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "secuso",
+    "url": "https://github.com/SecUSo/privacy-friendly-qr-scanner",
+    "checked_at_utc": "2026-10-23T07:42:47.373390+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/SecUSo/privacy-friendly-qr-scanner",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "qwen",
+    "url": "https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c",
+    "checked_at_utc": "2026-10-23T07:42:47.782698+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "lora",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "checked_at_utc": "2026-10-23T07:42:47.918237+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/2106.09685",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "peft",
+    "url": "https://huggingface.co/docs/peft/package_reference/lora",
+    "checked_at_utc": "2026-10-23T07:42:47.991302+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://huggingface.co/docs/peft/package_reference/lora",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "llamacpp",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/1ba568c5ad5c6c718984bd2bf4e7c71485b706f9/convert_lora_to_gguf.py",
+    "checked_at_utc": "2026-10-23T07:42:48.207958+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/ggml-org/llama.cpp/blob/1ba568c5ad5c6c718984bd2bf4e7c71485b706f9/convert_lora_to_gguf.py",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "ollama",
+    "url": "https://github.com/ollama/ollama/blob/v0.40.5/server/create.go",
+    "checked_at_utc": "2026-10-23T07:42:48.297849+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/ollama/ollama/blob/v0.40.5/server/create.go",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "androguard",
+    "url": "https://github.com/androguard/androguard",
+    "checked_at_utc": "2026-10-23T07:42:48.311754+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/androguard/androguard",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "quark",
+    "url": "https://quark-engine.readthedocs.io/en/latest/",
+    "checked_at_utc": "2026-10-23T07:42:48.328448+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://quark-engine.readthedocs.io/en/latest/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "quarkrules",
+    "url": "https://github.com/quark-engine/quark-rules/tree/80c902f420cf0b7d70ef9e41a9095e445171d01e",
+    "checked_at_utc": "2026-10-23T07:42:48.356158+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/ev-flow/quark-rules/tree/80c902f420cf0b7d70ef9e41a9095e445171d01e",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "flowdroid",
+    "url": "https://github.com/secure-software-engineering/FlowDroid",
+    "checked_at_utc": "2026-10-23T07:42:48.399183+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/secure-software-engineering/FlowDroid",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "ghidra",
+    "url": "https://github.com/NationalSecurityAgency/ghidra",
+    "checked_at_utc": "2026-10-23T07:42:48.444930+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/NationalSecurityAgency/ghidra",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "apkid",
+    "url": "https://github.com/rednaga/APKiD",
+    "checked_at_utc": "2026-10-23T07:42:48.498827+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/rednaga/APKiD",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "frida",
+    "url": "https://frida.re/docs/android/",
+    "checked_at_utc": "2026-10-23T07:42:48.756574+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://frida.re/docs/android/",
+    "content_type": "text/html"
+  },
+  {
+    "id": "android",
+    "url": "https://developer.android.com/studio/run/emulator-commandline",
+    "checked_at_utc": "2026-10-23T07:42:49.246331+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://developer.android.com/studio/run/emulator-commandline",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "snapshot",
+    "url": "https://developer.android.com/studio/run/emulator-snapshots",
+    "checked_at_utc": "2026-10-23T07:42:49.264022+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://developer.android.com/studio/run/emulator-snapshots",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "clamav",
+    "url": "https://docs.clamav.net/",
+    "checked_at_utc": "2026-10-23T07:42:49.313872+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://docs.clamav.net/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "yarax",
+    "url": "https://virustotal.github.io/yara-x/",
+    "checked_at_utc": "2026-10-23T07:42:49.340739+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://virustotal.github.io/yara-x/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "yararules",
+    "url": "https://github.com/Yara-Rules/rules/tree/0f93570194a80d2f2032869055808b0ddcdfb360/deprecated/Android",
+    "checked_at_utc": "2026-10-23T07:42:49.348263+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://github.com/Yara-Rules/rules/tree/0f93570194a80d2f2032869055808b0ddcdfb360/deprecated/Android",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "vt",
+    "url": "https://docs.virustotal.com/reference/file-info",
+    "checked_at_utc": "2026-10-23T07:42:49.356162+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://docs.virustotal.com/reference/file-info",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "bazaar",
+    "url": "https://bazaar.abuse.ch/api/",
+    "checked_at_utc": "2026-10-23T07:42:49.387153+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://bazaar.abuse.ch/api/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "id": "circl",
+    "url": "https://circl.lu/services/hashlookup/",
+    "checked_at_utc": "2026-10-23T07:42:49.777286+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://circl.lu/services/hashlookup/",
+    "content_type": "text/html"
+  },
+  {
+    "id": "fastapi",
+    "url": "https://fastapi.tiangolo.com/",
+    "checked_at_utc": "2026-10-23T07:42:49.879548+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://fastapi.tiangolo.com/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "next",
+    "url": "https://nextjs.org/docs",
+    "checked_at_utc": "2026-10-23T07:42:49.924979+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://nextjs.org/docs",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "celery",
+    "url": "https://docs.celeryq.dev/en/stable/",
+    "checked_at_utc": "2026-10-23T07:42:49.949692+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://docs.celeryq.dev/en/stable/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "postgres",
+    "url": "https://www.postgresql.org/docs/",
+    "checked_at_utc": "2026-10-23T07:42:50.059885+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://www.postgresql.org/docs/",
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "id": "weasy",
+    "url": "https://doc.courtbouillon.org/weasyprint/stable/",
+    "checked_at_utc": "2026-10-23T07:42:50.236725+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://doc.courtbouillon.org/weasyprint/stable/",
+    "content_type": "text/html"
+  },
+  {
+    "id": "docker",
+    "url": "https://docs.docker.com/engine/security/",
+    "checked_at_utc": "2026-10-23T07:42:50.271259+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://docs.docker.com/engine/security/",
+    "content_type": "text/html"
+  },
+  {
+    "id": "zazdi",
+    "url": "https://www.sonicwall.com/it-it/blog/the-android-zazdi-botnet-uses-fcm-to-communicate-with-its-infected-bots",
+    "checked_at_utc": "2026-10-23T07:42:50.302092+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://www.sonicwall.com/it-it/blog/the-android-zazdi-botnet-uses-fcm-to-communicate-with-its-infected-bots",
+    "content_type": "text/html"
+  },
+  {
+    "id": "simplocker",
+    "url": "https://www.welivesecurity.com/2014/06/25/simplocker-new-variants/",
+    "checked_at_utc": "2026-10-23T07:42:50.378175+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://www.welivesecurity.com/2014/06/25/simplocker-new-variants/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "id": "tesseract",
+    "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury",
+    "checked_at_utc": "2026-10-23T07:42:50.421959+00:00",
+    "scope": "bibliographic metadata only; no APK download",
+    "status": 200,
+    "final_url": "https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury",
+    "content_type": "text/html; charset=utf-8"
+  }
+]

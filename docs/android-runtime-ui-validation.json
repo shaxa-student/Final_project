@@ -1,0 +1,25 @@
+{
+  "task_id": "976eaeb1-d7bf-4946-9b76-661e8a0c5704",
+  "sample_id": "99f6a085-86f5-4894-9191-8d842b5f4854",
+  "status": "completed",
+  "coverage_warnings": [],
+  "containment": {
+    "network": "none",
+    "fresh_userdata": true,
+    "apk_executed_only_in_guest": true,
+    "container_network": "none",
+    "read_only_root": true,
+    "capabilities_dropped": "ALL",
+    "guest_discarded": true
+  },
+  "browser_errors": [],
+  "automatic_ai_status": "completed",
+  "new_runtime_report_id": "e18a88ef-fe04-5883-95f7-5cf94d4e8ae8",
+  "report_download": "/home/arcanum/Downloads/AegisRE-Android-control-final.pdf",
+  "progress": {
+    "active": false,
+    "percent": 100,
+    "phase": "Complete",
+    "detail": "Review findings and coverage below"
+  }
+}

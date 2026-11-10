@@ -1,0 +1,356 @@
+{
+  "schema": "android-detection-fix-validation-v1",
+  "recorded_at": "2026-10-21T05:20:15.916443+00:00",
+  "original_failure": "docs/android-real-malware-benchmark.json",
+  "apk": {
+    "sha256": "4593635ba742e49a64293338a383f482f0f1925871157b5c4b1222e79909e838",
+    "size_bytes": 7213477
+  },
+  "fixes": [
+    "Bounded exact call paths and explicit AsyncTask callbacks correlate clipboard/password input to a shared HTTP request, with structured push handling. No family/hash/domain/package signature or model threshold change.",
+    "Persisted URL evidence and application/correlated methods reach the AI; unrelated SDK source/sink pairings cannot become an eligible lead.",
+    "Native library observation moved from caller-sensitive System.loadLibrary to Runtime.loadLibrary0 to preserve the caller-selected ClassLoader; WebView crash exposed by real execution.",
+    "UI exercise timeout is handled locally; ActivityManager stop completion and stale PID retries precede attachment, with explicitly limited late-attach fallback.",
+    "Automatic AI runs after runtime completion/failure; progress advances from runtime 85 to AI 90 to report 95."
+  ],
+  "validation": {
+    "backend_tests_passed": 176,
+    "lint": "passed",
+    "typing": "39 source files passed",
+    "renamed_and_sdk_namespace_paths": "unit tests passed",
+    "benign_new_behavior_alerts": 0,
+    "benign_controls": 5,
+    "caution": "Small development regression; not an independent detection-rate or false-positive estimate."
+  },
+  "controls": [
+    {
+      "family": "xHelper",
+      "label": "malware",
+      "sha256": "9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be",
+      "seconds": 2.43,
+      "coverage_warnings": [],
+      "new_finding_ids": []
+    },
+    {
+      "family": "zazdi_botnet",
+      "label": "malware",
+      "sha256": "aba17776b98b8660b50d2a4ef9aa0a79e17f22a47a76b7658b3981f7bddeadd6",
+      "seconds": 20.54,
+      "coverage_warnings": [
+        "Asset text inspection size limit: res/raw/game_of_throne.mp4"
+      ],
+      "new_finding_ids": [
+        "android.push_clipboard_credential_upload"
+      ]
+    },
+    {
+      "family": "xbot",
+      "label": "malware",
+      "sha256": "1264c25d67d41f52102573d3c528bcddda42129df5052881f7e98b4a90f61f23",
+      "seconds": 4.93,
+      "coverage_warnings": [],
+      "new_finding_ids": []
+    },
+    {
+      "family": "FossifyOrg/Calculator",
+      "label": "benign",
+      "sha256": "7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed",
+      "seconds": 12.16,
+      "coverage_warnings": [
+        "Embedded native strings inspected; native code is not decompiled: 4"
+      ],
+      "new_finding_ids": []
+    },
+    {
+      "family": "FossifyOrg/Notes",
+      "label": "benign",
+      "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
+      "seconds": 12.91,
+      "coverage_warnings": [
+        "Embedded native strings inspected; native code is not decompiled: 4"
+      ],
+      "new_finding_ids": []
+    },
+    {
+      "family": "FossifyOrg/Voice-Recorder",
+      "label": "benign",
+      "sha256": "ee8d6f2121a432181ff0108808c9813883f5065facb944343d3bfde32e770d25",
+      "seconds": 12.96,
+      "coverage_warnings": [
+        "Embedded native strings inspected; native code is not decompiled: 8"
+      ],
+      "new_finding_ids": []
+    },
+    {
+      "family": "SECUSO/privacy-friendly-qr-scanner",
+      "label": "benign",
+      "sha256": "f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d",
+      "seconds": 21.49,
+      "coverage_warnings": [],
+      "new_finding_ids": []
+    },
+    {
+      "family": "Arcticons-Team/Arcticons",
+      "label": "benign",
+      "sha256": "d5aec9fa1e02718743c216193006bfa0ba71a6ade74504d06e046a66b29ed4b8",
+      "seconds": 10.32,
+      "coverage_warnings": [
+        "Android string/method/indicator inspection budget reached",
+        "Asset text inspection size limit: assets/appfilter.xml",
+        "Asset text inspection size limit: assets/icon_config.xml",
+        "Learned classification used incomplete DEX inspection; hidden code remains unassessed"
+      ],
+      "new_finding_ids": []
+    }
+  ],
+  "deployment": "Docker web localhost:3001; same backend changes deployed to native localhost:3000; shared isolated sandbox image",
+  "sample_id": "f363e29a-e5fd-478d-bfc2-0f0d0c0675d0",
+  "analysis_id": "135850a4-eab3-4861-964e-ffd98e5e7310",
+  "runtime_id": "ea6abbe0-c61e-5177-a605-f61b2633a01c",
+  "ai_id": "d6a10843-7aae-53e2-b2c8-6b47c3da667a",
+  "report_id": "bb1c6ad2-ce50-5d18-a00f-68d97c44df10",
+  "timing": {
+    "origin": "Client upload action",
+    "upload_ack_seconds": 0.558,
+    "static_completed_observed_seconds": 91.516,
+    "runtime_completed_observed_seconds": 271.471,
+    "final_report_seconds": 573.374,
+    "pdf_downloaded_seconds": 574.519,
+    "poll_interval_seconds": 2,
+    "note": "Single warm-host run, not a controlled performance benchmark. Original failure used native deployment and server-side timing origin; final run uses Docker and client upload timing. An earlier diagnostic review overlapped the early static stages, and an image build ran during runtime; this is an observed wall-clock time under load, not an isolated performance comparison."
+  },
+  "detection": {
+    "score": 75,
+    "level": "High",
+    "decision": "quarantine",
+    "score_evidence": {
+      "score": 75,
+      "verdict": "suspicious",
+      "contributions": [
+        {
+          "feature": "Independent static correlation",
+          "points": 75,
+          "location": "Clipboard and credential collection reach a shared HTTP request in a push-enabled app"
+        }
+      ],
+      "heuristic_score": 75,
+      "antivirus_detected": false,
+      "reputation_detected": false,
+      "learned_detected": false,
+      "limitations": [
+        "Deterministic triage score, not a probability. No detection does not establish safety.",
+        "The limited validation corpus does not establish population-wide detection accuracy."
+      ],
+      "formula_version": "6-android-learned"
+    }
+  },
+  "runtime": {
+    "status": "completed",
+    "info": {
+      "guest": "Android API 28 / x86_64",
+      "api_level": 28,
+      "duration_seconds": 146,
+      "phases": [
+        {
+          "name": "baseline_ui",
+          "duration_seconds": 45
+        },
+        {
+          "name": "instrumented_accelerated",
+          "duration_seconds": 90,
+          "status": "partial"
+        }
+      ],
+      "launch": "  bash arg: -p\n  bash arg: com.mobistartapp.windows7launcher\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\nEvents injected: 1\n## Network stats: elapsed time=7ms (0ms mobile, 0ms wifi, 7ms not connected)\n",
+      "launch_succeeded": true,
+      "install": "Performing Streamed Install\nSuccess\n"
+    },
+    "instrumentation_status": "partial",
+    "instrumentation_seconds": 90,
+    "event_types": {
+      "observer_start_retry": 1,
+      "hook_installed": 12,
+      "observer_ready": 1,
+      "delay_intervention": 20,
+      "scheduled_delay": 214,
+      "url": 18,
+      "native_load": 2,
+      "decrypted_bytes": 39,
+      "dex_load": 1,
+      "observer_detached": 1
+    },
+    "payload_count": 8,
+    "warnings": [
+      "Runtime payload count/byte budget reached",
+      "Target restarted during stop/spawn; attached after normal launch. Startup behavior before attachment was missed.",
+      "UI exercise reached its 30-second deadline; API observation continued"
+    ],
+    "instrumentation_warnings": [
+      "Runtime payload count/byte budget reached",
+      "Target restarted during stop/spawn; attached after normal launch. Startup behavior before attachment was missed.",
+      "UI exercise reached its 30-second deadline; API observation continued"
+    ],
+    "network_egress": "blocked"
+  },
+  "ai": {
+    "assessment": "suspicious",
+    "model": "qwen3:4b",
+    "usage": {
+      "model": "qwen3:4b",
+      "total_duration": 299220281993,
+      "prompt_eval_count": 4767,
+      "eval_count": 400
+    },
+    "review_status": "completed",
+    "hypotheses": [
+      {
+        "category": "collection_upload",
+        "reasoning": "Clipboard and credential collection methods share a path to a shared HTTP request in a push-enabled app. This suggests potential credential harvesting and exfiltration.",
+        "benign_alternative": "Legitimate remote management tools may use similar patterns for user data collection.",
+        "verification": "Check if the HTTP request uses a secure connection and if the data is validated before transmission.",
+        "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+      },
+      {
+        "category": "command_execution",
+        "reasoning": "Method `a([Ljava/lang/Void;)Ljava/lang/Void;` uses `ProcessBuilder` to execute shell commands, indicating command execution capability.",
+        "benign_alternative": "Application may use this for legitimate system tasks like debugging.",
+        "verification": "Inspect the command arguments and environment to determine if they are malicious.",
+        "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+      },
+      {
+        "category": "dynamic_payload",
+        "reasoning": "Dynamic loading of a JAR file from the cache suggests potential for malicious payload delivery.",
+        "benign_alternative": "Application may load resources for functionality like game assets.",
+        "verification": "Analyze the JAR file contents to confirm if it contains malicious code.",
+        "evidence_boundary": "A selected API call was observed in the instrumented app process. Completion, effects and malicious intent remain unproven."
+      }
+    ],
+    "caution": "Citations and minimum evidence types are validated; generated prose is not independently verified. Control paths are not argument-level taint; consent, transmission and malicious intent remain unproven."
+  },
+  "report": {
+    "pages": 18,
+    "checksums": {
+      "pdf": "cb6425690a21c4421f339f194b6aa2f18a21a708eb152563091594ac8663c270",
+      "html": "2f096257c8aed71833f5470ddb15518762ce09c1e9a97903416aefcd114d3286",
+      "json": "b10ef557f9d2117a81ce8093556ca4268f7f82fedb5d99f6afd1859c722b03b4"
+    },
+    "sample_hash_verified": true,
+    "runtime_ai_binding_verified": true,
+    "download_pdf": "/home/arcanum/Downloads/AegisRE-Zazdi-fixed-20261021.pdf",
+    "browser_errors": []
+  },
+  "intermediate_attempt_1": {
+    "path": "var/android-fix-20261021/native-run",
+    "final_report_seconds": 358.825,
+    "score": 75,
+    "instrumentation": "failed: ActivityManager stop/spawn race; preserved, not counted as successful runtime validation"
+  },
+  "intermediate_attempt_2": {
+    "path": "var/android-fix-20261021/compose-final-run",
+    "score": 75,
+    "instrumentation": "failed: launcher restarted during stop; preserved, not counted as successful runtime validation"
+  },
+  "intermediate_attempt_3": {
+    "path": "var/android-fix-20261021/native-recovery-run",
+    "score": 75,
+    "instrumentation": "partial: hooks installed, observed 11 seconds before WebView crashed; incorrect System.loadLibrary wrapper replaced with Runtime.loadLibrary0"
+  },
+  "ai_context": {
+    "atom_kinds": {
+      "runtime_coverage": 1,
+      "runtime_payload": 3,
+      "timing_intervention": 2,
+      "runtime_api": 3,
+      "behavior_correlation": 1,
+      "url_reference": 2,
+      "manifest": 1,
+      "method": 1
+    },
+    "method_scopes": {
+      "application": 1
+    },
+    "url_references": [
+      "http://www.mobistartapp.com/fcm_server_php/fcm_users_inventory_register.php",
+      "http://www.mobistartapp.com/fcm_server_php/fcm_users_sms_register.php"
+    ],
+    "eligible_leads": [
+      {
+        "lead_id": "collection_upload@r10",
+        "category": "collection_upload",
+        "atom_ids": [
+          "r10"
+        ]
+      },
+      {
+        "lead_id": "dynamic_payload@r9",
+        "category": "dynamic_payload",
+        "atom_ids": [
+          "r9"
+        ]
+      },
+      {
+        "lead_id": "command_execution@r14",
+        "category": "command_execution",
+        "atom_ids": [
+          "r14"
+        ]
+      },
+      {
+        "lead_id": "runtime_payload@r2",
+        "category": "runtime_payload",
+        "atom_ids": [
+          "r2"
+        ]
+      },
+      {
+        "lead_id": "runtime_payload@r3",
+        "category": "runtime_payload",
+        "atom_ids": [
+          "r3"
+        ]
+      }
+    ]
+  },
+  "source_hashes": {
+    "services/analysis/android_paths.py": "bfd1a58edb6ed3508f222b2cf398484472161af344e9e59ada548d1c1ddd4e63",
+    "services/analysis/android.py": "c1b034a160e3e232cefe175c3910ba301e394b1e460aff33d47ad160f5e47d3a",
+    "services/analysis/concealment.py": "1230e6d6830654fb63501988bba72d3f2b6ec9e96b9ed4b9511f972da7f34f7b",
+    "services/analysis/reverse.py": "1c1c44c7636d150b3fff1a7e0d04c642d1ce608c999cb513ef3a74b6f4dba76b",
+    "services/ai/reverse.py": "306cd542d98428abbce1c1cc326d6337c4e7a1ed75869d3a0684b8b0614a9baf",
+    "services/ai/automatic.py": "7fcbe8367b9845b90da1cbfa6447ad45a267fa0ffa4b9b99c97af43bd865fe3e",
+    "services/analysis/briefing.py": "f9d46fc57618de6bc9edef78e9e178fc14def10484672b2397c09f662df48ca0",
+    "services/sandbox/instrumentation.py": "4462ce6839083335b1ae7d348b7fcb0d2496b4b8f0b46a9f73cfaeb4de3e6fdf",
+    "services/sandbox/android_guest.py": "74eaa3dcc11a06c26ec13dbecb8d812efd22b864ae32b5416e321876c2472f42",
+    "services/worker/tasks.py": "52ba0f93ada1fc250c47f0088d4fee996545eb13860a6bfb6f4eb85ac048b1ae",
+    "infra/instrumentation/agent.js": "32fc91326d014682533b69f46d475976d6a53bb9332172cd872689183255511f"
+  },
+  "native_loader_reference": "https://android.googlesource.com/platform/libcore/+/android-9.0.0_r1/ojluni/src/main/java/java/lang/System.java",
+  "runtime_image_used": "sha256:5dec380b2e9b01b7d9187743bbb8d40d7361b46d35f90d566ab4d553fa7900d1",
+  "artifacts": "var/android-fix-20261021/verified-run",
+  "limits": [
+    "Developed using the failed sample; this is a regression fix, not an unseen-sample benchmark.",
+    "No 90-98% accuracy or universal bypass resistance claim.",
+    "Short isolated observation, selected Java hooks, no live C2, incomplete native/reflection/shared-storage taint and unexecuted behavior coverage.",
+    "Five benign controls are a small check; Arcticons retains a DEX inspection budget limitation.",
+    "Production Qwen3:4b weights unchanged; prior fine-tuned candidate remains unpromoted."
+  ],
+  "release_health": {
+    "http://localhost:3000": {
+      "health": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "sandbox_available": true,
+      "reputation_available": true
+    },
+    "http://localhost:3001": {
+      "health": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "sandbox_available": true,
+      "reputation_available": true
+    }
+  },
+  "release_validation_note": "Production sandbox tag is pinned to the exact image used by the verified run; rebuilt image retained separately as build-20261021. Native and Compose health and authenticated connector checks passed after deployment."
+}

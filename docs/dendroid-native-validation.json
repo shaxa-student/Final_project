@@ -1,0 +1,220 @@
+[
+  {
+    "source": {
+      "file": "com.parental.control.v4-dexguarded.apk",
+      "sha256": "0b8ba0c6cebe5695639bf1b282b52f126dba733f3c204e37615a3ba5f7dd6fe8",
+      "size": 833648,
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/Dendroid/com.parental.control.v4-dexguarded.apk",
+      "git_blob": "9e7aaad266da1ed0b040c61df4dc182cf1bdcbbc",
+      "commit": "3097faef00fb38afaf4bb90e25167907047ec607",
+      "sample_id": "076e38f4-19b0-4fa2-9f2a-3b343b28522a"
+    },
+    "analysis_id": "13db19ef-95ac-4850-93f1-0d4a40a5007d",
+    "report_id": "f91d58b4-0614-546f-9c3c-725aa93a7865",
+    "pipeline_and_download_passed": true,
+    "malware_triage_score": 100,
+    "risk_level": "High",
+    "antivirus": {
+      "status": "detected",
+      "detections": [
+        "Andr.Malware.Agent-5805657-0"
+      ],
+      "engine_version": "ClamAV 1.4.6/28158/Mon Oct 19 11:26:01 2026",
+      "databases": [
+        {
+          "file": "bytecode.cvd",
+          "header": "ClamAV-VDB:11 Sep 2025 08-29 -0400:339:80:90:8bdb03f60b90cfc4c8d500543233de96:ow+EI2l1J6dXNMseMugc4ZK0cdbnUyDZY7x/Or+pIuzjIaYmWBt6MflLRusmT+y2dQamP0RjLrSAHjeU8DwyuWmTIkoTo1wrY1B3ZEUDC/Ta5vpv0cxYy4MPgMkeNovlXmEKCWX4m3orZS+3VJ/9J9grZ2rxcJubE9RAU5CXmEg:nrandolp:1757593759",
+          "bytes": 281702,
+          "published_at": "2025-09-11T12:29:19+00:00",
+          "version": "339"
+        },
+        {
+          "file": "daily.cvd",
+          "header": "ClamAV-VDB:19 Oct 2026 06-26 +0000:28158:355765:90:eecd75a7790dd3331d489f31f5aea9b5:S1jPQuoaVFHf26gAMqjOW6Ne9m0QxAL6PrehobX7o6u+/TZsiayrkeou6p+7J+dqFMSkGrUA5aoHZipsx2IDVHT1ia83yRBBL5vQIVYs+AHspd1cKZjGj80T/+fD0CnPrRFrcBalirA5wCy/kf3UmP2zcSyopFB4gn0/oKVspWc:svc.clamav-publisher:1792391161",
+          "bytes": 23442608,
+          "published_at": "2026-10-19T06:26:01+00:00",
+          "version": "28158"
+        },
+        {
+          "file": "main.cvd",
+          "header": "ClamAV-VDB:16 Dec 2025 23-18 +0000:63:3287027:90:9c353a6b32555186a45a61c6441f38c0:gI9w3cezaElJbedEoiykyQeX1f6j9Xbs3a+cf9U/kH5QScGMe2mRz1K2JlYOrqfBuOUMbiKmvkVvAquOsMeDp/ejLVDx5WulC6klZVhLOfBHda29OjaLZwEGR9GPIHDr0mXriv7pivuMH60/loxpASIJHLOszyj95pxVK+EaTCh:tomjudge:1765927102",
+          "bytes": 89072577,
+          "published_at": "2025-12-16T23:18:22+00:00",
+          "version": "63"
+        }
+      ],
+      "signature_freshness": "current",
+      "signature_age_hours": 8.72,
+      "coverage_warnings": [],
+      "uninspected": [],
+      "limits_hit": [],
+      "limitations": [
+        "Signature detection is an engine assertion, not observed execution. No match does not establish safety."
+      ]
+    },
+    "independent_score_without_antivirus_or_yara": {
+      "score": 70,
+      "verdict": "suspicious",
+      "contributions": [
+        {
+          "feature": "Independent static correlation",
+          "points": 70,
+          "location": "Background service combines message access, recording, SMS sending and network control"
+        }
+      ],
+      "heuristic_score": 70,
+      "antivirus_detected": false,
+      "limitations": [
+        "Deterministic triage score, not a probability. No detection does not establish safety.",
+        "No malicious benchmark calibration has been performed."
+      ],
+      "formula_version": "4-android"
+    },
+    "android": {
+      "package": "com.parental.control.v4",
+      "security_score": 0,
+      "finding_count": 0,
+      "findings": [],
+      "url_count": 0,
+      "indicator_count": 0,
+      "dex_count": 1,
+      "permission_count": 19,
+      "evidence_id": "58eccfc2-6867-5b38-b400-261d83c8c61b"
+    },
+    "capabilities": [
+      "Location access",
+      "Network requests",
+      "Microphone recording",
+      "SMS sending"
+    ],
+    "android_coverage_warnings": [
+      "Non-namespaced manifest attributes recovered; Android runtime interpretation requires verification: enabled, exported, minSdkVersion, name, permission, targetSdkVersion"
+    ],
+    "url_count": 0,
+    "url_source_locations_present": true,
+    "ai_status": "completed",
+    "ai_assessment": {
+      "verdict": "likely_malicious",
+      "title": "Likely malicious",
+      "text": "ClamAV detected Andr.Malware.Agent-5805657-0. Keep this file quarantined; this is a local antivirus signature result. The Android VM installed com.parental.control.v4 and observed it for 45 seconds. It recorded 34 log events and 3 DNS names. Internet access was blocked; guest traffic alone does not confirm C2 or attribute a destination to the app. Coverage gaps: Android reported a service startup failure; background behavior may not have run. Android reported a runtime DEX checksum mismatch; protected code may not have loaded fully. Independent static analysis flagged: Background service combines message access, recording, SMS sending and network control. This finding does not rely on antivirus signatures; execution and intent remain unconfirmed.",
+      "evidence_ids": [
+        "75b51c7b-428c-586a-8da0-09aa76172a92",
+        "sandbox:63dcc5f7-d96b-4041-ad31-a0b0b462807e",
+        "56db61dd-ab1e-5838-8424-7b7d1af3d9cf"
+      ],
+      "basis": "AI judgment from verified Android static and isolated VM observations."
+    },
+    "download": "/home/arcanum/Downloads/AegisRE-Dendroid-dexguarded-native.pdf",
+    "pdf_pages": 5,
+    "browser_errors": [],
+    "scope": "Static analysis of real Dendroid specimens. No APK execution, no endpoint contact. Pipeline success is separate from detection coverage."
+  },
+  {
+    "source": {
+      "file": "com.parental.control.v4.apk",
+      "sha256": "099a57328de9335c524f44514e225d50731c808145221affdd684d8b4dad5a1d",
+      "size": 942846,
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/Dendroid/com.parental.control.v4.apk",
+      "git_blob": "5d097971cec27ae9edcde00d9c1fb023fa95bb27",
+      "commit": "3097faef00fb38afaf4bb90e25167907047ec607",
+      "sample_id": "5e106ac3-28e2-4404-af51-d9fe7e40663a"
+    },
+    "analysis_id": "bd3b72a8-8e0f-4608-9731-d514f24ab2c7",
+    "report_id": "a5a54ace-56e5-519d-8ec3-11d45c9555f2",
+    "pipeline_and_download_passed": true,
+    "malware_triage_score": 100,
+    "risk_level": "High",
+    "antivirus": {
+      "status": "detected",
+      "detections": [
+        "Andr.Malware.Agent-1534052"
+      ],
+      "engine_version": "ClamAV 1.4.6/28158/Mon Oct 19 11:26:01 2026",
+      "databases": [
+        {
+          "file": "bytecode.cvd",
+          "header": "ClamAV-VDB:11 Sep 2025 08-29 -0400:339:80:90:8bdb03f60b90cfc4c8d500543233de96:ow+EI2l1J6dXNMseMugc4ZK0cdbnUyDZY7x/Or+pIuzjIaYmWBt6MflLRusmT+y2dQamP0RjLrSAHjeU8DwyuWmTIkoTo1wrY1B3ZEUDC/Ta5vpv0cxYy4MPgMkeNovlXmEKCWX4m3orZS+3VJ/9J9grZ2rxcJubE9RAU5CXmEg:nrandolp:1757593759",
+          "bytes": 281702,
+          "published_at": "2025-09-11T12:29:19+00:00",
+          "version": "339"
+        },
+        {
+          "file": "daily.cvd",
+          "header": "ClamAV-VDB:19 Oct 2026 06-26 +0000:28158:355765:90:eecd75a7790dd3331d489f31f5aea9b5:S1jPQuoaVFHf26gAMqjOW6Ne9m0QxAL6PrehobX7o6u+/TZsiayrkeou6p+7J+dqFMSkGrUA5aoHZipsx2IDVHT1ia83yRBBL5vQIVYs+AHspd1cKZjGj80T/+fD0CnPrRFrcBalirA5wCy/kf3UmP2zcSyopFB4gn0/oKVspWc:svc.clamav-publisher:1792391161",
+          "bytes": 23442608,
+          "published_at": "2026-10-19T06:26:01+00:00",
+          "version": "28158"
+        },
+        {
+          "file": "main.cvd",
+          "header": "ClamAV-VDB:16 Dec 2025 23-18 +0000:63:3287027:90:9c353a6b32555186a45a61c6441f38c0:gI9w3cezaElJbedEoiykyQeX1f6j9Xbs3a+cf9U/kH5QScGMe2mRz1K2JlYOrqfBuOUMbiKmvkVvAquOsMeDp/ejLVDx5WulC6klZVhLOfBHda29OjaLZwEGR9GPIHDr0mXriv7pivuMH60/loxpASIJHLOszyj95pxVK+EaTCh:tomjudge:1765927102",
+          "bytes": 89072577,
+          "published_at": "2025-12-16T23:18:22+00:00",
+          "version": "63"
+        }
+      ],
+      "signature_freshness": "current",
+      "signature_age_hours": 8.72,
+      "coverage_warnings": [],
+      "uninspected": [],
+      "limits_hit": [],
+      "limitations": [
+        "Signature detection is an engine assertion, not observed execution. No match does not establish safety."
+      ]
+    },
+    "independent_score_without_antivirus_or_yara": {
+      "score": 70,
+      "verdict": "suspicious",
+      "contributions": [
+        {
+          "feature": "Independent static correlation",
+          "points": 70,
+          "location": "Background service combines message access, recording, SMS sending and network control"
+        }
+      ],
+      "heuristic_score": 70,
+      "antivirus_detected": false,
+      "limitations": [
+        "Deterministic triage score, not a probability. No detection does not establish safety.",
+        "No malicious benchmark calibration has been performed."
+      ],
+      "formula_version": "4-android"
+    },
+    "android": {
+      "package": "com.parental.control.v4",
+      "security_score": 0,
+      "finding_count": 0,
+      "findings": [],
+      "url_count": 1,
+      "indicator_count": 2,
+      "dex_count": 1,
+      "permission_count": 19,
+      "evidence_id": "54b532c9-e382-5295-97f7-c06627f87d77"
+    },
+    "capabilities": [
+      "Network requests",
+      "Location access",
+      "Microphone recording",
+      "SMS sending"
+    ],
+    "android_coverage_warnings": [],
+    "url_count": 1,
+    "url_source_locations_present": true,
+    "ai_status": "completed",
+    "ai_assessment": {
+      "verdict": "likely_malicious",
+      "title": "Likely malicious",
+      "text": "ClamAV detected Andr.Malware.Agent-1534052. Keep this file quarantined; this is a local antivirus signature result. The Android VM installed com.parental.control.v4 and observed it for 45 seconds. It recorded 12 log events and 3 DNS names. Internet access was blocked; guest traffic alone does not confirm C2 or attribute a destination to the app. Independent static analysis flagged: Background service combines message access, recording, SMS sending and network control. This finding does not rely on antivirus signatures; execution and intent remain unconfirmed.",
+      "evidence_ids": [
+        "5abe0b65-62b6-5262-9869-e1dfb28b9077",
+        "sandbox:c5570ad3-ed6a-4186-bd2c-d2d61cebd853",
+        "45f19051-2ff4-52b1-afa1-bc947c1fbf53"
+      ],
+      "basis": "AI judgment from verified Android static and isolated VM observations."
+    },
+    "download": "/home/arcanum/Downloads/AegisRE-Dendroid-standard-native.pdf",
+    "pdf_pages": 5,
+    "browser_errors": [],
+    "scope": "Static analysis of real Dendroid specimens. No APK execution, no endpoint contact. Pipeline success is separate from detection coverage."
+  }
+]

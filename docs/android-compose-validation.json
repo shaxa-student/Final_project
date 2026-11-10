@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "sample_id": "6761066a-abde-405a-94ab-8e284f600ff0",
+  "analysis_id": "fe459960-23d9-42f8-853a-49c889851821",
+  "report_id": "77eb4d1f-fb4f-5df5-a50c-355b835367b0",
+  "expected_dex_urls": 57,
+  "app_urls": 57,
+  "matched_urls": 57,
+  "security_findings": 7,
+  "security_review_priority": 25,
+  "malware_triage_score": 0,
+  "ai_status": "completed",
+  "pdf_pages": 10,
+  "download": "/home/arcanum/Downloads/AegisRE-InsecureBankv2-Android-compose.pdf",
+  "phases": [
+    "0% Identifying file",
+    "7% Checking for malware",
+    "15% Inspecting Android code",
+    "29% Checking indicators",
+    "36% Matching threat rules",
+    "85% AI analysis",
+    "95% Preparing report",
+    "100% Complete"
+  ],
+  "browser_errors": [],
+  "android_coverage_warnings": []
+}

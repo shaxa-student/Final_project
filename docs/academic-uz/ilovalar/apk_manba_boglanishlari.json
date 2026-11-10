@@ -1,0 +1,3377 @@
+{
+  "15cc0cbff54e6c3bf28757169822f5b8644cd2014d487d8a041656591a8e31cf": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "29d5ae51c5cabe51968e6262dcdb3e6818e1caf09a2f48834f711d591150b704": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "2cc778ce3ce04522355723134f76c45a817809a8dd7a24ab4799e9e66a15fe47": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "385c81d1af846554afa39a0b75758f65040c8c354591652a76778ecc12bca9b8": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3cd08f6f3ad851fe18e6ea21adcb56fcece94eadc1a0824621008cd0f9a247a3": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "4567aa98c94a1610e9cf4f771f26218b58e3e79a4717e1939683dbb22ea05567": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "5145d1b937477ff41adffa14b501e612462a88e52572959b4d08f776e2ffcb0f": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "54f189d22a37ee01b13117ddd89e4d0966a405f11dd1b92ba7e735e1f8295012": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "6a93678c545a9aecb5d63dbd621e7d27ce257ea8be3af038d0532f142b86b41d": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "6e26ded3048a9621a3b3a782685702726c0ee374526ba70862cc551ff2a8c98e": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "749e943ad7442daed061c744dd6eba1b48ac61c6db4307a28795d3005f46c3de": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "81c398d1f469c4f2df4bf8c05ebbdeeb65baedfb7d0efa64056ff07f8d7ac3b9": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8247331aa848804a041f9d9689f385b001e223d748de6c7d9fcf497263e61322": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "982450618a63144f35a788e21449028df9d897ac175e4749d8865631fb2c6a1b": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "a5c70d323e7352038a7061becefc152d08d0da03e3ac90dc1868c22749d64238": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "aa0714b56e793aa45c2d568d231dcaddeb6b3131c381ac936fbb2730d940a297": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "c0a9c178365717c64655cbe55dc050c0bd16f9cabd60689b1862524e850a97c0": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "cb0fa9cca44b0d28397bd86776fa76665d63a530bf0dbee1ff476a5c82104add": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "d12facddd49b92ffddba52ef9773f6af7bceadafbc499fce165d492bd42c1bd6": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "d3d6c82b5bd099d727d0444e8e4d02095526010362d0f79953d4686e0804e889": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "d49a12f63ddfa2ed1d9a0af2f679ffd545476d2f9ef678d1de5929c39ebc0aa9": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "d88db6926a79adbc00722168aceaceeb2043b071e2ca1566254d3d77da98205d": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "db8727272e6532fd77053ce1f0ef1ed390ec950dce150a20b9da6c19aa78d804": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "e7eafe7a8babee51e1663bb8e401aea981aa0838287bd84cb0d39d082027112f": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "f8d1d172bb56f77bc32db1ffc61229246c5391c2a82438bd63957b1b0a3081a0": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/apk-holdout/benign-manifest.json",
+      "urls": [
+        "https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://github.com/FossifyOrg/Calculator/releases/download/1.4.0/calculator-10-foss-release.apk",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/apk-holdout/benign-manifest.json",
+      "urls": [
+        "https://github.com/FossifyOrg/Calculator/releases/download/1.4.0/calculator-10-foss-release.apk"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "d5aec9fa1e02718743c216193006bfa0ba71a6ade74504d06e046a66b29ed4b8": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://github.com/Arcticons-Team/Arcticons/releases/download/15.3.2/Arcticons-15.3.2-dayNight-release.apk",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/apk-holdout/benign-manifest.json",
+      "urls": [
+        "https://github.com/Arcticons-Team/Arcticons/releases/download/15.3.2/Arcticons-15.3.2-dayNight-release.apk"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "ee8d6f2121a432181ff0108808c9813883f5065facb944343d3bfde32e770d25": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://github.com/FossifyOrg/Voice-Recorder/releases/download/1.7.3/voicerecorder-20-foss-release.apk",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/apk-holdout/benign-manifest.json",
+      "urls": [
+        "https://github.com/FossifyOrg/Voice-Recorder/releases/download/1.7.3/voicerecorder-20-foss-release.apk"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://github.com/SecUSo/privacy-friendly-qr-scanner/releases/download/v4.6.19/pfa-qr-scanner-release-v4.6.19.apk",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/apk-holdout/benign-manifest.json",
+      "urls": [
+        "https://github.com/SecUSo/privacy-friendly-qr-scanner/releases/download/v4.6.19/pfa-qr-scanner-release-v4.6.19.apk"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "ab8f655b3f3a4a9dacace69cfea4d062fe115f7910c33f14802b589e17bd8b37": [
+    {
+      "manifest": "var/android-recall-20261021/functional-benign/manifest.json",
+      "urls": [
+        "https://f-droid.org/repo/org.kde.kdeconnect_tp_13600.apk",
+        "https://f-droid.org/en/packages/org.kde.kdeconnect_tp/",
+        "https://f-droid.org/repo/"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "af81e85e0e5442cf22d9669f43ecc42e39737389cff8fe91fd0ef58dab59703d": [
+    {
+      "manifest": "var/android-recall-20261021/functional-benign/manifest.json",
+      "urls": [
+        "https://f-droid.org/repo/org.fossify.messages_25.apk",
+        "https://f-droid.org/en/packages/org.fossify.messages/",
+        "https://f-droid.org/repo/"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "a9be897603ebba8b188d8a80ef61f0fc54162d45045ec3a2834a648426c0ad90": [
+    {
+      "manifest": "var/android-recall-20261021/functional-benign/manifest.json",
+      "urls": [
+        "https://f-droid.org/repo/eu.faircode.email_2338.apk",
+        "https://f-droid.org/en/packages/eu.faircode.email/",
+        "https://f-droid.org/repo/"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "985f5181d48bb6bafd54083a048b391271e0ab28385881cc41294fb01a222762": [
+    {
+      "manifest": "var/android-recall-20261021/functional-benign/manifest.json",
+      "urls": [
+        "https://f-droid.org/repo/org.fdroid.fdroid_1023052.apk",
+        "https://f-droid.org/en/packages/org.fdroid.fdroid/",
+        "https://f-droid.org/repo/"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec": [
+    {
+      "manifest": "var/android-recall-20261021/functional-benign/manifest.json",
+      "urls": [
+        "https://f-droid.org/repo/com.termux_1002.apk",
+        "https://f-droid.org/en/packages/com.termux/",
+        "https://f-droid.org/repo/"
+      ],
+      "source_revision": ""
+    }
+  ],
+  "000f9f1ce27a57be4db1a0700e680bf36871e2237f18416fe442de0084fa063b": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.whizlabs.com/blog/godless-android-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.whizlabs.com/blog/godless-android-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "00e82927b20d2db5bdfc6bff77f6841d0e59af80adce3f86f90277669159e5f3": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/19/f/mobile-cyberespionage-campaign-bouncing-golf-affects-middle-east.html#",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/19/f/mobile-cyberespionage-campaign-bouncing-golf-affects-middle-east.html#",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0114edb7dbc86bf3e2fe70589749b1dd4bf06ec87fabd85a83e28e4c45569a24": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Rootstv/rootstv_node.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Rootstv/rootstv_node.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0166ef39488005c7f6f232a93b3329c644a374bcf862b0255796caca3e20f6aa": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://blog.lookout.com/commercial-surveillanceware-operators-latest-to-take-advantage-of-covid-19",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://blog.lookout.com/commercial-surveillanceware-operators-latest-to-take-advantage-of-covid-19",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "05b704341befef5c358c7ac99bda808fe2df3e7df67f3d2a11caa40040caf2dd": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/k/toast-overlay-weaponized-install-android-malware-single-attack-chain.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/k/toast-overlay-weaponized-install-android-malware-single-attack-chain.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0ac1a48c7b3d17afb258be9f0fcb03720129d9939f7fbac741dbb6042012045a": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://research.checkpoint.com/2020/lucys-back-ransomware-goes-mobile/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://research.checkpoint.com/2020/lucys-back-ransomware-goes-mobile/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0c4b08bec1251b1ebc715a7ef1a712cdcb4d37ce0093d88f7fa73b0e05bf7b0e": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/19/l/mobile-cyberespionage-campaign-distributed-through-callerspy-mounts-initial-phase-of-a-targeted-attack.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/19/l/mobile-cyberespionage-campaign-distributed-through-callerspy-mounts-initial-phase-of-a-targeted-attack.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0ea026ba05dc81043cf407e6d9da27ed432d9e45e7e2efdd74e6e837bd6948bb": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/h/ghostclicker-adware-is-a-phantomlike-android-click-fraud.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/h/ghostclicker-adware-is-a-phantomlike-android-click-fraud.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "126547985987c3ecb1321a3a565d8565b64d437fd28418a6ba4bbc3220f684d2": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/06/17/malware-google-permissions-2fa-bypass/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/06/17/malware-google-permissions-2fa-bypass/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "12b1bb4f6fcaab8868e9bf22956013ae1d86cfbb195ce90fee77cc3ae6d22948": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2015/09/22/android-trojan-drops-in-despite-googles-bouncer/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2015/09/22/android-trojan-drops-in-despite-googles-bouncer/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "16c497c382492c0132d581a4ece0ef0ab6c8ba7b265a9d7b0f6d47d9871d5e06": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_gb/research/17/g/slocker-mobile-ransomware-starts-mimicking-wannacry.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_gb/research/17/g/slocker-mobile-ransomware-starts-mimicking-wannacry.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "1902424d09c9ddce312c84d166353199c5e6da97918b61616ec38431bdaa1359": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/lokibot_the_first_hybrid_android_malware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/lokibot_the_first_hybrid_android_malware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "199859a2929af5431df4a4760f93c83472dc21ea0b9e33d9e45439052de44ab3": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.cybereason.com/blog/eventbot-a-new-mobile-banking-trojan-is-born",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.cybereason.com/blog/eventbot-a-new-mobile-banking-trojan-is-born",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "286cbb181204e3c67151766d3c4d969c13ef10350c57ebd71e8bb02423d15609": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.fortinet.com/blog/threat-research/android-locker-malware-uses-google-cloud-messaging-service",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.fortinet.com/blog/threat-research/android-locker-malware-uses-google-cloud-messaging-service",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "299b3a90f96b3fc1a4e3eb29be44cb325bd6750228a9342773ce973849507d12": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/leakerlocker-mobile-ransomware-acts-without-encryption/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/leakerlocker-mobile-ransomware-acts-without-encryption/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "2add88505e9050a1c9e5887a9d9b52be30068cc14bba002f40be15e0be307630": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://securelist.com/ghimob-tetrade-threat-mobile-devices/99228/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://securelist.com/ghimob-tetrade-threat-mobile-devices/99228/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "2d7c660b4899bcf4e2efd1473d30af3e0859d003a3b3d531cf84924207debd99": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.fortinet.com/blog/threat-research/analyzing-android-malware-using-a-fortisandbox",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.fortinet.com/blog/threat-research/analyzing-android-malware-using-a-fortisandbox",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "30bf493c79824a255f9b56db74a04e711a59257802f215187faffae9c6c2f8dc": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://gbhackers.com/malicious-app-haken-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://gbhackers.com/malicious-app-haken-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3100c112c1df7b25707fb81206dcce76d9c1ccb1ef1617cf9a3b4837784ecc5e": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://securityaffairs.com/26900/cyber-crime/operation-emmental-banking.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://securityaffairs.com/26900/cyber-crime/operation-emmental-banking.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "31b3fed9290644540511fec8307e6edebcdb4a32e594dbee71d0bbc61686b756": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://blog.lookout.com/nation-state-mobile-malware-targets-syrians-with-covid-19-lures",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://blog.lookout.com/nation-state-mobile-malware-targets-syrians-with-covid-19-lures",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "31f1eb45501a202f226f80e91d63fb239468d24a287fb03a6c4c6acdce029cb9": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/e/maikspy-spyware-poses-as-adult-game-targets-windows-and-android-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/e/maikspy-spyware-poses-as-adult-game-targets-windows-and-android-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "36228f5011d562d932a0643c1aa6929d47c27d8e209c5e08543225592db627ba": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://securelist.com/the-banker-that-encrypted-files/76913/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://securelist.com/the-banker-that-encrypted-files/76913/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3a41f07537b31171e380ec7b7ec3e5a9d5a03bc82ce718ebb44c7504d348c57a": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/f/fakespy-android-information-stealing-malware-targets-japanese-and-korean-speaking-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/f/fakespy-android-information-stealing-malware-targets-japanese-and-korean-speaking-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3c079b47a2129fe6c4b35774a02147de9dd9b28043570fff800318ee75beea7f": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2014/07/22/androidsimplocker/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2014/07/22/androidsimplocker/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3f2ed928789c200e21fd0c2095619a346f75d84f76f1e54a8b3153385850ea63": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3f7b367488e761f89b4adeb5dc1b961766c238d41ebb9fbd726da8499d1fce26": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/k/fake-voice-apps-on-google-play-botnet-likely-in-development.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/k/fake-voice-apps-on-google-play-botnet-likely-in-development.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "464474b7bd50c61ba117573d1def10b047c5c113a02034ccaed91b99754e0098": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2017/03/09/new-instagram-credentials-stealers-discovered-google-play/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2017/03/09/new-instagram-credentials-stealers-discovered-google-play/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "58ce4abd526bb056d6b95ed97254816ba9bbfc008182ed91baaff433c8a199b5": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://gbhackers.com/clicker-trojan/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://gbhackers.com/clicker-trojan/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "59d64fbff1e5a9ac1f8e29660ed9a76e5546ca07c2ff99fe56242fa43b5abec3": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://gbhackers.com/mobok-malware-via-fake-photo-editing-apps/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://gbhackers.com/mobok-malware-via-fake-photo-editing-apps/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "61f73bf90c3234faeb8aa7c90f24fa3f7a3a1d38b2e94d40ce96a21e7320fd28": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/07/29/android-ransomware-back/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/07/29/android-ransomware-back/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "73e5b30c62302d494bea14b0b1bf59efb1f4c93ed7f2a53bf0f074c403fdbd0e": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://citizenlab.ca/research/device-confiscated-by-russian-authorities-returned-with-monokle-type-spyware-installed/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://citizenlab.ca/research/device-confiscated-by-russian-authorities-returned-with-monokle-type-spyware-installed/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "74cd5726209dee35f7284f27d08aa6265a54e7b338996db26f30140f92156494": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://securelist.com/a-new-era-in-mobile-banking-trojans/79198/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://securelist.com/a-new-era-in-mobile-banking-trojans/79198/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "76c9d8226ce558c87c81236a9b95112b83c7b546863e29b88fec4dba5c720c0b": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://securelist.com/the-rotexy-mobile-trojan-banker-and-ransomware/88893/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://securelist.com/the-rotexy-mobile-trojan-banker-and-ransomware/88893/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "79e602a062d05fbb1409afc16e6d41ac0645576b2b5c1899dc93e6852c30a71f": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2017/10/13/doublelocker-innovative-android-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2017/10/13/doublelocker-innovative-android-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8a0f0b791661076332e9da5c7a269a2215585acedff66c75687ff38ef41e7e27": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://gbhackers.com/camscanner-pdf-app/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://gbhackers.com/camscanner-pdf-app/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8aa4a75adfb50753a2f903469fdf04cc5df0dc524b71c3829c218c06575815a9": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/a-new-variant-of-hydra-banking-trojan-targeting-european-banking-users/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/a-new-variant-of-hydra-banking-trojan-targeting-european-banking-users/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8c5826441a7000f957ece60a3e5294732f9a430d4bec0113bb13b99c73fba47c": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/multi-tricks-hiddenads-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/multi-tricks-hiddenads-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "9a01dcf472c3bd52570ebb94e1a3569836b52cda371095126fc640640c761c92": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/10/24/tracking-down-developer-android-adware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/10/24/tracking-down-developer-android-adware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "a5ba85f082785c4368ac9d16663636d297ebc6eefacb5ab6303abac765de1b4c": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/h/the-urpage-connection-to-bahamut-confucius-and-patchwork.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/h/the-urpage-connection-to-bahamut-confucius-and-patchwork.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "dfb54d6c468271c73865d45e54b9dd942a18e716d608cf9233f1122cf79bab8c": [
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2018/12/11/android-trojan-steals-money-paypal-accounts-2fa/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-fresh-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2018/12/11/android-trojan-steals-money-paypal-accounts-2fa/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0329be10a5be4350e0d2c15ed265f0f32557d869ce32566a248d4ed3f9a20c16": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0a8570bcc1c6414854477c2ac0acfeb10ea6a613e610da3c6c9b2f7af0614fe6": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0e8569ec252caf58f72c43358472f22786cd32685d23c882b4b2e38409cf2e47": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "28fef58c7817926cf7dc0f44e92c1e6716d125b2675e753d415dafe8e7094b37": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "2cc727c4249235f36bbc5024d5a5cb708c0f6d3659151afc5ae5d42d55212cb5": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/ermac-back-in-action/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/ermac-back-in-action/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/ermac-back-in-action/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://cyble.com/blog/ermac-back-in-action/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "332d7af6913e3527547f92e3a36a2f34033a673e41427d3d55c1957d5c9b0fd3": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "39cb17cb03a794e69eb4f0694e90e41a8cfb8480b82da82fcbd4a88dfe49930d": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3fb083a248e44dce1aa67926d0fe42542822c57e19921cb566e1e85a5284dde2": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "60ca970a774c5ff1ada52170857989721158064b932e999714bff7f4bd8b570c": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "6b36db89f73ed1965b7cd40f5aadd0b02c4e14cc19fa2c5b480209f8754791f8": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "6fc672288e68146930b86c7a3d490f551c8d7a7e8ba3229d64a6280118095bea": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "73a6ae8331cd01dd59b8c526df2a90771dcf9d74048dc7ea51d75a3beacbd95b": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "7d5b6bcc9b93aedc540e76059ee27841a96acb9ea74a51545dfef18b0fcf5b57": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "83eea636c3f04ff1b46963680eb4bac7177e77bbc40b0d3426f5cf66a0c647ae": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8407fed605805f0e7ef9628767d0aff1014e7231549b09f3c0d0cb723f07c48a": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "893b2adb8f17b36d0e451fef96818e499eeab5b4f7c4a4aa93b6dede1e308352": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8d2e3f46c71ba5f3dcb4e7a0359693765bf4d8e0152ad82906c42d9f7573c88f": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8d6ca64e4c3c19587405e19d53d0e2f4d52b77f927621d4178a3f7c2bf50c2ea": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "930ed5d82b1b4968cc903c8615603eaaf7f356c862d706b8ce223a8b71979071": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://news.drweb.com/show/?i=14900",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "957df5b8998780c50ee630ad70926bdd4ee83748ee89c3a7916e8eace9b95d88": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "b0c0f38551a119d0b633c1b65e61b493574ed7083e3e003c83aa19dff7a0524b": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "bf0150e1e31f655978a74e126b973f2cbd6555e970130f8fafef25b884cfb442": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "c55ce2239e6c528dac9f0e2337d778e384e8bfb8af8467fe75f65e79e6bce1fe": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "c5e3edafdfda1ca0f0554802bbe32a8b09e8cc48161ed275b8fec6d74208171f": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "c82aa80d45022ae7f009e82586e34f990288625c1c876c85e07df74ab3136450": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "ce6e5838f3ada452b64ffc6261e9bf74479bd31e83f77c7409c89564846db6a3": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "d83204a01d3c6f14096f6fe1b59e3f11e8f2c6fb2736792febffb1701fe9a5bc": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "f35635ab05a8f0ff2e45a561e9aef6cb766fe62cd3216dc4ab5ca2425c58e1d7": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "f3e004f888becd03881cc3685aaf0963ea3cd9872af285849843cba7da732ca7": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "fc5099e5be818f8268327aaf190cd07b4b4ebb04e9d63eefa5a04ea504f93d62": [
+    {
+      "manifest": "docs/android-maleval-baseline-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-recall-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "docs/android-maleval-regression-manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    },
+    {
+      "manifest": "var/ui-benchmark-20261021/manifest.json",
+      "urls": [
+        "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "41b4dbc8cb144145c9eea8b0e4c9c9da3102ff42500923067ba32a5acfcaa858": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2014/06/25/simplocker-new-variants/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "9501ca777fcfcf723a67d1b0b79f5a1a16113c8027ed72e434017ed5eafe84ef": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/06/17/malware-google-permissions-2fa-bypass/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "30c37ed427252d8fd03dd0df39373c9ad4051b576a36dcfccd479a32ef8c97fa": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.fortinet.com/blog/threat-research/analyzing-android-malware-using-a-fortisandbox",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "256285d5b9df3470f91f3c4efb4dce8fe80d91500c382153c8c23d9a62dcfe0e": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://securelist.com/ztorg-money-for-infecting-your-smartphone/78325/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "6f20f227f79debfdae32233b59f4dc15c7faf05036b21e8cd46b24ebc52f0bf8": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/d/xloader-android-spyware-and-banking-trojan-distributed-via-dns-spoofing.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "4c0d2cb518a1f224a53f82af4f4fd7a71b0e34788c19a0873bea2d576f4ec35a": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/e/maikspy-spyware-poses-as-adult-game-targets-windows-and-android-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "30c90d4ec57d80c88c1a17bb50d2b76dc2eb66fd19a0c7045a07ed682b338501": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/k/toast-overlay-weaponized-install-android-malware-single-attack-chain.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "7f5c5a5f57650a44c10948926e107ba9e69b98d1cd1ad47af0696b6cccc08d13": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://gbhackers.com/mobok-malware-via-fake-photo-editing-apps/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "6ca48ef560e3ee8d4064925c26a1fe81a69896d520c63232f8289f111ec0e7a6": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2017/03/09/new-instagram-credentials-stealers-discovered-google-play/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "7682e02105fe576b37d38d3732fdd021b88978a08b466cc82aab357a1fc69f50": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/f/fakespy-android-information-stealing-malware-targets-japanese-and-korean-speaking-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "c0de04050bdf26e8bdb8559db396cd959f1770f299a7090491289f0792339623": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/h/the-urpage-connection-to-bahamut-confucius-and-patchwork.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "a42e141443f94e08c76dc92bdeb1243db8bd1618622c974b883381ddf243a55f": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2019/10/24/tracking-down-developer-android-adware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "4701a359647442d9b2d589cbba9ac7cf56949539410dbb4194d9980ec0d6b5d4": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/leakerlocker-mobile-ransomware-acts-without-encryption/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "67f0889c5b2aa479621a581cb63c95649cd9a04baaa264da0122fac072c7624c": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://securelist.com/the-banker-that-encrypted-files/76913/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "728a6ea44aab94a2d0ebbccbf0c1b4a93fbd9efa8813c19a88d368d6a46b4f4f": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "3984c25dba94309a89f911ecd65df2e182e6430f3b0aec1efa11b6a9e58932b4": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/19/f/mobile-cyberespionage-campaign-bouncing-golf-affects-middle-east.html#",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "59ec51a43992698a08f8496bc55cf7be4a9ecec381ab638a903f53d72e92247c": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://gbhackers.com/clicker-trojan/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "38ed92017ed2a1ae068d87f6f9d5b5f327443010cc7282c721f723b2e4daf66d": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://blog.lookout.com/nation-state-mobile-malware-targets-syrians-with-covid-19-lures",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "11ba0e1e5735529763768580c9e187bf1ff0b7ed24f66ac5b4ab2bb2afbf41de": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/h/ghostclicker-adware-is-a-phantomlike-android-click-fraud.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "7a4813f68936a37fce366154a608ad307084336abc205b55f80b0a6788d067ac": [
+    {
+      "manifest": "docs/android-recall-untouched-manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/k/fake-voice-apps-on-google-play-botnet-likely-in-development.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "ca112c63ec11491bea459353299f155fd580e18a1beae99d89f9e4c1ad1eec55": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/18/f/fakespy-android-information-stealing-malware-targets-japanese-and-korean-speaking-users.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "ffa5ac3460998e7b9856fc136ebcd112196c3abf24816ccab1fbae11eae4954c": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "c5ca6aa73fdcb523b5e63b52197f134f229792046cbac525d46985ad72880395": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://gbhackers.com/mobok-malware-via-fake-photo-editing-apps/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "72295413a7d8ea14625affa511a58eda8771d2bc0dbc7eb300c87fc4a30bb8ef": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2017/03/09/new-instagram-credentials-stealers-discovered-google-play/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "9a3e4f97dddadaaaf0fa7318576ce45c67ce329f9dc1cecd7fba626aec06f516": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://securityaffairs.com/26900/cyber-crime/operation-emmental-banking.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "1cfce7df49ce5dc37d655d80481a3a6637d2e7daff09ceede9d8165fae0fce5f": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://www.cybereason.com/blog/eventbot-a-new-mobile-banking-trojan-is-born",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "bc6f9c6d9beecd6f1353953ef6d883c51739ecec7e5b55e15319fe0d0b124a6d": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/multi-tricks-hiddenads-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "4015d54e74d523a466c2a8cd35efbe764e2629b6147eca0f2f0de79dd2b25d34": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://blog.lookout.com/nation-state-mobile-malware-targets-syrians-with-covid-19-lures",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "364a50a23c2b11cd2007d7ee079fce5899c47f3c511b70933e0893cf2bcd21fc": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://securelist.com/ztorg-from-rooting-to-sms/78775/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "0d7da9b7d6bce9165fa065030ed0a86b40bb52cd4a355e12dea43d496ba5aad1": [
+    {
+      "manifest": "var/android-deep-20261021/fresh10/manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/17/i/zniu-first-android-malware-exploit-dirty-cow-vulnerability.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "d9208cd995a3228635dbb3c34a3bb2bc9051483c871791e8a2c48de61c07eff6": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://cyble.com/blog/a-new-variant-of-hydra-banking-trojan-targeting-european-banking-users/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "02ac729e2be729dd5f6be202fb512f6149431add1ed683d115c0a61d5b257219": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Rootstv/rootstv_node.html",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "a47049094051135631aea2c9954a6bc7e605ff455cd7ef1e0999042b068a841f": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://gbhackers.com/malicious-app-haken-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "a0f3df39d20c4eaa410a61a527507dbc6b17c7f974f76e13181e98225bda0511": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://www.trendmicro.com/en_us/research/19/d/new-version-of-xloader-that-disguises-as-android-apps-and-an-ios-profile-holds-new-links-to-fakespy.html#",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "8cc9ceaefc3a9aac5b1e1a7e482e92ba67d3dfc37fea6709e2c176a87a9adc61": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://blog.lookout.com/nation-state-mobile-malware-targets-syrians-with-covid-19-lures",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "1a18fc5f117c8240dce9379390fe5da27e6b135246dcb7ac37abb1acf47db0fe": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://www.threatfabric.com/blogs/lokibot_the_first_hybrid_android_malware",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "80c29c908818ebeec6d1f12e4c73019cbac7c8b3f5f06c43d6914242c21cb136": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://securelist.com/ghimob-tetrade-threat-mobile-devices/99228/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "1cd44974c02bb0e758f8bb607c62939c1454e36c9205afc4c4865d9b32fd18b8": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://www.welivesecurity.com/2015/09/22/android-trojan-drops-in-despite-googles-bouncer/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "486f80edfb1dea13cde87827b14491e93c189c26830b5350e31b07c787b29387": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/leakerlocker-mobile-ransomware-acts-without-encryption/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ],
+  "ed47a5871132c22bf4b7888908f35cacc2cd0c2a6e8e0afffea61d0e14792ea4": [
+    {
+      "manifest": "var/android-flow-20261022/fresh10/manifest.json",
+      "urls": [
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/multi-tricks-hiddenads-malware/",
+        "https://huggingface.co/datasets/Xinzxr/MalEval",
+        "https://github.com/ZhengXR930/MalEval"
+      ],
+      "source_revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4"
+    }
+  ]
+}

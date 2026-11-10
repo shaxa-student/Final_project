@@ -1,0 +1,238 @@
+{
+  "algorithm": "SHA-256",
+  "self_excluded": true,
+  "files": {
+    "AegisRE_Akademik_Hujjat_UZ_2026-10-23.docx": {
+      "sha256": "bf324a9f2d661564b0ab4b453e6cf4a5573458bac4f223b2b996e60aff66dc0c",
+      "bytes": 527759
+    },
+    "AegisRE_Akademik_Hujjat_UZ_2026-10-23.html": {
+      "sha256": "c3cf55064eaf2145b8be71459d2873acc2f3d8657899cebb1ad21a333e7efaf8",
+      "bytes": 111342
+    },
+    "AegisRE_Akademik_Hujjat_UZ_2026-10-23.pdf": {
+      "sha256": "8506cdba5d6c8626f3c89cba5d0a9a988fdf55568daf018ff800fb342c760d6d",
+      "bytes": 643271
+    },
+    "BOSHLASH.html": {
+      "sha256": "4a2f47674a1de67b1c15e03948487e4d4a1a4283f6660df9e4e9141a7256b6ef",
+      "bytes": 3025
+    },
+    "assets/architecture.png": {
+      "sha256": "687b6d3c552129a3ce9d08bd9d9df65bb86478ecfe610aa7cabfda139f0e0374",
+      "bytes": 154631
+    },
+    "assets/coverage.png": {
+      "sha256": "466e4d2a4fed7b2b86793083a4ea1d135819c7985fd7ab59e8490183e7c49355",
+      "bytes": 71270
+    },
+    "assets/dynamic.png": {
+      "sha256": "197aa561a733ab664077758a31400c0285adaa9cabbaa54e679ae04f883685eb",
+      "bytes": 63054
+    },
+    "assets/lora.png": {
+      "sha256": "11f8bf769cb8975d12219b9312e58a332101aa6c0cd37487dbf5a9913029f667",
+      "bytes": 88649
+    },
+    "assets/regression.png": {
+      "sha256": "663993def2c8861bac7ed352ad939e94d6e4e1c49027034e2dd912f149b45c7c",
+      "bytes": 64252
+    },
+    "assets/training.png": {
+      "sha256": "3c38de978ca306711f2881c16d42cac4c2f99c01438216abf0fccc012fbc0146",
+      "bytes": 67015
+    },
+    "build_document.py": {
+      "sha256": "4df23b81d05f897444a2e8be977bbf95e03bde0055de21e0aa70d73bb1c49541",
+      "bytes": 99647
+    },
+    "document_statistics.json": {
+      "sha256": "049df31dab7f6413d155a323c076c974a6ef8bd90419fdf3cfeb230f90f7af56",
+      "bytes": 342
+    },
+    "document_validation.json": {
+      "sha256": "4ff0bbb8bd6cfe34c4d74b3ea5bebfd55fd35953ed7e8d2656024e9cb555b670",
+      "bytes": 552
+    },
+    "ilovalar/apk_145_natija_va_manbalar.csv": {
+      "sha256": "6e5b67366a185e6f02fa96fc8c9566733c1632d402d2afea0ae686304f687a2c",
+      "bytes": 141647
+    },
+    "ilovalar/apk_manba_boglanishlari.json": {
+      "sha256": "0454e371ac7eeefd4e4e7cdfaa93870c618f422275aa76ea22e77226dba0882a",
+      "bytes": 134806
+    },
+    "ilovalar/bibliografiya.bib": {
+      "sha256": "d08d2f11f480ccd6b990b642dea4e95b3d7cc7f00eb13cba45007871cd0a49f2",
+      "bytes": 10664
+    },
+    "ilovalar/bibliografiya.csv": {
+      "sha256": "c963abae4767f5e04836904f020e89d390fe9e68fcfbae57bf4879bfebe162a5",
+      "bytes": 6566
+    },
+    "ilovalar/dalillar/docs/android-benign-evaluation.json": {
+      "sha256": "4bf5968e448a72c9243fce58f04dc24dce9141df02651fde04372fffbc736718",
+      "bytes": 2286898
+    },
+    "ilovalar/dalillar/docs/android-benign-release-freeze.json": {
+      "sha256": "bc3960de202fa9ce44b72be24d56d6f80addac2b404ded977a95cee19d5407ce",
+      "bytes": 8029
+    },
+    "ilovalar/dalillar/docs/android-benign-release-validation.json": {
+      "sha256": "3f54e8a47bae34fc8acdd396f8a7af420ba1a21d3a2d48791fe29d2a79c1477a",
+      "bytes": 11192
+    },
+    "ilovalar/dalillar/docs/android-detection-fix-validation.json": {
+      "sha256": "90b136fd602de78af10be746a2c7923c4f513addaa19b6dc38e2f0b70b9ebd70",
+      "bytes": 15180
+    },
+    "ilovalar/dalillar/docs/android-flow-evaluation.json": {
+      "sha256": "5e3c1c5fbf721b22d02df13408a6c513f527273ec9fc2bd16ce10958ce004052",
+      "bytes": 1690174
+    },
+    "ilovalar/dalillar/docs/android-hybrid-freeze.json": {
+      "sha256": "146eb3f2769e447e138de7e7b50c24b2835254f92a3c22a0a94a8e2a166fd2f1",
+      "bytes": 7051
+    },
+    "ilovalar/dalillar/docs/android-hybrid-validation.json": {
+      "sha256": "faba4fd1f050aa53fdc31451029bf377b383167ff01cc88e8183121fa641ef5f",
+      "bytes": 22325
+    },
+    "ilovalar/dalillar/docs/android-llm-finetuning-evaluation.json": {
+      "sha256": "9639e6518f3a863ebe1cddda223c862932754d85a2555d71caaf6b79bdcbd596",
+      "bytes": 112919
+    },
+    "ilovalar/dalillar/docs/android-model-extractor-parity.json": {
+      "sha256": "02b53dcd90511a3010c7d3a5092eecd80d8dbe1f4a32f7c29409d362a2c7348a",
+      "bytes": 420
+    },
+    "ilovalar/dalillar/docs/android-model-grouped-full-evaluation.json": {
+      "sha256": "edfc98d28e95c046aa0b785aad81bc726fa83866b238bc23f0376bfe8f96b29c",
+      "bytes": 9712
+    },
+    "ilovalar/dalillar/docs/android-model-grouped-semantic-evaluation.json": {
+      "sha256": "2eb6d1d08839189d1bd0559a7509238c526700dd0c262df5ef9d4e607aac4c7c",
+      "bytes": 9653
+    },
+    "ilovalar/dalillar/docs/android-model-rejected-threshold.json": {
+      "sha256": "22811028f3dbe199b0da996a74b8bd7b76d6e424663236fde610c8d1101620ad",
+      "bytes": 8297
+    },
+    "ilovalar/dalillar/docs/android-model-temporal-evaluation.json": {
+      "sha256": "2221fde17881fab29e7b9f9961af6a38e6e3303963aa0828a08637f20b356901",
+      "bytes": 8437
+    },
+    "ilovalar/dalillar/docs/android-model-training-inputs.json": {
+      "sha256": "8dc0c81cea47a9db36f6d79bc18897a1d987e018740fb9e731d1fc43197a7b23",
+      "bytes": 3712
+    },
+    "ilovalar/dalillar/rules/android-model/manifest.json": {
+      "sha256": "c27f4530541713e2c73db16533574fcd1fe016f1e6429a14f3d84ebe29291b20",
+      "bytes": 45137
+    },
+    "ilovalar/dalillar/rules/yara/community/manifest.json": {
+      "sha256": "57a1e2b96e2967d0030763b02e6e79dc7db4eb02a0b196d1b3701d2b4a908298",
+      "bytes": 752
+    },
+    "ilovalar/dalillar/training/android_reverse/manifest.json": {
+      "sha256": "000d442c623080a88617546f8add69ae9435a6321683c4a10cfdc40af1f9cf25",
+      "bytes": 1038
+    },
+    "ilovalar/dalillar/var/tools/android-sdk/instrumentation/provenance.json": {
+      "sha256": "e221e8b6f77f7bb170819397cc2da887ff3747034bd2ce47265c53358ae93a2c",
+      "bytes": 313
+    },
+    "ilovalar/dalillar/var/tools/android-sdk/provenance.json": {
+      "sha256": "d70e783b01fe436aa25237bb54d9d852a55d842f5a146822eaa400108fdfaf5d",
+      "bytes": 865
+    },
+    "ilovalar/dalillar/var/tools/flowdroid/manifest.json": {
+      "sha256": "3a11e0b3cee84e3b67406944729a0ef30ccddf217e8ab4221ffb3c9229e63a09",
+      "bytes": 307
+    },
+    "ilovalar/dalillar/var/tools/ghidra/manifest.json": {
+      "sha256": "5dea3930e65479ec3f8e3b9689b6d65c45480c4f06b33c96be2700d3908a1185",
+      "bytes": 266
+    },
+    "ilovalar/dalillar/var/tools/quark-rules/provenance.json": {
+      "sha256": "a8f1ceedb8842fb5a8dc17554db8de839eb82582d28fa570d0ff2301537e08d0",
+      "bytes": 225
+    },
+    "ilovalar/dasturiy_bogliqliklar.csv": {
+      "sha256": "8a43902b9769be71938316a4e837864a73158ba0f0580312be6597a1a456e096",
+      "bytes": 76202
+    },
+    "ilovalar/document_environment.json": {
+      "sha256": "a6c7f2b00d321d93d94a91c6b4272396e665ffe002ffc2bbe3dc6d8d2fb14cb4",
+      "bytes": 187
+    },
+    "ilovalar/havolalar_tekshiruvi.json": {
+      "sha256": "3543c88b67680ece15309fbe3225a96a2feca6b647095a4d53dc57eb88f35d90",
+      "bytes": 15163
+    },
+    "ilovalar/lamda_25_fayl_havola_sha256.csv": {
+      "sha256": "e30fb4648105127bf752d5fe24559ae6a1042a376bb0df62f7433a7dfa867545",
+      "bytes": 7149
+    },
+    "ilovalar/llm_38_misol_provenance.csv": {
+      "sha256": "b6942fb4ea60fbac770175e6d47b7f24ecfb7cd40c2fc13dc0821daeedf5a347",
+      "bytes": 14065
+    },
+    "ilovalar/llm_dataset/full_context_eval.jsonl": {
+      "sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+      "bytes": 44076
+    },
+    "ilovalar/llm_dataset/manifest.json": {
+      "sha256": "000d442c623080a88617546f8add69ae9435a6321683c4a10cfdc40af1f9cf25",
+      "bytes": 1038
+    },
+    "ilovalar/llm_dataset/pilot.jsonl": {
+      "sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+      "bytes": 209304
+    },
+    "ilovalar/llm_dataset/requirements.txt": {
+      "sha256": "645b4aa9d96ea46972312baba9e562814bdf85772ec343b2555f9aa3797e923f",
+      "bytes": 359
+    },
+    "ilovalar/lockfiles/LICENSE": {
+      "sha256": "88f08f77fa1cd2a316ffa2329bcf6d8d1fc3c363e31d3fd1b80c191f13dc7de8",
+      "bytes": 1156
+    },
+    "ilovalar/lockfiles/NOTICE.txt": {
+      "sha256": "5bef7bd9f8119d29b85674debd17a87936547197c9e5e21b18eb8b34719a9e98",
+      "bytes": 3109
+    },
+    "ilovalar/lockfiles/pyproject.toml": {
+      "sha256": "35a969357e34fe63e0ae3b515344073634b969bce0a132146d9b3579e8a745e8",
+      "bytes": 1086
+    },
+    "ilovalar/lockfiles/uv.lock": {
+      "sha256": "3263af68795a6ded08fcc836106a264391d53ca3db430e19ab7de4122f870f1d",
+      "bytes": 373305
+    },
+    "ilovalar/lockfiles/web-package-lock.json": {
+      "sha256": "824444cb61c8d4cc3b969368d38e8ad41c56f4b2ba6ea331605bc52c0432581f",
+      "bytes": 253589
+    },
+    "ilovalar/lockfiles/web-package.json": {
+      "sha256": "bd9afc8616cf66a2d8b39aa52003072bbf49c1de1b2b3acf86f82d963fbb3c3d",
+      "bytes": 801
+    },
+    "ilovalar/mahalliy_dalillar_sha256.csv": {
+      "sha256": "30d05f2b54df552cb7a69e72f79b6db543e5d8c1e2ee06033fd82915688944db",
+      "bytes": 4158
+    },
+    "ilovalar/model_621_belgi.csv": {
+      "sha256": "0fbd08163f6fd893b7cfaad53b65a372a1c7a48f5db592cef5a00c9995569c6f",
+      "bytes": 41010
+    },
+    "ilovalar/qwen3_bazaviy_vaznlar.csv": {
+      "sha256": "c8a40ef66b64b9fd76b6386028f3a7ad5f3926bcf8f96c402dffad4e4d6d0a58",
+      "bytes": 847
+    },
+    "ilovalar/vosita_yuklamalari_pinned.json": {
+      "sha256": "861fb632b2bbc2db0eebec9e22bd534fb03a4432a9f672b19af6775e8192148d",
+      "bytes": 3437
+    }
+  }
+}

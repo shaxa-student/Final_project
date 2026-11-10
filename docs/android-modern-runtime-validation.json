@@ -1,0 +1,18 @@
+{
+  "package": "de.rhab.helloworld",
+  "sha256": "f427a0ebe0bca97b9acf6cd2a2a01c37a7d3762841810fc54a7191ec637330b2",
+  "guest": "Android API 36 / x86_64",
+  "installed": true,
+  "launched": true,
+  "duration_seconds": 45,
+  "processes": [
+    "u0_a150       1921   437   16563304 143476 0                   0 S de.rhab.helloworld"
+  ],
+  "coverage_warnings": [],
+  "containment": {
+    "network": "none",
+    "fresh_userdata": true,
+    "apk_executed_only_in_guest": true
+  },
+  "guest_discarded": true
+}

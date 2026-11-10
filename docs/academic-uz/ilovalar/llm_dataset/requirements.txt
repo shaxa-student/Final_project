@@ -1,0 +1,12 @@
+# Isolated research environment; not application runtime dependencies.
+# Install torch from https://download.pytorch.org/whl/cpu first.
+torch==2.8.0
+transformers==4.56.2
+peft==0.17.1
+accelerate==1.10.1
+huggingface-hub==0.35.3
+safetensors==0.6.2
+psutil==7.1.0
+# Required by the pinned llama.cpp tokenizer conversion path.
+sentencepiece==0.2.1
+protobuf==4.25.8

@@ -1,0 +1,14 @@
+.git
+.venv
+.venv-train
+.bootstrap
+.env
+**/node_modules
+**/.next
+**/__pycache__
+var
+!var/tools
+var/tools/*
+docs/*.png
+
+**/.next-preview

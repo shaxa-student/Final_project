@@ -1,0 +1,118 @@
+[
+  {
+    "stack": "native",
+    "formats": {
+      "APK": [
+        "metadata",
+        "antivirus",
+        "android",
+        "strings",
+        "indicators",
+        "yara",
+        "heuristics",
+        "score"
+      ]
+    },
+    "engines": {
+      "yara-x": {
+        "installed": true,
+        "version": "1.21.0"
+      },
+      "android": {
+        "installed": true,
+        "version": "4.1.4"
+      },
+      "behavior": {
+        "installed": true,
+        "version": "26.10.1"
+      },
+      "protection": {
+        "installed": true,
+        "version": "3.1.0"
+      },
+      "dex_flow": {
+        "installed": true,
+        "version": "26.9.1"
+      },
+      "learned_classifier": {
+        "installed": true,
+        "version": "4.7.0"
+      }
+    },
+    "sandbox": {
+      "available": true,
+      "blockers": [],
+      "automatic": true
+    },
+    "reputation": {
+      "available": true,
+      "blockers": [],
+      "providers": {
+        "CIRCL known-file lookup": true,
+        "MalwareBazaar recent feed": true,
+        "VirusTotal": false,
+        "MalwareBazaar API": false
+      }
+    },
+    "guest": "Android API 28 and 36 / x86_64",
+    "ai_model": "qwen3:4b"
+  },
+  {
+    "stack": "compose",
+    "formats": {
+      "APK": [
+        "metadata",
+        "antivirus",
+        "android",
+        "strings",
+        "indicators",
+        "yara",
+        "heuristics",
+        "score"
+      ]
+    },
+    "engines": {
+      "yara-x": {
+        "installed": true,
+        "version": "1.21.0"
+      },
+      "android": {
+        "installed": true,
+        "version": "4.1.4"
+      },
+      "behavior": {
+        "installed": true,
+        "version": "26.10.1"
+      },
+      "protection": {
+        "installed": true,
+        "version": "3.1.0"
+      },
+      "dex_flow": {
+        "installed": true,
+        "version": "26.9.1"
+      },
+      "learned_classifier": {
+        "installed": true,
+        "version": "4.7.0"
+      }
+    },
+    "sandbox": {
+      "available": true,
+      "blockers": [],
+      "automatic": true
+    },
+    "reputation": {
+      "available": true,
+      "blockers": [],
+      "providers": {
+        "CIRCL known-file lookup": true,
+        "MalwareBazaar recent feed": true,
+        "VirusTotal": false,
+        "MalwareBazaar API": false
+      }
+    },
+    "guest": "Android API 28 and 36 / x86_64",
+    "ai_model": "qwen3:4b"
+  }
+]

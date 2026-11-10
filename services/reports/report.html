@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AegisRE · Android assessment</title>
+<style>
+@page {
+  size: A4; margin: 19mm 17mm 19mm;
+  @top-left { content: "AEGISRE / ANDROID INTELLIGENCE"; font: bold 7px "DejaVu Sans", sans-serif; letter-spacing: 1.3px; color: #526784; }
+  @top-right { content: string(section); font: 7px "DejaVu Sans", sans-serif; color: #718096; }
+  @bottom-left { content: "Evidence assessment · " string(sample-id); font: 7px "DejaVu Sans", sans-serif; color: #718096; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: bold 8px "DejaVu Sans", sans-serif; color: #315ee6; }
+}
+@page:first { @top-left { content: none; } @top-right { content: none; } }
+* { box-sizing: border-box; }
+body { margin: 0; color: #26364d; font: 10px/1.55 "DejaVu Sans", sans-serif; }
+p { margin: 7px 0 11px; orphans: 3; widows: 3; }
+a { color: #2457d6; text-decoration: none; }
+h1 { font-size: 36px; line-height: 1.12; letter-spacing: -1.4px; color: #14243e; margin: 15px 0 10px; }
+h2 { string-set: section content(); font-size: 19px; line-height: 1.3; letter-spacing: -.4px; color: #193252; margin: 24px 0 13px; padding: 0 0 10px; border-bottom: 2px solid #dce7fa; break-after: avoid; }
+h3 { font-size: 12px; color: #23436b; margin: 17px 0 7px; break-after: avoid; }
+h4 { font-size: 11px; color: #23436b; margin: 16px 0 8px; break-after: avoid; }
+strong { font-weight: 700; }
+.brand { color: #315ee6; font-size: 10px; font-weight: bold; letter-spacing: 2.3px; }
+.edition { color: #73829a; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+.cover { break-after: page; }
+.cover-subtitle { color: #64748b; font-size: 12px; margin-bottom: 20px; }
+.filename { font-size: 11px; font-weight: bold; color: #243956; overflow-wrap: anywhere; }
+.sample-fingerprint { string-set: sample-id content(); font: 8px/1.6 "DejaVu Sans Mono", monospace; color: #5e718d; overflow-wrap: anywhere; }
+.identity-strip { padding: 12px 15px; border: 1px solid #dfe7f2; border-radius: 9px; background: #f8faff; }
+.eyebrow { font-size: 8px; font-weight: bold; letter-spacing: 1.1px; text-transform: uppercase; color: #64748b; }
+.hero { margin: 18px 0 14px; padding: 22px; border-radius: 14px; background: linear-gradient(115deg,#edf4ff,#e0eaff); border: 1px solid #d5e2fb; }
+.hero.high { background: linear-gradient(115deg,#fff2f4,#f1edff); border-color: #efd8e3; }
+.hero.elevated { background: linear-gradient(115deg,#fff8e8,#edf2ff); border-color: #eee1bf; }
+.hero.uncertain { background: linear-gradient(115deg,#f1f5f9,#e9eff8); }
+.hero table { margin: 0; }
+.hero td { border: 0; background: transparent; padding: 0; }
+.hero .score-cell { width: 31%; vertical-align: middle; padding-right: 20px; }
+.score { font-size: 56px; line-height: 1; letter-spacing: -3px; font-weight: bold; color: #285cdd; }
+.high .score { color: #bb3155; }
+.elevated .score { color: #9b620d; }
+.uncertain .score { color: #596b85; }
+.score-denominator { font-size: 17px; letter-spacing: 0; color: #7b8497; }
+.score-caption { font-size: 8px; margin-top: 10px; color: #65748a; text-transform: uppercase; letter-spacing: .8px; }
+.hero-title { font-size: 17px; line-height: 1.35; font-weight: bold; color: #182c48; }
+.hero p { font-size: 10px; color: #405371; margin-bottom: 0; }
+.metrics { display: table; width: 100%; table-layout: fixed; border-spacing: 6px 0; margin: 16px -6px; }
+.metric { display: table-cell; vertical-align: top; background: #f4f7fc; border-radius: 8px; padding: 12px; }
+.metric-value { font-size: 13px; font-weight: bold; margin: 5px 0 3px; color: #25477a; overflow-wrap: anywhere; }
+.metric-note { color: #6b7b91; font-size: 8px; }
+.cover h3 { font-size: 11px; margin: 16px 0 8px; }
+.cover-findings { margin: 0; padding: 0; list-style: none; }
+.cover-findings li { padding: 7px 0 7px 12px; margin: 0; border-left: 2px solid #9bb7f3; font-size: 10px; }
+.cover-findings li + li { margin-top: 5px; }
+.contents { display: table; width: 100%; margin-top: 14px; border-top: 1px solid #dce6f4; padding-top: 8px; }
+.contents a { display: inline-block; width: 49%; padding: 4px 0; color: #526784; font-size: 9px; }
+.contents a::after { content: "  /  " target-counter(attr(href), page); color: #315ee6; font-weight: bold; }
+.section-start { break-before: page; margin-top: 0; }
+small,.muted,.section-note { color: #687b94; font-size: 8px; line-height: 1.6; }
+.section-note { margin: 8px 0 12px; }
+.chip,.severity { display: inline-block; background: #edf2f9; color: #4a627f; padding: 3px 7px; border-radius: 5px; font-size: 8px; line-height: 1.4; }
+.completed { background: #e4f2ec; color: #28634f; }
+.failed,.unavailable,.severity.high,.severity.critical { background: #fdecef; color: #a82f4b; }
+.skipped,.partial,.severity.medium,.severity.warning { background: #fff2dc; color: #8a6019; }
+.severity { margin-bottom: 5px; text-transform: uppercase; letter-spacing: .5px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 12px 0 16px; font-size: 9px; }
+th,td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e1e8f3; overflow-wrap: anywhere; vertical-align: top; }
+th { background: #edf2fc; color: #34547b; font-size: 8px; font-weight: bold; }
+thead th { background: #244570; color: #fff; font-size: 8px; padding: 10px; }
+tbody tr:nth-child(even) { background: #f7f9fd; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+td p { margin: 5px 0 0; }
+.metadata th { width: 25%; }
+code { font: 8px/1.6 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+.finding { border: 1px solid #dee8f8; border-left: 3px solid #4b76df; padding: 11px 13px; margin: 10px 0; background: #f4f8ff; border-radius: 0 7px 7px 0; break-inside: avoid; }
+.citation { display: inline-block; margin-top: 5px; font: 7px/1.6 "DejaVu Sans Mono", monospace; color: #6a7e98; overflow-wrap: anywhere; }
+.notice { background: #fff8eb; border-left: 3px solid #d7a446; padding: 11px 13px; margin: 13px 0; font-size: 9px; color: #72582e; }
+.diagnostic { white-space: pre-wrap; overflow-wrap: anywhere; font: 8px/1.5 "DejaVu Sans Mono",monospace; }
+.evidence-record { padding: 11px 13px; margin: 10px 0; background: #f6f8fc; border-left: 2px solid #d7e2f4; overflow-wrap: anywhere; }
+.evidence-record .eyebrow { margin-bottom: 5px; }
+pre { padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 8px/1.55 "DejaVu Sans Mono",monospace; background: #f6f8fc; }
+ul { padding-left: 18px; }
+li { margin: 5px 0; }
+.pagebreak { break-before: page; }
+@media screen { html { background: #eaf0f8; } body { max-width: 820px; margin: 24px auto; background: white; padding: 52px; box-shadow: 0 12px 50px #19325218; } .cover { padding-bottom: 28px; } }
+</style>
+</head><body>
+{% set b = report.briefing|default({}) %}
+{% set ai = b.get('ai',{}).get('result',{}) or {} %}
+{% set sections = report.included_sections|default([]) %}
+{% set risk = b.get('risk_score') %}
+{% set gaps = b.get('assurance',{}).get('coverage_gaps',[]) %}
+{% set stages = report.coverage|default([]) %}
+<section class="cover">
+  <div class="brand">AEGISRE <span style="color:#a0b4d6">/</span> ANDROID INTELLIGENCE</div>
+  <div class="edition">Analysis report · {{(report.generated_at|default(''))[:10]}}</div>
+  <h1>Android<br>security assessment</h1>
+  <p class="cover-subtitle">Key findings, analysis coverage and supporting evidence.</p>
+  <div class="identity-strip">
+    <div class="filename">{{report.sample.filename|truncate(110, true, '…')}}</div>
+    <div class="sample-fingerprint">{{report.sample.sha256}}</div>
+  </div>
+  <div class="hero {{b.get('risk_level','uncertain')|lower}}">
+    <table><tr><td class="score-cell"><span class="score">{{risk if risk is not none else '—'}}</span>{% if risk is not none %}<span class="score-denominator">/100</span>{% endif %}<div class="score-caption">Triage score</div></td>
+    <td><div class="hero-title">{{b.get('assurance',{}).get('title') or b.get('risk_level') or 'Not assessed'}}</div><p>{{b.get('assurance',{}).get('recommendation') or b.get('recommendation') or 'Review the available findings and coverage before using this APK.'}}</p></td></tr></table>
+  </div>
+  <p class="section-note">A triage score, not a probability of malware. No detection does not establish safety.</p>
+  <div class="metrics">
+    <div class="metric"><div class="eyebrow">Static stages</div><div class="metric-value">{{stages|selectattr('status','equalto','completed')|list|length}} / {{stages|length}} complete</div><div class="metric-note">Completion does not imply full coverage</div></div>
+    <div class="metric"><div class="eyebrow">Runtime</div><div class="metric-value">{{((b.get('dynamic') or {}).get('status') or 'Not performed')|replace('_',' ')|capitalize}}</div><div class="metric-note">{{'See runtime observations' if 'dynamic' in sections else 'Details excluded from this export'}}</div></div>
+    <div class="metric"><div class="eyebrow">AI review</div><div class="metric-value">{{(b.get('ai',{}).get('status') or 'Not generated')|replace('_',' ')|capitalize}}</div><div class="metric-note">{{'Evidence review; no score authority' if 'ai' in sections else 'Excluded from this export'}}</div></div>
+  </div>
+  <h3>At a glance</h3>
+  <ul class="cover-findings">{% for item in b.get('findings',[])[:3] %}<li>{{item.text|truncate(190, true, '…')}}</li>{% else %}<li>No risk finding is available in this assessment. Review the analysis coverage.</li>{% endfor %}</ul>
+  {% if gaps %}<div class="notice"><strong>Coverage requires review.</strong> {{gaps|length}} recorded gap{{'s' if gaps|length != 1 else ''}}. {{gaps[0].get('name','Analysis')|capitalize}}: {{gaps[0].get('status','limited')|replace('_',' ')}}. Full limitations accompany the findings.</div>{% endif %}
+  <nav class="contents">
+    <a href="#findings">Important findings</a>{% if 'ai' in sections %}<a href="#ai">Automatic analyst summary</a>{% endif %}
+    <a href="#identity">File identity</a><a href="#coverage">Analysis coverage</a>
+    {% if 'indicators' in sections %}<a href="#indicators">Extracted indicators</a>{% endif %}{% if 'dynamic' in sections %}<a href="#runtime">Runtime observations</a>{% endif %}
+  </nav>
+</section>
+<h2 id="findings" class="section-heading">Important findings</h2>{% for item in b.get('findings',[]) %}<div class="finding">{{item.text}}{% if item.points %} <strong>+{{item.points}} risk points</strong>{% endif %}<br><span class="citation">Evidence {{item.evidence_id}}</span></div>{% else %}<p>No completed risk assessment is available for this run.</p>{% endfor %}
+{% if 'ai' in report.included_sections|default([]) %}<h2 id="ai" class="section-heading">Automatic analyst summary</h2>{% if ai.get("assessment") %}<h3>{{ai.assessment.title}}</h3><p>{{ai.assessment.text}}</p><p class="section-note">{{ai.assessment.basis}}</p>{% endif %}{% if ai.get('assessment') %}<p class="citation">Supporting evidence: {{ai.assessment.evidence_ids|join(' · ')}}</p>{% else %}{% for claim in ai.get('claims',[]) %}<div class="finding">{{claim.text}}<br><span class="citation">{{claim.evidence_ids|join(' · ')}}</span></div>{% else %}<p>Automatic AI summary: {{b.get('ai',{}).get('status','not generated')|replace('_',' ')}}. No model conclusion is implied.</p>{% endfor %}{% endif %}{% if ai.get('reverse_review') %}{% set reverse=ai.reverse_review %}<h3>AI reverse-engineering review</h3><p class="section-note">{{reverse.status}} · {{reverse.evidence_atoms_reviewed}} evidence excerpts. {{reverse.interpretation}}</p>{% for h in reverse.hypotheses %}<h4>{{h.title}} — {{h.review_priority|default("review")}} hypothesis</h4><table><tr><th style="width:27%">AI reasoning</th><td>{{h.reasoning}}<br><small>{{h.evidence_boundary}}</small></td></tr><tr><th>Possible legitimate use</th><td>{{h.benign_alternative}}</td></tr><tr><th>Verify next</th><td>{{h.verification}}</td></tr><tr><th>Source evidence</th><td>{{h.evidence_ids|join(' · ')}}</td></tr></table><p class="section-note">Source facts are preserved in the <a href="#ai-evidence">AI evidence appendix</a> and JSON export.</p>{% else %}<p>No additional supported AI hypothesis was retained. This does not establish safety.</p>{% endfor %}{% if reverse.warnings %}<p class="notice">{{reverse.warnings|join(' ')}}</p>{% endif %}{% if reverse.omitted_items %}<p class="section-note">{{reverse.omitted_items}} candidate items omitted by the context budget.</p>{% endif %}{% endif %}{% if ai.get('unknowns') %}<p><strong>Still unknown:</strong> {{ai.unknowns|join(' ')}}</p>{% endif %}{% if ai.get('next_steps') %}<p><strong>Recommended next steps</strong></p><ul>{% for item in ai.next_steps %}<li>{{item}}</li>{% endfor %}</ul>{% endif %}<p class="section-note">Verified observations and separately labeled reverse-engineering hypotheses using {{b.get('ai',{}).get('model','local Ollama')}}; citations checked against stored evidence. Analyst review is still required.</p>{% endif %}
+{% for e in report.evidence if e.kind=='android' %}<h2 id="android" class="section-heading section-start">Android application assessment</h2><table><tr><th style="width:30%">Package / target SDK</th><td>{{e.fact.manifest.package}} · {{e.fact.manifest.target_sdk}}</td></tr><tr><th>Security review priority</th><td>{{e.fact.security_score}}/100 — separate from malware triage; not a probability</td></tr><tr><th>Structured inspection</th><td>{{e.fact.dex_files|length}} DEX files · {{e.fact.manifest.permissions|length}} permissions · {{e.fact.url_count}} URL literals</td></tr></table><h3>Security findings</h3><table><tr><th>Severity / finding</th><th>Source and interpretation</th></tr>{% for f in e.fact.security_findings[:40] %}<tr><td><span class="severity {{f.severity|lower}}">{{f.severity}}</span><br><strong>{{f.title}}</strong></td><td><code>{{f.location}}</code><p>{{f.detail}}</p></td></tr>{% else %}<tr><td colspan="2">No configured Android security rule matched; this does not establish safety.</td></tr>{% endfor %}</table>{% if e.fact.get('concealment',{}).get('review_signals') %}<h3>Protection and visibility concerns</h3><table><tr><th>Signal</th><th>Meaning</th></tr>{% for signal in e.fact.concealment.review_signals[:20] %}<tr><td>{{signal.title}}</td><td>{{signal.interpretation}}</td></tr>{% endfor %}</table>{% endif %}<h3>Referenced capabilities</h3><ul>{% for c in e.fact.capabilities %}<li>{{c.name}} — static API references; see runtime observations for execution evidence.</li>{% endfor %}</ul><p class="section-note">Evidence {{e.id}}. {{e.fact.coverage_warnings|join('; ')}} {{e.fact.limitations|join(' ')}}</p>{% endfor %}
+{% for e in report.evidence if e.kind=='android' and e.fact.get('learned_classifier') %}
+{% set ml=e.fact.learned_classifier %}<h2>Learned Android code classification</h2>
+<table><tr><th>Assessment</th><td>{{'Elevated statistical risk' if ml.get('detected') else 'Below alert threshold' if ml.status=='completed' else 'Incomplete model assessment'}}</td></tr><tr><th>Model / features</th><td>{{ml.get('model_version','Unavailable')}} · {{ml.get('active_features','—')}} recognized features</td></tr></table>
+<p>{{ml.interpretation}}</p>
+{% if ml.get('explanations') %}<table><thead><tr><th>Influential feature</th><th>Observed / effect</th></tr></thead><tbody>{% for f in ml.explanations %}<tr><td><code>{{f.feature}}</code></td><td>{{'Present' if f.present else 'Absent'}} · {{f.effect}} model score</td></tr>{% endfor %}</tbody></table>{% endif %}
+<p class="section-note">{{ml.coverage_warnings|join('; ')}} Raw output {{ml.get('raw_score','—')}}; threshold {{ml.get('threshold','—')}}. These values are not malware probabilities. Evidence {{e.id}}.</p>
+{% endfor %}
+<h2 id="identity" class="section-heading section-start">File identity</h2><table class="metadata"><tr><th>Filename</th><td>{{report.sample.filename}}</td></tr><tr><th>Size / type</th><td>{{report.sample.size}} bytes · {{report.sample.mime}}</td></tr><tr><th>Review verdict</th><td>{{report.sample.verdict|replace('_',' ')}} · {{'Human reviewed' if report.sample.human_reviewed else 'Not human reviewed'}}</td></tr><tr><th>SHA-256</th><td><code>{{report.sample.sha256}}</code></td></tr><tr><th>SHA-1 / MD5</th><td><code>{{report.sample.sha1}}<br>{{report.sample.md5}}</code></td></tr><tr><th>Analysis run</th><td><code>{{report.analysis.id}}</code></td></tr></table>
+<h2 id="coverage" class="section-heading">Analysis coverage</h2><table><thead><tr><th style="width:18%">Engine</th><th style="width:19%">Status</th><th>Version and limitations</th></tr></thead><tbody>{% for s in report.coverage %}<tr><td>{{s.name}}</td><td><span class="chip {{s.status}}">{{s.status}}</span></td><td>{{s.tool_version}}{% if s.diagnostic %}<br>{{s.diagnostic[:350]}}{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% if 'rules' in report.included_sections|default([]) %}<h2 id="rules" class="section-heading">Independent static checks</h2>{% for e in report.evidence if e.kind=='heuristics' %}{% for f in e.fact.findings %}<div class="finding">{{f.title}}<br><small>{{f.origin}} · {{f.interpretation}}</small><br><span class="citation">Evidence {{e.id}}</span></div>{% else %}<p>No configured independent pattern matched. This does not establish safety.</p>{% endfor %}{% endfor %}<h2>Signature and capability findings</h2><table><thead><tr><th>Source</th><th>Finding</th><th>Meaning</th></tr></thead><tbody>{% for e in report.evidence if e.kind=='antivirus' %}{% for detection in e.fact.detections %}<tr><td>ClamAV</td><td>{{detection}}</td><td>Local antivirus signature detection.</td></tr>{% endfor %}{% endfor %}{% for e in report.evidence if e.kind=='yara' %}{% for match in e.fact.matches %}<tr><td>YARA</td><td>{{match.rule}}</td><td>Static signature match; family attribution requires review.</td></tr>{% endfor %}{% endfor %}</tbody></table><p class="section-note">Static capabilities can be benign or dual-use; they are not proof of execution. Complete rule evidence and mappings are in JSON.</p>{% endif %}
+{% for e in report.evidence if e.kind=='heuristics' and e.fact.get('deep_analysis') %}
+{% set deep=e.fact.deep_analysis %}<h2 class="section-heading section-start">Deeper code analysis</h2>
+<p class="section-note">{{deep.status}} · evidence {{e.id}}. These additional observations do not automatically change the malware score.</p>
+{% set flow=deep.get('flowdroid',{}) %}<h3>Source-to-destination paths</h3><p>{{flow.get('status','not performed')}} · {{flow.get('flow_count',0)}} modeled paths. {{flow.get('interpretation','')}}</p>
+<table><thead><tr><th>Source</th><th>Destination</th></tr></thead><tbody>{% for f in flow.get('flows',[])[:12] %}<tr><td><code>{{f.source.get('Method')}}<br>{{f.source.get('Statement')}}</code></td><td><code>{{f.sink.get('Method')}}<br>{{f.sink.get('Statement')}}</code></td></tr>{% else %}<tr><td colspan="2">No structured paths available. This does not establish safety.</td></tr>{% endfor %}</tbody></table>
+{% set native=deep.get('native',{}) %}<h3>Native code</h3><table><thead><tr><th>Library</th><th>JNI entry points / coverage</th></tr></thead><tbody>{% for lib in native.get('libraries',[]) %}<tr><td><code>{{lib.member}}</code><br>{{lib.status}}</td><td>{% for entry in lib.get('jni_entries',[]) %}<code>{{entry.name}}</code><br>{% endfor %}{{lib.get('diagnostic','')}}</td></tr>{% else %}<tr><td colspan="2">No native library analysis selected or available.</td></tr>{% endfor %}</tbody></table><p class="section-note">{{native.get('interpretation','')}} {{deep.get('coverage_warnings',[])|join('; ')}} Full paths and bounded decompilation are retained in JSON.</p>
+{% endfor %}
+{% if 'indicators' in report.included_sections|default([]) %}<h2 id="indicators" class="section-heading section-start">Extracted indicators</h2><p class="section-note">Candidate strings, not observed connections or confirmed C2. Showing up to 100 URL indicators followed by up to 30 other indicators. Full source locations are in JSON.</p><table><thead><tr><th style="width:18%">Type</th><th>Value</th><th style="width:25%">Evidence</th></tr></thead><tbody>{% for e in report.evidence if e.kind=='indicator' and e.fact.type=='url' %}{% if loop.index<=100 %}<tr><td>{{e.fact.type}}</td><td><code>{{e.fact.value}}</code></td><td><code>{{e.id}}</code></td></tr>{% endif %}{% endfor %}{% for e in report.evidence if e.kind=='indicator' and e.fact.type!='url' %}{% if loop.index<=30 %}<tr><td>{{e.fact.type}}</td><td><code>{{e.fact.value}}</code></td><td><code>{{e.id}}</code></td></tr>{% endif %}{% endfor %}</tbody></table>{% endif %}
+{% if 'intelligence' in report.included_sections|default([]) %}<h2 id="reputation" class="section-heading">External reputation</h2><table><thead><tr><th>Provider</th><th>Status</th><th>Provider assertion</th></tr></thead><tbody>{% for p in report.provider_assertions %}<tr><td>{{p.provider}}</td><td>{{p.status}}</td><td>{% if p.data.get('detections') %}{{p.data.detections.get('malicious',0)}} engines reported malicious; {{p.data.detections.get('suspicious',0)}} suspicious.{% else %}{{p.data.get('family_label') or p.data.get('meaning') or p.data.get('reason','No detection assertion available')}}{% endif %}<br><small>{{p.created_at}}</small></td></tr>{% else %}<tr><td colspan="3">External lookups not performed. No reputation verdict is available.</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if 'dynamic' in report.included_sections|default([]) %}<h2 id="runtime" class="section-heading section-start">Android runtime observation</h2>{% for task in report.dynamic_analysis %}<p>Android VM job {{task.remote_id}} · <span class="chip {{task.status}}">{{task.status}}</span></p>{% if task.status=='completed' %}<table><tr><th>Package / guest</th><td>{{task.data.get('package')}} · {{task.data.get('info',{}).get('guest')}}</td></tr><tr><th>Observation window</th><td>{{task.data.get('info',{}).get('duration_seconds')}} seconds; fresh disposable guest</td></tr><tr><th>Captured events</th><td>{{task.data.get('events',[])|length}} · internet and LAN access blocked</td></tr></table>{% set observer=task.data.get('instrumentation',{}) %}{% if observer %}<h3>Instrumented follow-up: {{observer.get('status')}}</h3><p class="section-note">Separate execution with selected Java API hooks, bounded timing changes, and a permissive guest SELinux policy. Host containment remains active. Captured plaintext is evidence from the target process, not proof of C2 or malicious intent.</p><table><tr><th>Observed content</th><th>Recovered URLs / integrity</th></tr>{% for payload in observer.get('payloads',[]) %}<tr><td>{{payload.kind}} · {{payload.size}} bytes · DEX: {{payload.get('is_dex')}}</td><td>{{payload.get('url_literals',[])|join('; ')}}<br><code>{{payload.sha256}}</code></td></tr>{% else %}<tr><td colspan="2">No payload bytes captured. This does not prove that no encrypted payload exists.</td></tr>{% endfor %}</table><h3>Timing interventions</h3><table><tr><th>API</th><th>Requested → observed delay</th></tr>{% for item in observer.get('interventions',[])[:20] %}<tr><td>{{item.detail.api}}</td><td>{{item.detail.requested_ms}} → {{item.detail.effective_ms}} ms</td></tr>{% else %}<tr><td colspan="2">No selected delay was shortened.</td></tr>{% endfor %}</table><ul>{% for limit in observer.get('limitations',[]) %}<li>{{limit}}</li>{% endfor %}</ul>{% endif %}{% if task.data.get('scenarios') %}{% set sc=task.data.scenarios %}<h3>Reproducible guest scenarios</h3><p class="section-note">{{sc.version}} · fresh starting state per phase: {{sc.fresh_state_per_phase}}. Fixtures contain synthetic data only.</p><table><tr><th>Phase</th><th>Synthetic file changes</th></tr>{% for phase in ['baseline','instrumented'] %}{% set diff=sc.get(phase,{}).get('file_changes',{}) %}<tr><td>{{phase}}</td><td>Removed: {{diff.get('removed',[])|join(', ') or 'none'}}<br>Created: {{diff.get('created',[])|join(', ') or 'none'}}<br>Changed: {{diff.get('changed',[])|join(', ') or 'none'}}</td></tr>{% endfor %}</table><p class="section-note">File differences alone do not establish process attribution or malicious intent. Full before/after hashes are in JSON.</p>{% set sim=sc.get('network_simulation',{}) %}<h3>Isolated HTTP simulation</h3><p>{{sim.get('status','not performed')}} · {{sim.get('events',[])|length}} recorded requests. No outbound forwarding; responses are synthetic empty JSON, not real server content.</p><p class="section-note">{{sim.get('limitations',[])|join(' ')}}</p>{% endif %}<h3>Observed DNS requests</h3><table><tr><th>Requested name</th><th>Attribution</th></tr>{% for item in task.data.get('network',{}).get('dns',[])[:30] %}<tr><td><code>{{item.request}}</code></td><td>Guest traffic; app attribution and C2 unconfirmed</td></tr>{% else %}<tr><td colspan="2">No DNS requests captured in this observation window.</td></tr>{% endfor %}</table><h3>Network attempts</h3><table><tr><th>Destination</th><th>Port / protocol</th></tr>{% for item in task.data.get('network',{}).get('connections',[])[:30] %}<tr><td><code>{{item.destination}}</code></td><td>{{item.port}} / {{item.protocol}}</td></tr>{% else %}<tr><td colspan="2">No IP attempts captured.</td></tr>{% endfor %}</table><ul>{% for limit in task.data.get('limitations',[]) %}<li>{{limit}}</li>{% endfor %}</ul><p class="section-note">Detailed process, service and event records are frozen in the JSON report. No observed traffic is automatically classified as C2.</p>{% else %}<div class="notice diagnostic">{{task.diagnostic}}</div>{% endif %}{% else %}<div class="notice">Not performed. No runtime verdict is available.</div>{% endfor %}{% endif %}
+{% if 'ai' in report.included_sections|default([]) %}{% set other = report.ai_narratives|rejectattr('question','equalto','Automatic assessment: summarize the most important findings and recommended action.')|list %}{% if other %}<h2>Additional AI investigations</h2>{% for n in other[:3] %}<h3>{{n.question}}</h3><small>{{n.model}} · {{n.created_at}}</small>{% for claim in n.result.get('claims',[])[:5] %}<p>{{claim.text}}<br><span class="citation">{{claim.evidence_ids|join(' · ')}}</span></p>{% endfor %}{% endfor %}{% endif %}<h2>Citation provenance</h2><p>Full cited facts, tool versions and source locations are frozen in the JSON export, including older runs and authorized comparison samples.</p>{% endif %}
+{% if 'notes' in report.included_sections|default([]) %}<h2>Analyst notes</h2>{% for note in report.notes %}<p>{{note.text}}</p>{% else %}<p>No analyst notes recorded.</p>{% endfor %}{% endif %}
+{% if 'ai' in sections and ai.get('reverse_review',{}).get('hypotheses') %}
+<h2 id="ai-evidence" class="section-heading section-start">AI evidence appendix</h2>
+<p class="section-note">Stored evidence supplied to the model. These source facts are separate from the model’s interpretation.</p>
+{% for h in ai.reverse_review.hypotheses %}{% for source in h.sources %}
+<h3>{{source.atom_id}} · {{source.kind|replace('_',' ')}}</h3>
+<p class="citation">Evidence {{source.evidence_id}}</p>
+{% if source.fact is mapping %}{% for key,value in source.fact.items() %}<div class="evidence-record"><div class="eyebrow">{{key|replace('_',' ')}}</div>{% if value is mapping or (value is sequence and value is not string) %}<code>{{value|tojson}}</code>{% else %}<div>{{value}}</div>{% endif %}</div>{% endfor %}{% else %}<div class="evidence-record">{{source.fact}}</div>{% endif %}
+{% endfor %}{% endfor %}{% endif %}
+<h2 id="scope" class="section-heading">Scope and limitations</h2><ul>{% for limit in report.limitations %}<li>{{limit}}</li>{% endfor %}</ul><p class="section-note">Selected sections: {{report.included_sections|default([])|join(', ')}}. This report is an assessment of the available evidence, not a safety certificate.</p>
+
+</body></html>

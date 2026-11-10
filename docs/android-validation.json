@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "case": "independent DEX baseline",
+      "passed": true,
+      "expected": 57,
+      "found": 57,
+      "missing": []
+    },
+    {
+      "case": "original APK structural coverage",
+      "passed": true,
+      "dex": [
+        {
+          "member": "classes.dex",
+          "bytes": 6125692,
+          "sha256": "0eb27df9847d5709df0cd2677baaf66ee3226e45b132149dc3039456dde79533",
+          "strings": 40878,
+          "classes": 6529
+        }
+      ],
+      "counts": {
+        "strings_inspected": 44996,
+        "methods_inspected": 40188
+      }
+    },
+    {
+      "case": "source-located capabilities",
+      "passed": true
+    },
+    {
+      "case": "identifier false positives removed",
+      "passed": true
+    },
+    {
+      "case": "hello-world.apk",
+      "passed": true,
+      "security_findings": 0,
+      "url_count": 1
+    },
+    {
+      "case": "ordinary hello-world negative control",
+      "passed": true
+    },
+    {
+      "case": "TestActivity.apk",
+      "passed": true,
+      "security_findings": 1,
+      "url_count": 0
+    },
+    {
+      "case": "com.politedroid_4.apk",
+      "passed": true,
+      "security_findings": 1,
+      "url_count": 0
+    },
+    {
+      "case": "multidex plus plain/UTF16/nested Base64/defanged assets",
+      "passed": true,
+      "missing": []
+    },
+    {
+      "case": "decoded indicator provenance",
+      "passed": true
+    },
+    {
+      "case": "embedded script reaches independent malware scoring",
+      "passed": true
+    },
+    {
+      "case": "malformed DEX produces explicit gap",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Static APK regression tests; no APK execution, no external endpoint requests, no universal malware detection claim."
+}

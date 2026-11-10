@@ -1,0 +1,15 @@
+{
+  "name": "aegis-android-observer",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild agent.js --bundle --minify --format=iife --platform=neutral --outfile=dist/agent.js"
+  },
+  "dependencies": {
+    "buffer": "6.0.3",
+    "frida-java-bridge": "7.0.13"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

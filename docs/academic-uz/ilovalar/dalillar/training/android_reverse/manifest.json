@@ -1,0 +1,26 @@
+{
+  "schema": "android-llm-sft-pilot-v1",
+  "sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+  "splits": {
+    "train": 22,
+    "validation": 4,
+    "test": 12
+  },
+  "provenance_counts": {
+    "real_apk_excerpt": 17,
+    "synthetic": 21
+  },
+  "annotation": "Codex-authored targets; not independently expert-adjudicated.",
+  "full_context_evaluation": {
+    "sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+    "cases": 2,
+    "scope": "Same two held-out APKs at full context size; not additional independent samples."
+  },
+  "limitations": [
+    "Small development pilot; no detection accuracy estimate.",
+    "APK/family and exact evidence disjoint across splits, but Android APIs and common concepts overlap.",
+    "Existing development APKs were previously inspected; this is not an untouched independent malware benchmark.",
+    "No malware family label or AV verdict is used as the target for an excerpt.",
+    "Synthetic examples are not actual malware executions."
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "completed_at": "2026-10-23T07:19:18.573936+00:00",
+  "backend_tests": 289,
+  "frontend_tests": 6,
+  "python_lint_and_typing": "passed",
+  "frontend_lint_types_and_build": "passed",
+  "static_benchmark_files_unchanged_during_both_batches": true,
+  "final_freeze": "docs/android-benign-release-freeze.json",
+  "deployment": {
+    "backend_hashes_verified": {
+      "services/analysis/android.py": "9e27a001baeeb51d49666b8efb2216e5e1d4f64910febcfcf6d78e8c4bf70f26",
+      "services/analysis/android_paths.py": "7bd5b92056a56761ebf4d1a91bee3b60a65ffe22fcd8454a5fed4f1d0fce58cf",
+      "services/analysis/android_registers.py": "66404a4ea23cbc775af184b0c56f73e97120bb5bfa0add81664ec2a86779ff20",
+      "services/analysis/android_deep.py": "2be4bb0c8c2a15dfa97826b82c3fc557babed508d583cd5cdfc96f5791aa976a",
+      "services/analysis/storage.py": "c85aecc66fb8dba40220823213763f29ea5c448a88ad802c4a387a30cafd80ca",
+      "services/analysis/antivirus.py": "72f8b0c67d088131bbd1367253c0a84d9d21a43607bc71009dd486471518541e",
+      "services/analysis/extract.py": "0a7ea55ad591b4cf0a813d9038f06c26b15769b717c0f9bfd1febd98dd2dbd87",
+      "apps/api/aegis/config.py": "ed0f14dfbcf2da45e53122510545c465b5132ee244b92d62b9faf1a84b816892",
+      "services/sandbox/scenarios.py": "44adb1ae205c2c1aea8c979c9e13f540607ab12103981862d47d60f4de1f642b"
+    },
+    "config": {
+      "upload": 134217728,
+      "expanded": 268435456
+    },
+    "guest_code_matches_live_validated_candidate": true,
+    "guest_hashes": {
+      "/opt/android_guest.py": "6b91c52939a36d3bd2e31d7f18b51cad11130c395d595d2f3ba28380528daf75",
+      "/app/services/sandbox/scenarios.py": "44adb1ae205c2c1aea8c979c9e13f540607ab12103981862d47d60f4de1f642b",
+      "/app/services/sandbox/observations.py": "815ebcbcf964854a53dba2fd89118af35f9263080e33ac8dde382f2c6157bcf9",
+      "/app/services/sandbox/instrumentation.py": "a52215287e99d0183b203a706d64f64dbdfbed8c268a6ba53b7d17355e096ff7",
+      "/app/services/sandbox/network_simulation.py": "ecbabcf407f92ebade14172d5282ac8c8b18724cf78513e54438892bb4d89978",
+      "/opt/observer.js": "b8f572dd0410c141127d94cdefb22442e9f0c93277ee9b393903aa137e66d908"
+    },
+    "images": {
+      "aegisre-api:android": "sha256:51ebe7da1403d650881e732d10a8e60fa464e23ab720e6f79b985ad3d14dba50",
+      "aegisre-android-sandbox:local": "sha256:0f5ca68870d357f9ced57f93d4b30b78e67639e473b64307df37e3e56facec8f",
+      "aegisre-android-sandbox:benign-readiness-candidate": "sha256:93a6dd1ea963e0af539656ff907b18586f22ce5d2a5f9480601c69f075d7e7f8"
+    },
+    "broker_sha256": "b8e552d281b8591b408294f76a5cff816cb86b1bcf5b70b8e8f3ffd712162f40"
+  },
+  "readiness": {
+    "8000": {
+      "status": 200,
+      "body": {
+        "database": "ok",
+        "redis": "ok"
+      }
+    },
+    "8001": {
+      "status": 200,
+      "body": {
+        "database": "ok",
+        "redis": "ok"
+      }
+    },
+    "3000": {
+      "status": 200
+    },
+    "3001": {
+      "status": 200
+    }
+  },
+  "original_live_upload": {
+    "started_at": "2026-10-23T06:29:17.091318+00:00",
+    "upload_ack_seconds": 3.568,
+    "timing_origin": "Client upload action",
+    "sample_id": "cd5ca988-a004-4b71-851e-6b20b27b40f5",
+    "analysis_id": "2cb129d3-628e-4f92-a712-a26ed8bc68cb",
+    "sha256": "e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec",
+    "size_bytes": 113880067,
+    "deduplicated": false,
+    "poll_interval_seconds": 2,
+    "events": [
+      {
+        "elapsed_seconds": 3.675,
+        "phase": "Identifying file",
+        "percent": 0,
+        "analysis": "running",
+        "stages": {
+          "antivirus": "queued",
+          "android": "queued",
+          "strings": "queued",
+          "indicators": "queued",
+          "yara": "queued",
+          "heuristics": "queued",
+          "score": "queued",
+          "metadata": "running"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 13.995,
+        "phase": "Checking for malware",
+        "percent": 10,
+        "analysis": "running",
+        "stages": {
+          "android": "queued",
+          "strings": "queued",
+          "indicators": "queued",
+          "yara": "queued",
+          "heuristics": "queued",
+          "score": "queued",
+          "metadata": "completed",
+          "antivirus": "running"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 106.741,
+        "phase": "Inspecting Android code",
+        "percent": 20,
+        "analysis": "running",
+        "stages": {
+          "strings": "queued",
+          "indicators": "queued",
+          "yara": "queued",
+          "heuristics": "queued",
+          "score": "queued",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "running"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 137.548,
+        "phase": "Matching threat rules",
+        "percent": 50,
+        "analysis": "running",
+        "stages": {
+          "heuristics": "queued",
+          "score": "queued",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "running"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 139.62,
+        "phase": "Checking suspicious patterns",
+        "percent": 60,
+        "analysis": "running",
+        "stages": {
+          "score": "queued",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed",
+          "heuristics": "running"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 147.908,
+        "phase": "Android VM analysis",
+        "percent": 85,
+        "analysis": "completed",
+        "stages": {
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed",
+          "heuristics": "completed",
+          "score": "completed"
+        },
+        "dynamic": {
+          "id": "9f4c29f8-5011-5dfb-a400-65098bb0ead8",
+          "status": "running"
+        },
+        "ai_status": "not_generated",
+        "ai_id": null,
+        "report": {},
+        "risk_score": 0
+      },
+      {
+        "elapsed_seconds": 390.331,
+        "phase": "AI analysis",
+        "percent": 90,
+        "analysis": "completed",
+        "stages": {
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed",
+          "heuristics": "completed",
+          "score": "completed"
+        },
+        "dynamic": {
+          "id": "9f4c29f8-5011-5dfb-a400-65098bb0ead8",
+          "status": "completed"
+        },
+        "ai_status": "running",
+        "ai_id": "db01b526-3123-5280-867d-5ec15df3b9b3",
+        "report": {},
+        "risk_score": 0
+      },
+      {
+        "elapsed_seconds": 698.316,
+        "phase": "Preparing report",
+        "percent": 95,
+        "analysis": "completed",
+        "stages": {
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed",
+          "heuristics": "completed",
+          "score": "completed"
+        },
+        "dynamic": {
+          "id": "9f4c29f8-5011-5dfb-a400-65098bb0ead8",
+          "status": "completed"
+        },
+        "ai_status": "completed",
+        "ai_id": "db01b526-3123-5280-867d-5ec15df3b9b3",
+        "report": {
+          "id": "a4dab303-6c99-577f-b107-fded7a5a2e73",
+          "status": "running"
+        },
+        "risk_score": 0
+      },
+      {
+        "elapsed_seconds": 702.572,
+        "phase": "Complete",
+        "percent": 100,
+        "analysis": "completed",
+        "stages": {
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed",
+          "heuristics": "completed",
+          "score": "completed"
+        },
+        "dynamic": {
+          "id": "9f4c29f8-5011-5dfb-a400-65098bb0ead8",
+          "status": "completed"
+        },
+        "ai_status": "completed",
+        "ai_id": "db01b526-3123-5280-867d-5ec15df3b9b3",
+        "report": {
+          "id": "a4dab303-6c99-577f-b107-fded7a5a2e73",
+          "status": "completed"
+        },
+        "risk_score": 0
+      }
+    ],
+    "workflow_terminal_seconds": 702.608,
+    "runtime_ai_binding_verified": true,
+    "workflow_reached_terminal_state": true,
+    "pdf_pages": 14,
+    "pdf_sample_hash_verified": true,
+    "report_downloaded_seconds": 703.908,
+    "browser_errors": [],
+    "finished_at": "2026-10-23T06:41:03.264918+00:00"
+  },
+  "fixed_runtime": {
+    "retry_runtime_through_report_seconds": 499.029,
+    "runtime_id": "6002c0a9-ebe2-41b8-9e17-bcc2f96a7742",
+    "sample_id": "cd5ca988-a004-4b71-851e-6b20b27b40f5",
+    "report_id": "2a338143-e12d-5fe3-949e-6b1f24b1200a",
+    "runtime_ai_binding_verified": true
+  },
+  "fixed_runtime_report_checks": {
+    "pdf_pages": 15,
+    "pdf_sample_hash_verified": true,
+    "runtime_ai_binding_verified": true,
+    "runtime_coverage_warnings": [],
+    "reset_verification": {
+      "baseline": true,
+      "synthetic-http": true,
+      "instrumented": true
+    },
+    "scenario_version": "android-scenarios-v3",
+    "score": 0,
+    "decision": "inconclusive",
+    "current_assurance_excludes_resolved_storage_error": true,
+    "current_ai_excludes_resolved_storage_error": true,
+    "report_preserves_prior_runtime_history": true
+  },
+  "workflow_summary": "The real 108.6 MiB Termux upload completed all eight static stages, runtime, automatic CPU AI and PDF download in 703.9 seconds under shared load. Its original runtime exposed a fresh-guest storage race. After the fix, a runtime-only retry verified all three fresh scenarios with no runtime coverage warnings and generated a new bound AI/PDF result in 499.0 seconds. This retry excludes upload/static time. Static/native/size gaps still make the overall verdict inconclusive. Earlier runtime history remains in the report.",
+  "downloads": [
+    "/home/arcanum/Downloads/AegisRE-Benign-Validation-20261023.pdf",
+    "/home/arcanum/Downloads/AegisRE-Termux-Benign-Check-20261023.pdf"
+  ]
+}

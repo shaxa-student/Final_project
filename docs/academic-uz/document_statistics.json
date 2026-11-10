@@ -1,0 +1,16 @@
+{
+  "pages": 48,
+  "sections": 30,
+  "tables": 30,
+  "figures": 6,
+  "references": 42,
+  "apk_rows": 145,
+  "training_files": 25,
+  "features": 621,
+  "llm_examples": 38,
+  "software_dependency_rows": 632,
+  "word_count_approx": 8831,
+  "pdf_text_characters": 83334,
+  "source_cutoff": "2026-10-23",
+  "detector_changed_for_document": false
+}

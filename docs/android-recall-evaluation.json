@@ -1,0 +1,2216 @@
+{
+  "scope": "Static-only risk detection. AI and sandbox accuracy are not measured. Development corpora cannot establish independent accuracy.",
+  "groups": {
+    "Before: untouched 40-APK baseline": {
+      "combined": {
+        "samples": 40,
+        "invalid_inputs_rejected": 0,
+        "malware": 40,
+        "benign": 0,
+        "true_positives": 24,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 16,
+        "abstentions": 5,
+        "recall": 0.6,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.44595893660346186,
+          0.7365167431570808
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "score"
+      },
+      "signature_independent": {
+        "samples": 40,
+        "invalid_inputs_rejected": 0,
+        "malware": 40,
+        "benign": 0,
+        "true_positives": 23,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 17,
+        "abstentions": 6,
+        "recall": 0.575,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.42195068541991065,
+          0.7149060744004962
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "independent_score"
+      }
+    },
+    "After: same 40 APKs, now regression": {
+      "combined": {
+        "samples": 40,
+        "invalid_inputs_rejected": 0,
+        "malware": 40,
+        "benign": 0,
+        "true_positives": 30,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 10,
+        "abstentions": 2,
+        "recall": 0.75,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.5980603857923197,
+          0.858128813609037
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Previously used regression samples cannot establish independent reliability",
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "score"
+      },
+      "signature_independent": {
+        "samples": 40,
+        "invalid_inputs_rejected": 0,
+        "malware": 40,
+        "benign": 0,
+        "true_positives": 29,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 11,
+        "abstentions": 3,
+        "recall": 0.725,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.5716504419378943,
+          0.8389198375233267
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Previously used regression samples cannot establish independent reliability",
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "independent_score"
+      }
+    },
+    "Earlier 30 malware: regression safeguard": {
+      "combined": {
+        "samples": 30,
+        "invalid_inputs_rejected": 0,
+        "malware": 30,
+        "benign": 0,
+        "true_positives": 29,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 1,
+        "abstentions": 1,
+        "recall": 0.9666666666666667,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.8332960900859082,
+          0.9940914096183874
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Previously used regression samples cannot establish independent reliability",
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "score"
+      },
+      "signature_independent": {
+        "samples": 30,
+        "invalid_inputs_rejected": 0,
+        "malware": 30,
+        "benign": 0,
+        "true_positives": 25,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 5,
+        "abstentions": 2,
+        "recall": 0.8333333333333334,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.6643564949358398,
+          0.9266345762815145
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Previously used regression samples cannot establish independent reliability",
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "independent_score"
+      }
+    },
+    "Previously used 30 benign controls": {
+      "combined": {
+        "samples": 30,
+        "invalid_inputs_rejected": 0,
+        "malware": 0,
+        "benign": 30,
+        "true_positives": 0,
+        "false_positives": 0,
+        "true_negatives": 14,
+        "missed_or_abstained_malware": 0,
+        "abstentions": 16,
+        "recall": null,
+        "false_positive_rate": 0.0,
+        "specificity_including_abstentions": 0.4666666666666667,
+        "recall_95ci": [
+          0.0,
+          1.0
+        ],
+        "specificity_95ci": [
+          0.30232388907699753,
+          0.638577003801267
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Previously used regression samples cannot establish independent reliability",
+          "Fewer than 100 independently labelled samples in either class",
+          "Fewer than 10 malware families",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "score"
+      },
+      "signature_independent": {
+        "samples": 30,
+        "invalid_inputs_rejected": 0,
+        "malware": 0,
+        "benign": 30,
+        "true_positives": 0,
+        "false_positives": 0,
+        "true_negatives": 14,
+        "missed_or_abstained_malware": 0,
+        "abstentions": 16,
+        "recall": null,
+        "false_positive_rate": 0.0,
+        "specificity_including_abstentions": 0.4666666666666667,
+        "recall_95ci": [
+          0.0,
+          1.0
+        ],
+        "specificity_95ci": [
+          0.30232388907699753,
+          0.638577003801267
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Previously used regression samples cannot establish independent reliability",
+          "Fewer than 100 independently labelled samples in either class",
+          "Fewer than 10 malware families",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "independent_score"
+      }
+    },
+    "Untouched 20 malware: post-freeze check": {
+      "combined": {
+        "samples": 20,
+        "invalid_inputs_rejected": 0,
+        "malware": 20,
+        "benign": 0,
+        "true_positives": 11,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 9,
+        "abstentions": 1,
+        "recall": 0.55,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "score"
+      },
+      "signature_independent": {
+        "samples": 20,
+        "invalid_inputs_rejected": 0,
+        "malware": 20,
+        "benign": 0,
+        "true_positives": 11,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 9,
+        "abstentions": 1,
+        "recall": 0.55,
+        "false_positive_rate": null,
+        "specificity_including_abstentions": null,
+        "recall_95ci": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "specificity_95ci": [
+          0.0,
+          1.0
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Fewer than 100 independently labelled samples in either class",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "independent_score"
+      }
+    },
+    "Five functional benign apps: post-freeze check": {
+      "combined": {
+        "samples": 5,
+        "invalid_inputs_rejected": 0,
+        "malware": 0,
+        "benign": 5,
+        "true_positives": 0,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 0,
+        "abstentions": 5,
+        "recall": null,
+        "false_positive_rate": 0.0,
+        "specificity_including_abstentions": 0.0,
+        "recall_95ci": [
+          0.0,
+          1.0
+        ],
+        "specificity_95ci": [
+          0.0,
+          0.43448246478317476
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Fewer than 100 independently labelled samples in either class",
+          "Fewer than 10 malware families",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "score"
+      },
+      "signature_independent": {
+        "samples": 5,
+        "invalid_inputs_rejected": 0,
+        "malware": 0,
+        "benign": 5,
+        "true_positives": 0,
+        "false_positives": 0,
+        "true_negatives": 0,
+        "missed_or_abstained_malware": 0,
+        "abstentions": 5,
+        "recall": null,
+        "false_positive_rate": 0.0,
+        "specificity_including_abstentions": 0.0,
+        "recall_95ci": [
+          0.0,
+          1.0
+        ],
+        "specificity_95ci": [
+          0.0,
+          0.43448246478317476
+        ],
+        "target_90_percent_validated": false,
+        "gate_blockers": [
+          "Fewer than 100 independently labelled samples in either class",
+          "Fewer than 10 malware families",
+          "Reference labels are not independently verified",
+          "Corpus does not establish representative recent deployment coverage",
+          "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+        ],
+        "threshold": 70,
+        "score_key": "independent_score"
+      }
+    }
+  },
+  "recovered": [
+    {
+      "sha256": "0c4b08bec1251b1ebc715a7ef1a712cdcb4d37ce0093d88f7fa73b0e05bf7b0e",
+      "family": "CallerSpy",
+      "before": 0,
+      "after": 75,
+      "independent_after": 75,
+      "findings": [
+        {
+          "id": "android.concealed_background_surveillance",
+          "title": "Bulk private-data collection reaches component disabling alongside background recording",
+          "points": 75,
+          "origin": "Bounded Android semantic call-path correlation",
+          "evidence": [
+            {
+              "caller": {
+                "member": "classes.dex",
+                "method": "Lcom/sas/gplayservices/accesibility/MainActivity$1$1;->run()V",
+                "scope": "application",
+                "parameter_registers": [
+                  "v13"
+                ]
+              },
+              "private_collection_paths": {
+                "contacts": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity$1$1;->run()V",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v13"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity;->getContactsList()Ljava/util/ArrayList;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v7"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_contacts",
+                      "offset": 50,
+                      "api": "v1 ... v6, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "contacts",
+                        "offset": 38,
+                        "api": "v2, Landroid/provider/ContactsContract$CommonDataKinds$Phone;->CONTENT_URI Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/sas/gplayservices/accesibility/MainActivity;getContactsList()Ljava/util/ArrayList;"
+                },
+                "call_logs": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity$1$1;->run()V",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v13"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity;->getCallLogs(Landroid/content/Context;)Ljava/util/ArrayList;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v23"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_call_logs",
+                      "offset": 32,
+                      "api": "v1 ... v6, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "call_logs",
+                        "offset": 18,
+                        "api": "v2, Landroid/provider/CallLog$Calls;->CONTENT_URI Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/sas/gplayservices/accesibility/MainActivity;getCallLogs(Landroid/content/Context;)Ljava/util/ArrayList;"
+                },
+                "sms": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity$1$1;->run()V",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v13"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity;->getAllSms(Landroid/content/Context;)Ljava/util/ArrayList;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v15"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_sms",
+                      "offset": 38,
+                      "api": "v1 ... v6, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "sms",
+                        "offset": 22,
+                        "api": "v2, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/sas/gplayservices/accesibility/MainActivity;getAllSms(Landroid/content/Context;)Ljava/util/ArrayList;"
+                }
+              },
+              "disabling_path": {
+                "methods": [
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/sas/gplayservices/accesibility/MainActivity$1$1;->run()V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v13"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/sas/gplayservices/accesibility/MainActivity$insertUserDataLocally;->onPostExecute(Ljava/lang/Void;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v8",
+                      "v9"
+                    ]
+                  }
+                ],
+                "edges": [
+                  "AsyncTask.execute callback"
+                ],
+                "source_sites": [],
+                "sink_sites": [
+                  {
+                    "tag": "component_disable",
+                    "offset": 202,
+                    "api": "v3, v4, v5, v1, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V"
+                  }
+                ],
+                "sink": "Lcom/sas/gplayservices/accesibility/MainActivity$insertUserDataLocally;onPostExecute(Ljava/lang/Void;)V"
+              }
+            },
+            {
+              "caller": {
+                "member": "classes.dex",
+                "method": "Lcom/sas/gplayservices/accesibility/sync_data;->onRunJob(Lcom/evernote/android/job/Job$Params;)Lcom/evernote/android/job/Job$Result;",
+                "scope": "application",
+                "parameter_registers": [
+                  "v14",
+                  "v15"
+                ]
+              },
+              "private_collection_paths": {
+                "contacts": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/sync_data;->onRunJob(Lcom/evernote/android/job/Job$Params;)Lcom/evernote/android/job/Job$Result;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v14",
+                        "v15"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/sync_data;->getContactsList()Ljava/util/ArrayList;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v8"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_contacts",
+                      "offset": 66,
+                      "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "contacts",
+                        "offset": 54,
+                        "api": "v3, Landroid/provider/ContactsContract$CommonDataKinds$Phone;->CONTENT_URI Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/sas/gplayservices/accesibility/sync_data;getContactsList()Ljava/util/ArrayList;"
+                },
+                "call_logs": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/sync_data;->onRunJob(Lcom/evernote/android/job/Job$Params;)Lcom/evernote/android/job/Job$Result;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v14",
+                        "v15"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/sync_data;->getCallLogs(Landroid/content/Context;)Ljava/util/ArrayList;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v23"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_call_logs",
+                      "offset": 32,
+                      "api": "v1 ... v6, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "call_logs",
+                        "offset": 18,
+                        "api": "v2, Landroid/provider/CallLog$Calls;->CONTENT_URI Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/sas/gplayservices/accesibility/sync_data;getCallLogs(Landroid/content/Context;)Ljava/util/ArrayList;"
+                },
+                "sms": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/sync_data;->onRunJob(Lcom/evernote/android/job/Job$Params;)Lcom/evernote/android/job/Job$Result;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v14",
+                        "v15"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/sas/gplayservices/accesibility/MainActivity;->getAllSms(Landroid/content/Context;)Ljava/util/ArrayList;",
+                      "scope": "application",
+                      "parameter_registers": [
+                        "v15"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_sms",
+                      "offset": 38,
+                      "api": "v1 ... v6, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "sms",
+                        "offset": 22,
+                        "api": "v2, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/sas/gplayservices/accesibility/MainActivity;getAllSms(Landroid/content/Context;)Ljava/util/ArrayList;"
+                }
+              },
+              "disabling_path": {
+                "methods": [
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/sas/gplayservices/accesibility/sync_data;->onRunJob(Lcom/evernote/android/job/Job$Params;)Lcom/evernote/android/job/Job$Result;",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v14",
+                      "v15"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/sas/gplayservices/accesibility/sync_data$insertUserDataLocally;->onPostExecute(Ljava/lang/Void;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v8",
+                      "v9"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/evernote/android/job/JobRequest;->schedule()I",
+                    "scope": "dependency_or_other",
+                    "parameter_registers": [
+                      "v1"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/evernote/android/job/JobManager;->schedule(Lcom/evernote/android/job/JobRequest;)V",
+                    "scope": "dependency_or_other",
+                    "parameter_registers": [
+                      "v7",
+                      "v8"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/evernote/android/job/JobApi;->isSupported(Landroid/content/Context;)Z",
+                    "scope": "dependency_or_other",
+                    "parameter_registers": [
+                      "v4",
+                      "v5"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/evernote/android/job/GcmAvailableHelper;->isGcmApiSupported(Landroid/content/Context;)Z",
+                    "scope": "dependency_or_other",
+                    "parameter_registers": [
+                      "v3"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/evernote/android/job/GcmAvailableHelper;->setServiceEnabled(Landroid/content/Context; Z)V",
+                    "scope": "dependency_or_other",
+                    "parameter_registers": [
+                      "v6",
+                      "v7"
+                    ]
+                  }
+                ],
+                "edges": [
+                  "AsyncTask.execute callback",
+                  "direct_call",
+                  "direct_call",
+                  "direct_call",
+                  "direct_call",
+                  "direct_call"
+                ],
+                "source_sites": [],
+                "sink_sites": [
+                  {
+                    "tag": "component_disable",
+                    "offset": 96,
+                    "api": "v0, v2, v5, v4, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V"
+                  }
+                ],
+                "sink": "Lcom/evernote/android/job/GcmAvailableHelper;setServiceEnabled(Landroid/content/Context;Z)V"
+              }
+            },
+            {
+              "background_recording": [
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/sas/gplayservices/accesibility/BROADCAST_RECEIVER/CallRecorderReceiver;->startRecording()V",
+                  "scope": "application",
+                  "parameter_registers": [
+                    "v2"
+                  ]
+                },
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/sas/gplayservices/accesibility/SERVICE/recording;->startRecording()V",
+                  "scope": "application",
+                  "parameter_registers": [
+                    "v4"
+                  ]
+                },
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/sas/gplayservices/accesibility/watchdog/RecordEnviormentService;->startRecording(Ljava/lang/String; Landroid/media/MediaRecorder; Lcom/sas/gplayservices/accesibility/DATABASE_OPERATIONS/schema/enviorment_recording; I)V",
+                  "scope": "application",
+                  "parameter_registers": [
+                    "v5",
+                    "v6",
+                    "v7",
+                    "v8",
+                    "v9"
+                  ]
+                }
+              ]
+            }
+          ],
+          "interpretation": "A common caller reaches queries of three distinct private providers and an explicit component-disable operation, including scheduled lifecycle callbacks. Separate background microphone-start code exists. Persistence of collected data and network transmission are not established by this finding. Static capability evidence does not prove execution, argument-level data flow, lack of consent or malicious intent. Authorized management and automation apps may require review too."
+        }
+      ]
+    },
+    {
+      "sha256": "0ea026ba05dc81043cf407e6d9da27ed432d9e45e7e2efdd74e6e837bd6948bb",
+      "family": "GhostClicker",
+      "before": 0,
+      "after": 75,
+      "independent_after": 75,
+      "findings": [
+        {
+          "id": "android.concealed_ad_touch_injection",
+          "title": "Synthetic press-and-release events reach input injection alongside ads and component disabling",
+          "points": 75,
+          "origin": "Bounded Android semantic call-path correlation",
+          "evidence": [
+            {
+              "synthetic_input_paths": [
+                {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/facebook/internal/logs/Logger;->a(Landroid/app/Activity; I I)V",
+                      "scope": "dependency_or_other",
+                      "parameter_registers": [
+                        "v21",
+                        "v22",
+                        "v23"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/facebook/internal/logs/r;->run()V",
+                      "scope": "dependency_or_other",
+                      "parameter_registers": [
+                        "v2"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "concrete Runnable scheduling callback"
+                  ],
+                  "source_sites": [
+                    {
+                      "tag": "touch_down_create",
+                      "offset": 176,
+                      "api": "v2 ... v17, Landroid/view/MotionEvent;->obtain(J J I I [Landroid/view/MotionEvent$PointerProperties; [Landroid/view/MotionEvent$PointerCoords; I I F F I I I I)Landroid/view/MotionEvent;"
+                    },
+                    {
+                      "tag": "touch_up_create",
+                      "offset": 226,
+                      "api": "v2 ... v17, Landroid/view/MotionEvent;->obtain(J J I I [Landroid/view/MotionEvent$PointerProperties; [Landroid/view/MotionEvent$PointerCoords; I I F F I I I I)Landroid/view/MotionEvent;"
+                    },
+                    {
+                      "tag": "touch_down_create",
+                      "offset": 276,
+                      "api": "v2 ... v17, Landroid/view/MotionEvent;->obtain(J J I I [Landroid/view/MotionEvent$PointerProperties; [Landroid/view/MotionEvent$PointerCoords; I I F F I I I I)Landroid/view/MotionEvent;"
+                    },
+                    {
+                      "tag": "touch_up_create",
+                      "offset": 326,
+                      "api": "v2 ... v17, Landroid/view/MotionEvent;->obtain(J J I I [Landroid/view/MotionEvent$PointerProperties; [Landroid/view/MotionEvent$PointerCoords; I I F F I I I I)Landroid/view/MotionEvent;"
+                    },
+                    {
+                      "tag": "scheduled_callback",
+                      "owner": "Lcom/facebook/internal/logs/r;",
+                      "method": "run()V",
+                      "offset": 364,
+                      "api": "v0, v2, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V"
+                    }
+                  ],
+                  "sink_sites": [
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 34,
+                      "api": "v0, v1, Landroid/webkit/WebView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z"
+                    },
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 44,
+                      "api": "v0, v1, Landroid/webkit/WebView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z"
+                    },
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 54,
+                      "api": "v0, v1, Landroid/webkit/WebView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z"
+                    },
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 64,
+                      "api": "v0, v1, Landroid/webkit/WebView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z"
+                    }
+                  ],
+                  "sink": "Lcom/facebook/internal/logs/r;run()V"
+                }
+              ]
+            },
+            {
+              "fullscreen_ad_calls": [
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/facebook/internal/logs/p;->onAdLoaded(Lcom/facebook/ads/Ad;)V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v1",
+                    "v2"
+                  ]
+                }
+              ],
+              "component_disabling": [
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/facebook/internal/logs/Logger;->z(Landroid/content/Context;)V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "interpretation": "Code creates ACTION_DOWN (0) and ACTION_UP (1) MotionEvents and reaches Instrumentation or WebView touch dispatch, directly or through a concrete scheduled Runnable. Fullscreen-ad presentation and component disabling also exist. This combination suggests concealed interaction automation; the clicked target and fraudulent ad attribution are not proven. Static capability evidence does not prove execution, argument-level data flow, lack of consent or malicious intent. Authorized management and automation apps may require review too."
+        }
+      ]
+    },
+    {
+      "sha256": "2add88505e9050a1c9e5887a9d9b52be30068cc14bba002f40be15e0be307630",
+      "family": "Ghimob",
+      "before": 0,
+      "after": 75,
+      "independent_after": 75,
+      "findings": [
+        {
+          "id": "android.accessibility_network_control",
+          "title": "A screen-reading accessibility service reaches network requests and interaction control",
+          "points": 75,
+          "origin": "Bounded Android semantic call-path correlation",
+          "evidence": [
+            {
+              "screen_listener": {
+                "member": "classes.dex",
+                "method": "Lcom/intelsyss/plugins/a2y;->onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V",
+                "scope": "application",
+                "parameter_registers": [
+                  "v19",
+                  "v20"
+                ]
+              },
+              "network": {
+                "methods": [
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/intelsyss/plugins/a2y;->onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v19",
+                      "v20"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/intelsyss/plugins/a2y;->i(Ljava/lang/String;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v19",
+                      "v20"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/intelsyss/plugins/a2y;->f()Z",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v11"
+                    ]
+                  }
+                ],
+                "edges": [
+                  "direct_call",
+                  "direct_call"
+                ],
+                "source_sites": [
+                  {
+                    "tag": "accessibility_text",
+                    "offset": 500,
+                    "api": "v20, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;"
+                  },
+                  {
+                    "tag": "accessibility_text",
+                    "offset": 512,
+                    "api": "v20, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;"
+                  }
+                ],
+                "sink_sites": [
+                  {
+                    "offset": 330,
+                    "api": "v5, Lokhttp3/Call;->execute()Lokhttp3/Response;",
+                    "tag": "http_request"
+                  }
+                ],
+                "sink": "Lcom/intelsyss/plugins/a2y;f()Z"
+              },
+              "interaction_control": {
+                "methods": [
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/intelsyss/plugins/a2y;->onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v19",
+                      "v20"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lcom/intelsyss/plugins/a2y;->w()V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v1"
+                    ]
+                  }
+                ],
+                "edges": [
+                  "direct_call"
+                ],
+                "source_sites": [
+                  {
+                    "tag": "accessibility_text",
+                    "offset": 500,
+                    "api": "v20, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;"
+                  },
+                  {
+                    "tag": "accessibility_text",
+                    "offset": 512,
+                    "api": "v20, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;"
+                  }
+                ],
+                "sink_sites": [
+                  {
+                    "tag": "accessibility_control",
+                    "offset": 10,
+                    "api": "v1, v0, Landroid/accessibilityservice/AccessibilityService;->performGlobalAction(I)Z"
+                  },
+                  {
+                    "tag": "accessibility_control",
+                    "offset": 18,
+                    "api": "v1, v0, Landroid/accessibilityservice/AccessibilityService;->performGlobalAction(I)Z"
+                  }
+                ],
+                "sink": "Lcom/intelsyss/plugins/a2y;w()V"
+              }
+            }
+          ],
+          "interpretation": "A real AccessibilityService event callback reaches screen-text reads, network requests and accessibility actions. Ordinary widget accessibility helpers do not meet this condition. Static capability evidence does not prove execution, argument-level data flow, lack of consent or malicious intent. Authorized management and automation apps may require review too."
+        }
+      ]
+    },
+    {
+      "sha256": "3100c112c1df7b25707fb81206dcce76d9c1ccb1ef1617cf9a3b4837784ecc5e",
+      "family": "FAKEBANK",
+      "before": 50,
+      "after": 100,
+      "independent_after": 100,
+      "findings": [
+        {
+          "id": "android.sms_device_takeover",
+          "title": "An incoming SMS handler reaches device password reset and locking",
+          "points": 75,
+          "origin": "Bounded Android semantic call-path correlation",
+          "evidence": [
+            {
+              "sms_handler": {
+                "member": "classes.dex",
+                "method": "Lorg/thoughtcrime/securesms/service/SmsListener;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                "scope": "application",
+                "parameter_registers": [
+                  "v7",
+                  "v8",
+                  "v9"
+                ]
+              },
+              "password_reset": {
+                "methods": [
+                  {
+                    "member": "classes.dex",
+                    "method": "Lorg/thoughtcrime/securesms/service/SmsListener;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v7",
+                      "v8",
+                      "v9"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lorg/thoughtcrime/securesms/h/f;->a(Landroid/content/Context;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v3",
+                      "v4"
+                    ]
+                  }
+                ],
+                "edges": [
+                  "direct_call"
+                ],
+                "source_sites": [
+                  {
+                    "tag": "incoming_sms",
+                    "offset": 98,
+                    "api": "v4, Landroid/telephony/SmsMessage;->getMessageBody()Ljava/lang/String;"
+                  }
+                ],
+                "sink_sites": [
+                  {
+                    "tag": "device_password_reset",
+                    "offset": 478,
+                    "api": "v0, v1, v2, Landroid/app/admin/DevicePolicyManager;->resetPassword(Ljava/lang/String; I)Z"
+                  },
+                  {
+                    "tag": "device_password_reset",
+                    "offset": 524,
+                    "api": "v0, v1, v2, Landroid/app/admin/DevicePolicyManager;->resetPassword(Ljava/lang/String; I)Z"
+                  }
+                ],
+                "sink": "Lorg/thoughtcrime/securesms/h/f;a(Landroid/content/Context;)V"
+              },
+              "device_lock": {
+                "methods": [
+                  {
+                    "member": "classes.dex",
+                    "method": "Lorg/thoughtcrime/securesms/service/SmsListener;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v7",
+                      "v8",
+                      "v9"
+                    ]
+                  },
+                  {
+                    "member": "classes.dex",
+                    "method": "Lorg/thoughtcrime/securesms/h/f;->a(Landroid/content/Context;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v3",
+                      "v4"
+                    ]
+                  }
+                ],
+                "edges": [
+                  "direct_call"
+                ],
+                "source_sites": [
+                  {
+                    "tag": "incoming_sms",
+                    "offset": 98,
+                    "api": "v4, Landroid/telephony/SmsMessage;->getMessageBody()Ljava/lang/String;"
+                  }
+                ],
+                "sink_sites": [
+                  {
+                    "tag": "device_lock",
+                    "offset": 484,
+                    "api": "v0, Landroid/app/admin/DevicePolicyManager;->lockNow()V"
+                  },
+                  {
+                    "tag": "device_lock",
+                    "offset": 530,
+                    "api": "v0, Landroid/app/admin/DevicePolicyManager;->lockNow()V"
+                  }
+                ],
+                "sink": "Lorg/thoughtcrime/securesms/h/f;a(Landroid/content/Context;)V"
+              }
+            }
+          ],
+          "interpretation": "The SMS-reading method has declared call paths to both device administration operations; command content and authorization are unresolved. Static capability evidence does not prove execution, argument-level data flow, lack of consent or malicious intent. Authorized management and automation apps may require review too."
+        }
+      ]
+    },
+    {
+      "sha256": "31f1eb45501a202f226f80e91d63fb239468d24a287fb03a6c4c6acdce029cb9",
+      "family": "Maikspy",
+      "before": 0,
+      "after": 75,
+      "independent_after": 75,
+      "findings": [
+        {
+          "id": "android.concealed_private_collection",
+          "title": "Multiple private-data collection paths reach networking in an app that disables components",
+          "points": 75,
+          "origin": "Bounded Android semantic call-path correlation",
+          "evidence": [
+            {
+              "category": "contacts",
+              "paths": [
+                {
+                  "collection_method": {
+                    "member": "classes.dex",
+                    "method": "Lcom/appolonis/MiaKhalifa/Alarm;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v98",
+                      "v99",
+                      "v100"
+                    ]
+                  },
+                  "network_path": {
+                    "methods": [
+                      {
+                        "member": "classes.dex",
+                        "method": "Lcom/appolonis/MiaKhalifa/Alarm;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                        "scope": "application",
+                        "parameter_registers": [
+                          "v98",
+                          "v99",
+                          "v100"
+                        ]
+                      }
+                    ],
+                    "edges": [],
+                    "source_sites": [
+                      {
+                        "offset": 1806,
+                        "api": "v94, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;",
+                        "tag": "http_request"
+                      },
+                      {
+                        "offset": 9758,
+                        "api": "v30, Landroid/content/ClipboardManager;->getPrimaryClip()Landroid/content/ClipData;",
+                        "tag": "clipboard_read"
+                      },
+                      {
+                        "tag": "http_receive",
+                        "offset": 1806,
+                        "api": "v94, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 2866,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 2854,
+                          "api": "v3, Landroid/provider/ContactsContract$Contacts;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 2866,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 4262,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 4240,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 4262,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 4788,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 4766,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 4788,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 5738,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 5766,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 5830,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 5806,
+                          "api": "v3, Landroid/provider/ContactsContract$CommonDataKinds$Phone;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 5830,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 5880,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 6790,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 6898,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7422,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7530,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7656,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7764,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 8288,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 8396,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 11118,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 11096,
+                          "api": "v15, Landroid/provider/ContactsContract$Contacts;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 11118,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 11314,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 11342,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 11416,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 11382,
+                          "api": "v15, Landroid/provider/ContactsContract$CommonDataKinds$Phone;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 11416,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 11464,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 12198,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 12174,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 12198,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 12762,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 12870,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 12994,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 12970,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 12994,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 13558,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 13666,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      }
+                    ],
+                    "sink_sites": [
+                      {
+                        "offset": 1806,
+                        "api": "v94, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;",
+                        "tag": "http_request"
+                      }
+                    ],
+                    "sink": "Lcom/appolonis/MiaKhalifa/Alarm;onReceive(Landroid/content/Context;Landroid/content/Intent;)V"
+                  },
+                  "relationship": "collection method calls network path"
+                }
+              ]
+            },
+            {
+              "category": "sms",
+              "paths": [
+                {
+                  "collection_method": {
+                    "member": "classes.dex",
+                    "method": "Lcom/appolonis/MiaKhalifa/Alarm;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v98",
+                      "v99",
+                      "v100"
+                    ]
+                  },
+                  "network_path": {
+                    "methods": [
+                      {
+                        "member": "classes.dex",
+                        "method": "Lcom/appolonis/MiaKhalifa/Alarm;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+                        "scope": "application",
+                        "parameter_registers": [
+                          "v98",
+                          "v99",
+                          "v100"
+                        ]
+                      }
+                    ],
+                    "edges": [],
+                    "source_sites": [
+                      {
+                        "offset": 1806,
+                        "api": "v94, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;",
+                        "tag": "http_request"
+                      },
+                      {
+                        "offset": 9758,
+                        "api": "v30, Landroid/content/ClipboardManager;->getPrimaryClip()Landroid/content/ClipData;",
+                        "tag": "clipboard_read"
+                      },
+                      {
+                        "tag": "http_receive",
+                        "offset": 1806,
+                        "api": "v94, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 2866,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 2854,
+                          "api": "v3, Landroid/provider/ContactsContract$Contacts;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 2866,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 4262,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 4240,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 4262,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 4788,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 4766,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 4788,
+                        "api": "v13 ... v18, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 5738,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 5766,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 5830,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 5806,
+                          "api": "v3, Landroid/provider/ContactsContract$CommonDataKinds$Phone;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 5830,
+                        "api": "v2 ... v7, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 5880,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 6790,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 6898,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7422,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7530,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7656,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 7764,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 8288,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 8396,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 11118,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 11096,
+                          "api": "v15, Landroid/provider/ContactsContract$Contacts;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 11118,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 11314,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 11342,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_contacts",
+                        "offset": 11416,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "contacts",
+                          "offset": 11382,
+                          "api": "v15, Landroid/provider/ContactsContract$CommonDataKinds$Phone;->CONTENT_URI Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 11416,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 11464,
+                        "api": "v0, v3, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 12198,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 12174,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 12198,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 12762,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 12870,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "query_sms",
+                        "offset": 12994,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                        "uri_source": {
+                          "provider": "sms",
+                          "offset": 12970,
+                          "api": "v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;"
+                        }
+                      },
+                      {
+                        "tag": "database_read",
+                        "offset": 12994,
+                        "api": "v14 ... v19, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 13558,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      },
+                      {
+                        "tag": "cursor_read",
+                        "offset": 13666,
+                        "api": "v0, v1, Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+                      }
+                    ],
+                    "sink_sites": [
+                      {
+                        "offset": 1806,
+                        "api": "v94, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;",
+                        "tag": "http_request"
+                      }
+                    ],
+                    "sink": "Lcom/appolonis/MiaKhalifa/Alarm;onReceive(Landroid/content/Context;Landroid/content/Intent;)V"
+                  },
+                  "relationship": "collection method calls network path"
+                }
+              ]
+            },
+            {
+              "component_disabling": [
+                {
+                  "method": {
+                    "member": "classes.dex",
+                    "method": "Lcom/appolonis/MiaKhalifa/Firsttime$2;->onClick(Landroid/view/View;)V",
+                    "scope": "application",
+                    "parameter_registers": [
+                      "v6",
+                      "v7"
+                    ]
+                  },
+                  "sites": [
+                    {
+                      "tag": "component_disable",
+                      "offset": 90,
+                      "api": "v1, v2, v3, v4, Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "interpretation": "At least two private-provider categories have resolved URI query arguments, cursor reads and direct or common-caller network paths. A separate call explicitly supplies COMPONENT_ENABLED_STATE_DISABLED (2). The disabled component's role and user choice remain unresolved; component disabling alone is not malware. Static capability evidence does not prove execution, argument-level data flow, lack of consent or malicious intent. Authorized management and automation apps may require review too."
+        }
+      ]
+    },
+    {
+      "sha256": "9a01dcf472c3bd52570ebb94e1a3569836b52cda371095126fc640640c761c92",
+      "family": "AdDisplay",
+      "before": 0,
+      "after": 75,
+      "independent_after": 75,
+      "findings": [
+        {
+          "id": "android.concealed_ad_touch_injection",
+          "title": "Synthetic press-and-release events reach input injection alongside ads and component disabling",
+          "points": 75,
+          "origin": "Bounded Android semantic call-path correlation",
+          "evidence": [
+            {
+              "synthetic_input_paths": [
+                {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/shapps/tube/ads/AdSdk$3$1;->run()V",
+                      "scope": "dependency_or_other",
+                      "parameter_registers": [
+                        "v18"
+                      ]
+                    }
+                  ],
+                  "edges": [],
+                  "source_sites": [
+                    {
+                      "tag": "touch_down_create",
+                      "offset": 162,
+                      "api": "v5 ... v12, Landroid/view/MotionEvent;->obtain(J J I F F I)Landroid/view/MotionEvent;"
+                    },
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 170,
+                      "api": "v3, v4, Landroid/app/Instrumentation;->sendPointerSync(Landroid/view/MotionEvent;)V"
+                    },
+                    {
+                      "tag": "touch_up_create",
+                      "offset": 228,
+                      "api": "v10 ... v17, Landroid/view/MotionEvent;->obtain(J J I F F I)Landroid/view/MotionEvent;"
+                    },
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 236,
+                      "api": "v3, v1, Landroid/app/Instrumentation;->sendPointerSync(Landroid/view/MotionEvent;)V"
+                    }
+                  ],
+                  "sink_sites": [
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 170,
+                      "api": "v3, v4, Landroid/app/Instrumentation;->sendPointerSync(Landroid/view/MotionEvent;)V"
+                    },
+                    {
+                      "tag": "touch_dispatch",
+                      "offset": 236,
+                      "api": "v3, v1, Landroid/app/Instrumentation;->sendPointerSync(Landroid/view/MotionEvent;)V"
+                    }
+                  ],
+                  "sink": "Lcom/shapps/tube/ads/AdSdk$3$1;run()V"
+                }
+              ]
+            },
+            {
+              "fullscreen_ad_calls": [
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/shapps/tube/ads/AdSdk$2$1;->run()V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v1"
+                  ]
+                },
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/shapps/tube/ads/AdSdk$3$2;->run()V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v1"
+                  ]
+                },
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/google/ads/mediation/AbstractAdViewAdapter;->showInterstitial()V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v1"
+                  ]
+                }
+              ],
+              "component_disabling": [
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/shapps/tube/ads/MuiJobService;->addShortcut()V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v5"
+                  ]
+                },
+                {
+                  "member": "classes.dex",
+                  "method": "Lcom/shapps/tube/ads/MyService;->addShortcut()V",
+                  "scope": "dependency_or_other",
+                  "parameter_registers": [
+                    "v5"
+                  ]
+                }
+              ]
+            }
+          ],
+          "interpretation": "Code creates ACTION_DOWN (0) and ACTION_UP (1) MotionEvents and reaches Instrumentation or WebView touch dispatch, directly or through a concrete scheduled Runnable. Fullscreen-ad presentation and component disabling also exist. This combination suggests concealed interaction automation; the clicked target and fraudulent ad attribution are not proven. Static capability evidence does not prove execution, argument-level data flow, lack of consent or malicious intent. Authorized management and automation apps may require review too."
+        }
+      ]
+    }
+  ],
+  "regressions": [],
+  "remaining_misses_40": [
+    {
+      "sha256": "126547985987c3ecb1321a3a565d8565b64d437fd28418a6ba4bbc3220f684d2",
+      "family": "FakeApp",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "12b1bb4f6fcaab8868e9bf22956013ae1d86cfbb195ce90fee77cc3ae6d22948",
+      "family": "Mapin",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "299b3a90f96b3fc1a4e3eb29be44cb325bd6750228a9342773ce973849507d12",
+      "family": "LeakerLocker",
+      "score": 30,
+      "independent_score": 30,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "30bf493c79824a255f9b56db74a04e711a59257802f215187faffae9c6c2f8dc",
+      "family": "Haken",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 4"
+        ]
+      }
+    },
+    {
+      "sha256": "3f7b367488e761f89b4adeb5dc1b961766c238d41ebb9fbd726da8499d1fce26",
+      "family": "FraudBot",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "464474b7bd50c61ba117573d1def10b047c5c113a02034ccaed91b99754e0098",
+      "family": "Inazigram",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "58ce4abd526bb056d6b95ed97254816ba9bbfc008182ed91baaff433c8a199b5",
+      "family": "Click",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "59d64fbff1e5a9ac1f8e29660ed9a76e5546ca07c2ff99fe56242fa43b5abec3",
+      "family": "MobOk",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 1"
+        ]
+      }
+    },
+    {
+      "sha256": "8c5826441a7000f957ece60a3e5294732f9a430d4bec0113bb13b99c73fba47c",
+      "family": "HiddenAd",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "a5ba85f082785c4368ac9d16663636d297ebc6eefacb5ab6303abac765de1b4c",
+      "family": "Bahamut",
+      "score": 0,
+      "independent_score": 0,
+      "coverage_warnings": {}
+    }
+  ],
+  "inputs": {
+    "before_40": {
+      "path": "docs/android-maleval-fresh.json",
+      "sha256": "68dcb7c7095ddcd4109b29c606d4f66970e6c439f33ef835326f69ea946f8a50"
+    },
+    "regression_100": {
+      "path": "var/android-recall-20261021/results/summary.json",
+      "sha256": "9b40d2b7cbeb5de47aae23deb34affcdd149de034e1550717a2a586f776e6a6d"
+    },
+    "untouched_20": {
+      "path": "var/android-recall-20261021/untouched-20/results/summary.json",
+      "sha256": "8c563f1c5ea5f076069ce357f13ed406ef7b63447a292234745453c3110e6ba7"
+    },
+    "functional_benign_5": {
+      "path": "var/android-recall-20261021/functional-benign/results/summary.json",
+      "sha256": "b53db10ee09d814d381f386c85ab2e0c6017baa7e16d4e2e02dfcc6be54dcd51"
+    },
+    "freeze": {
+      "path": "var/android-recall-20261021/detector-freeze.json",
+      "sha256": "d2745f010e4c2a774cfcb71b0f98447d162af83cdee97cab65fd6e576c353b02"
+    },
+    "manifest": {
+      "path": "var/android-recall-20261021/manifest.json",
+      "sha256": "f26784cf7c4ce8db9e6750a7910d4ec4f633eaf43c6ab85a032a0a83866d49e5"
+    },
+    "untouched_manifest": {
+      "path": "var/android-recall-20261021/untouched-20/manifest.json",
+      "sha256": "8d483f4c9e27ae9250129f168aa4e0708f2174c79a5f6394f066a49ae41dd231"
+    },
+    "benign_manifest": {
+      "path": "var/android-recall-20261021/functional-benign/manifest.json",
+      "sha256": "0f233db382036a4a9a22739fd1cb688a8a40f248170bbf742fcdeb1bb4207eec"
+    }
+  },
+  "model_weights_changed": false,
+  "risk_threshold": 70,
+  "new_sample_specific_signatures": false,
+  "browser_workflow": {
+    "timing": {
+      "started_at": "2026-10-21T13:49:06.519065+00:00",
+      "upload_ack_seconds": 0.323,
+      "timing_origin": "Client upload action",
+      "sample_id": "974a842e-4e6e-437d-8dd0-d5d41f7f1565",
+      "analysis_id": "f7d2d34a-8ab4-4f1a-97f2-ee305265f8f8",
+      "sha256": "0c4b08bec1251b1ebc715a7ef1a712cdcb4d37ce0093d88f7fa73b0e05bf7b0e",
+      "size_bytes": 3798968,
+      "deduplicated": false,
+      "poll_interval_seconds": 2,
+      "events": [
+        {
+          "elapsed_seconds": 0.403,
+          "phase": "Identifying file",
+          "percent": 0,
+          "analysis": "running",
+          "stages": {
+            "antivirus": "queued",
+            "android": "queued",
+            "strings": "queued",
+            "indicators": "queued",
+            "yara": "queued",
+            "heuristics": "queued",
+            "score": "queued",
+            "metadata": "running"
+          },
+          "dynamic": {},
+          "ai_status": "waiting_for_analysis",
+          "ai_id": null,
+          "report": {},
+          "risk_score": null
+        },
+        {
+          "elapsed_seconds": 2.454,
+          "phase": "Checking for malware",
+          "percent": 10,
+          "analysis": "running",
+          "stages": {
+            "android": "queued",
+            "strings": "queued",
+            "indicators": "queued",
+            "yara": "queued",
+            "heuristics": "queued",
+            "score": "queued",
+            "metadata": "completed",
+            "antivirus": "running"
+          },
+          "dynamic": {},
+          "ai_status": "waiting_for_analysis",
+          "ai_id": null,
+          "report": {},
+          "risk_score": null
+        },
+        {
+          "elapsed_seconds": 27.048,
+          "phase": "Inspecting Android code",
+          "percent": 20,
+          "analysis": "running",
+          "stages": {
+            "android": "running",
+            "strings": "queued",
+            "indicators": "queued",
+            "yara": "queued",
+            "heuristics": "queued",
+            "score": "queued",
+            "metadata": "completed",
+            "antivirus": "completed"
+          },
+          "dynamic": {},
+          "ai_status": "waiting_for_analysis",
+          "ai_id": null,
+          "report": {},
+          "risk_score": null
+        },
+        {
+          "elapsed_seconds": 47.587,
+          "phase": "Checking suspicious patterns",
+          "percent": 60,
+          "analysis": "running",
+          "stages": {
+            "indicators": "completed",
+            "score": "queued",
+            "metadata": "completed",
+            "antivirus": "completed",
+            "android": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "heuristics": "running"
+          },
+          "dynamic": {},
+          "ai_status": "waiting_for_analysis",
+          "ai_id": null,
+          "report": {},
+          "risk_score": null
+        },
+        {
+          "elapsed_seconds": 60.009,
+          "phase": "Android VM analysis",
+          "percent": 85,
+          "analysis": "completed",
+          "stages": {
+            "indicators": "completed",
+            "metadata": "completed",
+            "antivirus": "completed",
+            "score": "completed",
+            "android": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "heuristics": "completed"
+          },
+          "dynamic": {
+            "id": "ad48dc69-f608-5724-9b7c-256408f93edd",
+            "status": "running"
+          },
+          "ai_status": "not_generated",
+          "ai_id": null,
+          "report": {},
+          "risk_score": 75
+        },
+        {
+          "elapsed_seconds": 91.439,
+          "phase": "AI analysis",
+          "percent": 90,
+          "analysis": "completed",
+          "stages": {
+            "indicators": "completed",
+            "metadata": "completed",
+            "antivirus": "completed",
+            "score": "completed",
+            "android": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "heuristics": "completed"
+          },
+          "dynamic": {
+            "id": "ad48dc69-f608-5724-9b7c-256408f93edd",
+            "status": "failed"
+          },
+          "ai_status": "running",
+          "ai_id": "9086e9df-37e5-5e53-bf38-90721846aca9",
+          "report": {},
+          "risk_score": 75
+        },
+        {
+          "elapsed_seconds": 381.392,
+          "phase": "Preparing report",
+          "percent": 95,
+          "analysis": "completed",
+          "stages": {
+            "indicators": "completed",
+            "metadata": "completed",
+            "antivirus": "completed",
+            "score": "completed",
+            "android": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "heuristics": "completed"
+          },
+          "dynamic": {
+            "id": "ad48dc69-f608-5724-9b7c-256408f93edd",
+            "status": "failed"
+          },
+          "ai_status": "completed",
+          "ai_id": "9086e9df-37e5-5e53-bf38-90721846aca9",
+          "report": {
+            "id": "5850185c-b24d-5d2c-b12b-325559a0c276",
+            "status": "running"
+          },
+          "risk_score": 75
+        },
+        {
+          "elapsed_seconds": 383.475,
+          "phase": "Complete",
+          "percent": 100,
+          "analysis": "completed",
+          "stages": {
+            "indicators": "completed",
+            "metadata": "completed",
+            "antivirus": "completed",
+            "score": "completed",
+            "android": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "heuristics": "completed"
+          },
+          "dynamic": {
+            "id": "ad48dc69-f608-5724-9b7c-256408f93edd",
+            "status": "failed"
+          },
+          "ai_status": "completed",
+          "ai_id": "9086e9df-37e5-5e53-bf38-90721846aca9",
+          "report": {
+            "id": "5850185c-b24d-5d2c-b12b-325559a0c276",
+            "status": "completed"
+          },
+          "risk_score": 75
+        }
+      ],
+      "workflow_terminal_seconds": 383.491,
+      "runtime_ai_binding_verified": true,
+      "workflow_reached_terminal_state": true,
+      "pdf_pages": 11,
+      "pdf_sample_hash_verified": true,
+      "report_downloaded_seconds": 384.464,
+      "browser_errors": [],
+      "finished_at": "2026-10-21T13:55:33.289352+00:00"
+    },
+    "risk_score": 75,
+    "ai_status": "completed",
+    "runtime_status": "failed",
+    "runtime_diagnostic": "Sandbox exit 1: Traceback (most recent call last):\n  File \"/opt/android_guest.py\", line 253, in <module>\n    print(json.dumps(run()))\n                     ^^^^^\n  File \"/opt/android_guest.py\", line 110, in run\n    install = adb(\"install\", \"-r\", \"-g\", \"/input/sample.apk\", timeout=90)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/android_guest.py\", line 29, in adb\n    raise RuntimeError((result.stdout + result.stderr).decode(errors=\"replace\")[:1000])\nRuntimeError: Performing Streamed Install\nadb: failed to install /input/sample.apk: Failure [INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113]\n\n\n"
+  },
+  "report_pdf_sha256": "f00ad213299d00ffd11851b29aa3184ccbb080bab581d0a0552ce1e73b412407"
+}

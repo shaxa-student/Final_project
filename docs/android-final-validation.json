@@ -1,0 +1,248 @@
+{
+  "real_malware_browser_runs": [
+    {
+      "stack": "native",
+      "sha256": "0b8ba0c6cebe5695639bf1b282b52f126dba733f3c204e37615a3ba5f7dd6fe8",
+      "score": 100,
+      "independent_score": 70,
+      "stages": 8,
+      "ai": "completed",
+      "report": "/home/arcanum/Downloads/AegisRE-Dendroid-dexguarded-native.pdf",
+      "pages": 5,
+      "runtime_section": true,
+      "browser_errors": []
+    },
+    {
+      "stack": "native",
+      "sha256": "099a57328de9335c524f44514e225d50731c808145221affdd684d8b4dad5a1d",
+      "score": 100,
+      "independent_score": 70,
+      "stages": 8,
+      "ai": "completed",
+      "report": "/home/arcanum/Downloads/AegisRE-Dendroid-standard-native.pdf",
+      "pages": 5,
+      "runtime_section": true,
+      "browser_errors": []
+    },
+    {
+      "stack": "compose",
+      "sha256": "0b8ba0c6cebe5695639bf1b282b52f126dba733f3c204e37615a3ba5f7dd6fe8",
+      "score": 100,
+      "independent_score": 70,
+      "stages": 8,
+      "ai": "completed",
+      "report": "/home/arcanum/Downloads/AegisRE-Dendroid-dexguarded-compose.pdf",
+      "pages": 5,
+      "runtime_section": true,
+      "browser_errors": []
+    },
+    {
+      "stack": "compose",
+      "sha256": "099a57328de9335c524f44514e225d50731c808145221affdd684d8b4dad5a1d",
+      "score": 100,
+      "independent_score": 70,
+      "stages": 8,
+      "ai": "completed",
+      "report": "/home/arcanum/Downloads/AegisRE-Dendroid-standard-compose.pdf",
+      "pages": 5,
+      "runtime_section": true,
+      "browser_errors": []
+    }
+  ],
+  "benign_independent_controls": [
+    {
+      "file": "hello-world.apk",
+      "independent_score": 0,
+      "full_flow_rules": 30,
+      "warnings": []
+    },
+    {
+      "file": "TestActivity.apk",
+      "independent_score": 0,
+      "full_flow_rules": 6,
+      "warnings": []
+    },
+    {
+      "file": "com.politedroid_4.apk",
+      "independent_score": 0,
+      "full_flow_rules": 7,
+      "warnings": []
+    }
+  ],
+  "public_reputation": {
+    "hash": "bf1083a8cfec823693c2c2adbab06a49dc8587074169106c35d8ec8da18d29cc",
+    "external_lookup_performed": true,
+    "observations": [
+      {
+        "provider": "circl",
+        "queried_at": "2026-10-19T15:15:02.179982+00:00",
+        "assertion_source": "external_provider",
+        "status": "not_found",
+        "reason": "Unknown to CIRCL; this is not a clean verdict"
+      },
+      {
+        "provider": "malwarebazaar_feed",
+        "queried_at": "2026-10-19T15:15:03.860492+00:00",
+        "assertion_source": "external_provider",
+        "status": "completed",
+        "family_label": null,
+        "meaning": "Listed as malware by the MalwareBazaar public recent feed",
+        "first_seen_by_provider": "2026-10-19 06:44:09",
+        "sha256": "bf1083a8cfec823693c2c2adbab06a49dc8587074169106c35d8ec8da18d29cc",
+        "file_type": "apk",
+        "source": "https://bazaar.abuse.ch/export/csv/recent/",
+        "hash_disclosed": false
+      }
+    ]
+  },
+  "runtime_ui": {
+    "task_id": "976eaeb1-d7bf-4946-9b76-661e8a0c5704",
+    "sample_id": "99f6a085-86f5-4894-9191-8d842b5f4854",
+    "status": "completed",
+    "coverage_warnings": [],
+    "containment": {
+      "network": "none",
+      "fresh_userdata": true,
+      "apk_executed_only_in_guest": true,
+      "container_network": "none",
+      "read_only_root": true,
+      "capabilities_dropped": "ALL",
+      "guest_discarded": true
+    },
+    "browser_errors": [],
+    "automatic_ai_status": "completed",
+    "new_runtime_report_id": "e18a88ef-fe04-5883-95f7-5cf94d4e8ae8",
+    "report_download": "/home/arcanum/Downloads/AegisRE-Android-control-final.pdf",
+    "progress": {
+      "active": false,
+      "percent": 100,
+      "phase": "Complete",
+      "detail": "Review findings and coverage below"
+    }
+  },
+  "checks": {
+    "backend_tests": 111,
+    "frontend_tests": 4,
+    "apk_regression_cases": 12,
+    "python_lint_types": "passed",
+    "frontend_lint_types_build": "passed"
+  },
+  "modern_guest_validation": {
+    "package": "de.rhab.helloworld",
+    "sha256": "f427a0ebe0bca97b9acf6cd2a2a01c37a7d3762841810fc54a7191ec637330b2",
+    "guest": "Android API 36 / x86_64",
+    "installed": true,
+    "launched": true,
+    "duration_seconds": 45,
+    "processes": [
+      "u0_a150       1921   437   16563304 143476 0                   0 S de.rhab.helloworld"
+    ],
+    "coverage_warnings": [],
+    "containment": {
+      "network": "none",
+      "fresh_userdata": true,
+      "apk_executed_only_in_guest": true
+    },
+    "guest_discarded": true
+  },
+  "deployed_health": [
+    {
+      "stack": "native",
+      "formats": {
+        "APK": [
+          "metadata",
+          "antivirus",
+          "android",
+          "strings",
+          "indicators",
+          "yara",
+          "heuristics",
+          "score"
+        ]
+      },
+      "engines": {
+        "yara-x": {
+          "installed": true,
+          "version": "1.21.0"
+        },
+        "android": {
+          "installed": true,
+          "version": "4.1.4"
+        },
+        "behavior": {
+          "installed": true,
+          "version": "26.10.1"
+        },
+        "dex_flow": {
+          "installed": true,
+          "version": "26.9.1"
+        }
+      },
+      "sandbox": {
+        "available": true,
+        "blockers": []
+      },
+      "reputation": {
+        "available": true,
+        "blockers": [],
+        "providers": {
+          "CIRCL known-file lookup": true,
+          "MalwareBazaar recent feed": true,
+          "VirusTotal": false,
+          "MalwareBazaar API": false
+        }
+      },
+      "guest": "Android API 28 and 36 / x86_64",
+      "ai_model": "qwen3:4b"
+    },
+    {
+      "stack": "compose",
+      "formats": {
+        "APK": [
+          "metadata",
+          "antivirus",
+          "android",
+          "strings",
+          "indicators",
+          "yara",
+          "heuristics",
+          "score"
+        ]
+      },
+      "engines": {
+        "yara-x": {
+          "installed": true,
+          "version": "1.21.0"
+        },
+        "android": {
+          "installed": true,
+          "version": "4.1.4"
+        },
+        "behavior": {
+          "installed": true,
+          "version": "26.10.1"
+        },
+        "dex_flow": {
+          "installed": true,
+          "version": "26.9.1"
+        }
+      },
+      "sandbox": {
+        "available": true,
+        "blockers": []
+      },
+      "reputation": {
+        "available": true,
+        "blockers": [],
+        "providers": {
+          "CIRCL known-file lookup": true,
+          "MalwareBazaar recent feed": true,
+          "VirusTotal": false,
+          "MalwareBazaar API": false
+        }
+      },
+      "guest": "Android API 28 and 36 / x86_64",
+      "ai_model": "qwen3:4b"
+    }
+  ]
+}

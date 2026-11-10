@@ -1,0 +1,300 @@
+{
+  "validated_at": "2026-10-20T06:43:57.412868+00:00",
+  "backend_tests": 139,
+  "frontend_tests": 4,
+  "python_lint_format_typing": "passed",
+  "frontend_lint_typing_build": "passed",
+  "model_integrity": "passed on native and Compose",
+  "extractor_parity": [
+    {
+      "sha256": "1264c25d67d41f52102573d3c528bcddda42129df5052881f7e98b4a90f61f23",
+      "family": "xbot",
+      "expected_count": 31,
+      "actual_count": 31,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "sha256": "d56f569e1d056a400e3b1fc19cd5291842bdfde8bf219757ceec4c9378a60292",
+      "family": "TrojanDownloader.Agent.JI",
+      "expected_count": 55,
+      "actual_count": 55,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "apk_regression": {
+    "samples": 16,
+    "invalid_inputs_rejected": 1,
+    "malware": 11,
+    "benign": 5,
+    "true_positives": 10,
+    "false_positives": 0,
+    "true_negatives": 1,
+    "missed_or_abstained_malware": 1,
+    "abstentions": 4,
+    "recall": 0.9090909090909091,
+    "false_positive_rate": 0.0,
+    "specificity_including_abstentions": 0.2,
+    "recall_95ci": [
+      0.6226415635484043,
+      0.9837678271141151
+    ],
+    "specificity_95ci": [
+      0.03622410863243014,
+      0.6244653702374747
+    ],
+    "target_90_percent_validated": false,
+    "gate_blockers": [
+      "Previously used regression samples cannot establish independent reliability",
+      "Fewer than 100 independently labelled samples in either class",
+      "Reference labels are not independently verified",
+      "Corpus does not establish representative recent deployment coverage",
+      "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+    ],
+    "threshold": 70,
+    "score_key": "score"
+  },
+  "workflows": [
+    {
+      "stack": "native",
+      "sample_id": "c3cfe741-111e-4e50-8a99-fe5ec72bd0d0",
+      "analysis_id": "53671076-e5c2-4830-aa04-3a250fed80cb",
+      "risk_score": 75,
+      "classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.9899,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 36,
+        "api_invocations_inspected": 13435,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 1.16955
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.7734
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.PACKAGE_ADDED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.73628
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.50103
+          },
+          {
+            "feature": "SuspiciousApiList_Ljava/lang/Runtime;->exec",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.42528
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.40969
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.37589
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_WIFI_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.1953
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "runtime": {
+        "id": "18c28fcb-47ff-5c01-b099-10f69ade861e",
+        "status": "completed"
+      },
+      "ai_status": "completed",
+      "ai_runtime_id": "18c28fcb-47ff-5c01-b099-10f69ade861e",
+      "report": {
+        "id": "db7c9bce-57b9-5ed9-ae23-1f90b64c4179",
+        "status": "completed"
+      },
+      "download": "/home/arcanum/Downloads/AegisRE-Android-learned-native.pdf",
+      "phases": [
+        "AI analysis",
+        "Android VM analysis",
+        "Checking for malware",
+        "Checking suspicious patterns",
+        "Complete",
+        "Identifying file",
+        "Inspecting Android code",
+        "Preparing report"
+      ],
+      "browser_errors": [],
+      "mobile_overflow": false,
+      "deployed_classifier": {
+        "available": true,
+        "version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "product_accuracy_validated": false
+      },
+      "instrumentation_status": "partial",
+      "runtime_coverage_warnings": [
+        "The launcher activity did not start successfully; app behavior coverage is incomplete.",
+        "No matching app process remained at the end of observation.",
+        "Instrumented UI exercise did not complete; interactive paths may be missing",
+        "Observer detach deadline exceeded",
+        "Baseline UI exercise did not complete"
+      ],
+      "pdf_sha256": "7445e181a59243ad6d9cc3f4bbe3bf21ba7e057516a35dcf85a8207613d70b9c"
+    },
+    {
+      "stack": "compose",
+      "sample_id": "f6a0d6a1-c4dd-4d1f-967d-7fa8db883ab9",
+      "analysis_id": "d0eca0c6-dfa2-470f-b892-0889ade84fed",
+      "risk_score": 75,
+      "classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.9899,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 36,
+        "api_invocations_inspected": 13435,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 1.16955
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.7734
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.PACKAGE_ADDED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.73628
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.50103
+          },
+          {
+            "feature": "SuspiciousApiList_Ljava/lang/Runtime;->exec",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.42528
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.40969
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.37589
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_WIFI_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.1953
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "runtime": {
+        "id": "87683b0d-f83a-5272-9540-8a2d777a3510",
+        "status": "completed"
+      },
+      "ai_status": "completed",
+      "ai_runtime_id": "87683b0d-f83a-5272-9540-8a2d777a3510",
+      "report": {
+        "id": "054fb16c-ba00-51b7-9bd0-7be576ad44e9",
+        "status": "completed"
+      },
+      "download": "/home/arcanum/Downloads/AegisRE-Android-learned-compose.pdf",
+      "phases": [
+        "AI analysis",
+        "Android VM analysis",
+        "Checking for malware",
+        "Checking suspicious patterns",
+        "Complete",
+        "Identifying file",
+        "Inspecting Android code",
+        "Matching threat rules",
+        "Preparing report"
+      ],
+      "browser_errors": [],
+      "mobile_overflow": false,
+      "deployed_classifier": {
+        "available": true,
+        "version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "product_accuracy_validated": false
+      },
+      "instrumentation_status": "partial",
+      "runtime_coverage_warnings": [
+        "The launcher activity did not start successfully; app behavior coverage is incomplete.",
+        "No matching app process remained at the end of observation.",
+        "Instrumented UI exercise did not complete; interactive paths may be missing",
+        "Observer detach deadline exceeded",
+        "Baseline UI exercise did not complete"
+      ],
+      "pdf_sha256": "019e4455d9e434c7bfa098ca69d3c1c4fa17160a1a51dac625c1d0f33c4082c1"
+    }
+  ],
+  "product_90_98_percent_validated": false
+}

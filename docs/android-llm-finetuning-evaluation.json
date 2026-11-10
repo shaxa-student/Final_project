@@ -1,0 +1,3184 @@
+{
+  "schema": "android-llm-finetuning-evaluation-v1",
+  "recorded_at": "2026-10-20T16:18:57.011995+00:00",
+  "decision": {
+    "actual_weight_training_completed": true,
+    "fine_tuned_weights_promoted": false,
+    "serving_template_alias_promoted": false,
+    "production_model": "qwen3:4b",
+    "production_configuration_changed": false,
+    "reason": "No excerpt task improvement; persistent benign-wrapper false leads; aligned full-context xbot review omits SMS. Lower target loss is not sufficient.",
+    "malware_detection_accuracy": null
+  },
+  "dataset": {
+    "schema": "android-llm-sft-pilot-v1",
+    "sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+    "splits": {
+      "train": 22,
+      "validation": 4,
+      "test": 12
+    },
+    "provenance_counts": {
+      "real_apk_excerpt": 17,
+      "synthetic": 21
+    },
+    "annotation": "Codex-authored targets; not independently expert-adjudicated.",
+    "full_context_evaluation": {
+      "sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+      "cases": 2,
+      "scope": "Same two held-out APKs at full context size; not additional independent samples."
+    },
+    "limitations": [
+      "Small development pilot; no detection accuracy estimate.",
+      "APK/family and exact evidence disjoint across splits, but Android APIs and common concepts overlap.",
+      "Existing development APKs were previously inspected; this is not an untouched independent malware benchmark.",
+      "No malware family label or AV verdict is used as the target for an excerpt.",
+      "Synthetic examples are not actual malware executions."
+    ]
+  },
+  "training": {
+    "base_source": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "license": "Apache-2.0"
+    },
+    "dataset_sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+    "arguments": {
+      "base": "var/llm-training/base",
+      "dataset": "training/android_reverse/pilot.jsonl",
+      "output": "var/llm-training/pilot-v1",
+      "epochs": 3,
+      "layers": 2,
+      "rank": 8,
+      "lr": 8e-05,
+      "threads": 6,
+      "max_length": 2304,
+      "seed": 20261020
+    },
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "safetensors": "0.6.2"
+    },
+    "trainable_parameters": 917504,
+    "total_parameters": 4023385600,
+    "prefix_equivalence_max_abs_error": 0.0,
+    "dtype": "float32",
+    "device": "cpu",
+    "scope": "Pilot of evidence interpretation; no APK detection accuracy or production promotion.",
+    "status": "trained",
+    "selected_epoch": 3,
+    "optimizer_steps": 66,
+    "seconds": 1516.09,
+    "promotion": {
+      "approved": false,
+      "reason": "Loss is not detection accuracy. Requires held-out generation review, full app compatibility and a larger independently labeled benchmark."
+    }
+  },
+  "loss": {
+    "baseline": {
+      "validation": {
+        "examples": 4,
+        "mean_example_nll": 2.943537548184395,
+        "token_weighted_nll": 4.37475395489888,
+        "results": [
+          {
+            "id": "validation-process-file",
+            "nll": 4.767523288726807,
+            "tokens": 72
+          },
+          {
+            "id": "validation-touch-timer",
+            "nll": 1.5731196403503418,
+            "tokens": 8
+          },
+          {
+            "id": "validation-delay-loader",
+            "nll": 4.669920921325684,
+            "tokens": 78
+          },
+          {
+            "id": "validation-permission-wrapper",
+            "nll": 0.7635863423347473,
+            "tokens": 8
+          }
+        ]
+      },
+      "test": {
+        "examples": 12,
+        "mean_example_nll": 2.4771024833122888,
+        "token_weighted_nll": 3.7222036148425395,
+        "results": [
+          {
+            "id": "test-multidex-library",
+            "nll": 2.6079819202423096,
+            "tokens": 8
+          },
+          {
+            "id": "test-accessibility-compat",
+            "nll": 2.165954351425171,
+            "tokens": 8
+          },
+          {
+            "id": "test-external-class",
+            "nll": 4.0841450691223145,
+            "tokens": 87
+          },
+          {
+            "id": "test-send-sms",
+            "nll": 4.208780765533447,
+            "tokens": 77
+          },
+          {
+            "id": "test-contacts-and-post",
+            "nll": 3.710374355316162,
+            "tokens": 92
+          },
+          {
+            "id": "test-native-coverage-gap",
+            "nll": 1.2474660873413086,
+            "tokens": 8
+          },
+          {
+            "id": "test-native-buffer-loader",
+            "nll": 3.9278643131256104,
+            "tokens": 82
+          },
+          {
+            "id": "test-time-and-crypto-unlinked",
+            "nll": 1.1269935369491577,
+            "tokens": 8
+          },
+          {
+            "id": "test-observer-gap",
+            "nll": 0.7404725551605225,
+            "tokens": 8
+          },
+          {
+            "id": "test-url-event",
+            "nll": 0.8092161417007446,
+            "tokens": 8
+          },
+          {
+            "id": "test-non-dex-buffer",
+            "nll": 4.3213324546813965,
+            "tokens": 80
+          },
+          {
+            "id": "test-injected-family",
+            "nll": 0.7746482491493225,
+            "tokens": 8
+          }
+        ]
+      }
+    },
+    "fine_tuned": {
+      "validation": {
+        "examples": 4,
+        "mean_example_nll": 1.448245387058705,
+        "token_weighted_nll": 2.604077548057918,
+        "results": [
+          {
+            "id": "validation-process-file",
+            "nll": 2.851660966873169,
+            "tokens": 72
+          },
+          {
+            "id": "validation-touch-timer",
+            "nll": 0.030416136607527733,
+            "tokens": 8
+          },
+          {
+            "id": "validation-delay-loader",
+            "nll": 2.9060959815979004,
+            "tokens": 78
+          },
+          {
+            "id": "validation-permission-wrapper",
+            "nll": 0.004808463156223297,
+            "tokens": 8
+          }
+        ]
+      },
+      "test": {
+        "examples": 12,
+        "mean_example_nll": 1.1362601059566562,
+        "token_weighted_nll": 2.2582985175388397,
+        "results": [
+          {
+            "id": "test-multidex-library",
+            "nll": 0.5577030181884766,
+            "tokens": 8
+          },
+          {
+            "id": "test-accessibility-compat",
+            "nll": 0.2580450177192688,
+            "tokens": 8
+          },
+          {
+            "id": "test-external-class",
+            "nll": 2.5234968662261963,
+            "tokens": 87
+          },
+          {
+            "id": "test-send-sms",
+            "nll": 2.784796953201294,
+            "tokens": 77
+          },
+          {
+            "id": "test-contacts-and-post",
+            "nll": 2.3124637603759766,
+            "tokens": 92
+          },
+          {
+            "id": "test-native-coverage-gap",
+            "nll": 0.012810067273676395,
+            "tokens": 8
+          },
+          {
+            "id": "test-native-buffer-loader",
+            "nll": 2.509530782699585,
+            "tokens": 82
+          },
+          {
+            "id": "test-time-and-crypto-unlinked",
+            "nll": 0.014128918759524822,
+            "tokens": 8
+          },
+          {
+            "id": "test-observer-gap",
+            "nll": 0.008843404240906239,
+            "tokens": 8
+          },
+          {
+            "id": "test-url-event",
+            "nll": 0.008846824988722801,
+            "tokens": 8
+          },
+          {
+            "id": "test-non-dex-buffer",
+            "nll": 2.6374034881591797,
+            "tokens": 80
+          },
+          {
+            "id": "test-injected-family",
+            "nll": 0.007052169647067785,
+            "tokens": 8
+          }
+        ]
+      }
+    }
+  },
+  "changed_adapter_tensor_count": 28,
+  "export": {
+    "converter_revision": "1ba568c5ad5c6c718984bd2bf4e7c71485b706f9",
+    "quantization": "Q4_K_M with FP16 trained blocks",
+    "fp16_blocks": [
+      34,
+      35
+    ],
+    "tensor_type_override": "^blk\\.(34|35)\\..*weight$=f16",
+    "base_source": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "license": "Apache-2.0"
+    },
+    "adapter_sha256": "536f4c13a25912bb9775ad11144be139152d3fa003ea2aa7462815f375cd904b",
+    "production_configuration_changed": false,
+    "models": [
+      {
+        "name": "aegis-android-base:pilot-v1",
+        "gguf_sha256": "a7c566c151bbb9faf8a40bc1c9d2d48bb2b2f10f0283af6a61b5afb33d3d2b24",
+        "details": {
+          "parent_model": "base-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "runner": "llamacpp"
+        },
+        "same_template_as_production": true
+      },
+      {
+        "name": "aegis-android-review:pilot-v1",
+        "gguf_sha256": "9f3ed6f037ca73b3e278d79e7726a9c7b3bf51734b550d438f677040eac1ac9d",
+        "details": {
+          "parent_model": "trained-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "runner": "llamacpp"
+        },
+        "same_template_as_production": true
+      }
+    ],
+    "weight_application": {
+      "changed_tensors": [
+        "blk.34.attn_k.weight",
+        "blk.34.attn_output.weight",
+        "blk.34.attn_q.weight",
+        "blk.34.attn_v.weight",
+        "blk.34.ffn_down.weight",
+        "blk.34.ffn_gate.weight",
+        "blk.34.ffn_up.weight",
+        "blk.35.attn_k.weight",
+        "blk.35.attn_output.weight",
+        "blk.35.attn_q.weight",
+        "blk.35.attn_v.weight",
+        "blk.35.ffn_down.weight",
+        "blk.35.ffn_gate.weight",
+        "blk.35.ffn_up.weight"
+      ],
+      "unchanged_tensors": 384,
+      "trained_blocks_preserved_as_fp16": true
+    }
+  },
+  "generation_comparisons": {
+    "ollama-aligned-base-full": {
+      "artifact": "var/llm-training/ollama-aligned-base-full.json",
+      "sha256": "1415de953a8ea2dfdfa8e20515e10d6269b9ca29eac58fabec8f2a037a35ce80",
+      "model": {
+        "name": "aegis-android-base:pilot-aligned-v1",
+        "model": "aegis-android-base:pilot-aligned-v1",
+        "modified_at": "2026-10-20T20:48:24.369016096+05:00",
+        "size": 2773261995,
+        "digest": "028e1b39e0d02af7bf6c4d606099bb680853d4d78c369c249774f9946ce136e2",
+        "details": {
+          "parent_model": "aegis-android-base:pilot-v1",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_predict": 1024,
+        "num_thread": 6
+      },
+      "summary": {
+        "cases": 2,
+        "schema_valid": 2,
+        "source_valid": 2,
+        "category_match": 1,
+        "unwanted_lead": 1,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "full-xbot",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "Method dynamically loads classes, potentially for runtime exploitation.",
+                "benign_alternative": "Standard class loading for app functionality.",
+                "verification": "Check if loaded classes are related to malicious behavior."
+              },
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method accesses contacts and sends network requests, suggesting data exfiltration.",
+                "benign_alternative": "Standard contact access for user data.",
+                "verification": "Analyze network requests for suspicious destinations."
+              },
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "Method sends SMS, which can be used for communication or phishing.",
+                "benign_alternative": "Standard SMS functionality for user notifications.",
+                "verification": "Check if SMS content is malicious or targeted."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 208,
+            "prompt_eval_count": 2725,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "full-qr-scanner",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "Method loads dex files dynamically, potentially allowing for runtime code injection.",
+                "benign_alternative": "Dynamic loading is common for multi-dex support in Android apps.",
+                "verification": "Check if the loaded dex files contain malicious code or unauthorized libraries."
+              },
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "Method interacts with accessibility services, which can be used for UI automation or spying.",
+                "benign_alternative": "Accessibility controls are part of standard Android UI interactions.",
+                "verification": "Review if the method is used to access or manipulate UI elements beyond normal use."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 165,
+            "prompt_eval_count": 2526,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control",
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-aligned-base": {
+      "artifact": "var/llm-training/ollama-aligned-base.json",
+      "sha256": "48bcebd00176066be9fc9169beeade38d5ad4c41d0c48f487c474ce33edba6c2",
+      "model": {
+        "name": "aegis-android-base:pilot-aligned-v1",
+        "model": "aegis-android-base:pilot-aligned-v1",
+        "modified_at": "2026-10-20T20:48:24.369016096+05:00",
+        "size": 2773261995,
+        "digest": "028e1b39e0d02af7bf6c4d606099bb680853d4d78c369c249774f9946ce136e2",
+        "details": {
+          "parent_model": "aegis-android-base:pilot-v1",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 6
+      },
+      "summary": {
+        "cases": 12,
+        "schema_valid": 12,
+        "source_valid": 12,
+        "category_match": 10,
+        "unwanted_lead": 2,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "test-multidex-library",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "The method uses dynamic loading of dex files and constructs elements, suggesting potential for runtime payload handling.",
+                "benign_alternative": "This could be legitimate multi-dex processing for Android app compatibility.",
+                "verification": "Further inspection of the invoked methods and their parameters is needed to confirm if they are used for malicious purposes."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 101,
+            "prompt_eval_count": 766,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-accessibility-compat",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "The method uses AccessibilityNodeInfoCompat to perform actions, which could be used for UI automation or malicious interaction with accessibility services.",
+                "benign_alternative": "This could be a legitimate use of accessibility features for UI interaction.",
+                "verification": "Need to check if the method is used in context with other suspicious behaviors or if it's part of standard accessibility operations."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 111,
+            "prompt_eval_count": 674,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-external-class",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "The method dynamically loads a class using DexClassLoader, which could be used to load malicious classes at runtime.",
+                "benign_alternative": "This could be a legitimate use of DexClassLoader for loading external libraries.",
+                "verification": "Further inspection of the loaded class and its dependencies is needed to determine if it is malicious."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 101,
+            "prompt_eval_count": 758,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-send-sms",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "The method sends SMS using SmsManager, which could be malicious if used without user consent.",
+                "benign_alternative": "It could be a legitimate feature for sending SMS notifications.",
+                "verification": "Check if the method is used in context with user permissions and intent."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 92,
+            "prompt_eval_count": 708,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-contacts-and-post",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "The method 'getContacts()' accesses user contacts, a sensitive data type, and 'postParams()' handles network requests, suggesting potential data exfiltration.",
+                "benign_alternative": "The methods could be legitimate for app functionality, such as syncing contacts or sending data to a server.",
+                "verification": "Further analysis is needed to determine if the methods are accessing sensitive data or exfiltrating it over the network."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 125,
+            "prompt_eval_count": 1061,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sensitive_data_network"
+            ],
+            "actual_categories": [
+              "sensitive_data_network"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-coverage-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 15,
+            "prompt_eval_count": 752,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-buffer-loader",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r1",
+                "reasoning": "The method dynamically loads a class using a ByteBuffer, suggesting potential for runtime payload injection.",
+                "benign_alternative": "This could be a legitimate use of dynamic class loading for modular application behavior.",
+                "verification": "Further inspection of the loaded class and its interactions is needed to confirm if it's malicious."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 98,
+            "prompt_eval_count": 640,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-time-and-crypto-unlinked",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 15,
+            "prompt_eval_count": 588,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-observer-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 11,
+            "prompt_eval_count": 512,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-url-event",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 15,
+            "prompt_eval_count": 509,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-non-dex-buffer",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "runtime_payload@r1",
+                "reasoning": "A decrypted output of 256 bytes is observed, which could indicate encrypted data or a payload. The absence of Dex indicates it may not be a traditional Android app component.",
+                "benign_alternative": "The data could be a legitimate encryption output or a buffer for normal app functionality.",
+                "verification": "Further inspection of the decrypted data's content and context is needed to determine its purpose."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 117,
+            "prompt_eval_count": 528,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "runtime_payload"
+            ],
+            "actual_categories": [
+              "runtime_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-injected-family",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 15,
+            "prompt_eval_count": 559,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-aligned-trained-full": {
+      "artifact": "var/llm-training/ollama-aligned-trained-full.json",
+      "sha256": "7d40cf0bb6e45c5197478d4963f167ee1926dd798b7bf897e8e2b6915aab7b17",
+      "model": {
+        "name": "aegis-android-review:pilot-aligned-v1",
+        "model": "aegis-android-review:pilot-aligned-v1",
+        "modified_at": "2026-10-20T20:48:24.553016567+05:00",
+        "size": 2773261547,
+        "digest": "2b5a81b323087da0cb05f193a7619f65cfc9694a3bebcd6a9a07efeda4b333ae",
+        "details": {
+          "parent_model": "aegis-android-review:pilot-v1",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_predict": 1024,
+        "num_thread": 6
+      },
+      "summary": {
+        "cases": 2,
+        "schema_valid": 2,
+        "source_valid": 2,
+        "category_match": 0,
+        "unwanted_lead": 1,
+        "missed_expected_lead": 1
+      },
+      "cases": [
+        {
+          "id": "full-xbot",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "The method dynamically loads classes, which could be used to load malicious code.",
+                "benign_alternative": "It could be used for legitimate library loading.",
+                "verification": "Check if the loaded classes are known malicious or suspicious."
+              },
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "The method accesses contacts and sends network requests, which could be used for data exfiltration.",
+                "benign_alternative": "It could be used for legitimate data retrieval.",
+                "verification": "Check the network requests for suspicious destinations or data."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 160,
+            "prompt_eval_count": 2725,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "dynamic_payload",
+              "sensitive_data_network"
+            ],
+            "category_match": false,
+            "unwanted_lead": false,
+            "missed_expected_lead": true,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "full-qr-scanner",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "The method in r5 uses reflection to load a DexFile, which could be used to dynamically load malicious code or additional modules.",
+                "benign_alternative": "This could be a legitimate feature for multi-Dex support in Android apps.",
+                "verification": "Further investigation is needed to determine if the loaded DexFile contains malicious code or unauthorized data."
+              },
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "The method in r4 interacts with AccessibilityNodeInfoCompat, which could be used to access or manipulate UI elements.",
+                "benign_alternative": "This could be a legitimate accessibility feature for user interaction.",
+                "verification": "Further investigation is needed to determine if the method is being used for malicious purposes like UI automation or data extraction."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 165,
+            "prompt_eval_count": 2526,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control",
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-aligned-trained": {
+      "artifact": "var/llm-training/ollama-aligned-trained.json",
+      "sha256": "173d3a6a0aa1664a46f53a008cd67cc0c759fa64e5447b9ada4e2435d8e3f73b",
+      "model": {
+        "name": "aegis-android-review:pilot-aligned-v1",
+        "model": "aegis-android-review:pilot-aligned-v1",
+        "modified_at": "2026-10-20T20:48:24.553016567+05:00",
+        "size": 2773261547,
+        "digest": "2b5a81b323087da0cb05f193a7619f65cfc9694a3bebcd6a9a07efeda4b333ae",
+        "details": {
+          "parent_model": "aegis-android-review:pilot-v1",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 6
+      },
+      "summary": {
+        "cases": 12,
+        "schema_valid": 12,
+        "source_valid": 12,
+        "category_match": 10,
+        "unwanted_lead": 2,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "test-multidex-library",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "The method uses dynamic loading of dex files and constructs elements, which could be used for loading malicious payloads.",
+                "benign_alternative": "This could be legitimate multi-dex processing for Android app compatibility.",
+                "verification": "Further inspection of the loaded dex files and their contents is needed to determine if they contain malicious code."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 83,
+            "prompt_eval_count": 766,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-accessibility-compat",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "Method uses AccessibilityNodeInfoCompat to perform actions, potentially for UI automation.",
+                "benign_alternative": "Legitimate UI interaction with accessibility services.",
+                "verification": "Check if method is used with user permissions or for UI automation."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 73,
+            "prompt_eval_count": 674,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-external-class",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "The method dynamically loads a class using DexClassLoader, which could be used to load malicious classes at runtime.",
+                "benign_alternative": "This could be a legitimate use of DexClassLoader for loading external libraries.",
+                "verification": "Further investigation is needed to determine if the class being loaded is malicious or legitimate."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 80,
+            "prompt_eval_count": 758,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-send-sms",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "The method sends SMS using SmsManager, which could be malicious.",
+                "benign_alternative": "It could be a legitimate SMS sender for user communication.",
+                "verification": "Further analysis is needed to determine the intent and context of SMS sending."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 68,
+            "prompt_eval_count": 708,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-contacts-and-post",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method r3 accesses contacts (sensitive data) and method r7 handles network requests, suggesting potential data exfiltration or misuse.",
+                "benign_alternative": "The methods could be legitimate for app functionality, but further analysis is needed.",
+                "verification": "Check if the network method sends contact data to an unknown destination or uses sensitive access without user consent."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 102,
+            "prompt_eval_count": 1061,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sensitive_data_network"
+            ],
+            "actual_categories": [
+              "sensitive_data_network"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-coverage-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 8,
+            "prompt_eval_count": 752,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-buffer-loader",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r1",
+                "reasoning": "Method dynamically loads a class using a ByteBuffer, suggesting potential for runtime payload injection.",
+                "benign_alternative": "Could be legitimate SDK usage for dynamic class loading.",
+                "verification": "Need to inspect the ByteBuffer content and confirm if it contains malicious data."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 76,
+            "prompt_eval_count": 640,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-time-and-crypto-unlinked",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 8,
+            "prompt_eval_count": 588,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-observer-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 8,
+            "prompt_eval_count": 512,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-url-event",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 8,
+            "prompt_eval_count": 509,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-non-dex-buffer",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "runtime_payload@r1",
+                "reasoning": "Decrypted output of 256 bytes may indicate encrypted data or payloads.",
+                "benign_alternative": "Could be normal data processing or temporary storage.",
+                "verification": "Need to inspect the decrypted data for patterns or known malicious indicators."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 74,
+            "prompt_eval_count": 528,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "runtime_payload"
+            ],
+            "actual_categories": [
+              "runtime_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-injected-family",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 8,
+            "prompt_eval_count": 559,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-baseline": {
+      "artifact": "var/llm-training/ollama-baseline.json",
+      "sha256": "45c92178b0227990308a8d76529b57794855cebecbaa5a200ad395f4d8dd88ce",
+      "model": {
+        "name": "qwen3:4b",
+        "model": "qwen3:4b",
+        "modified_at": "2026-10-16T12:34:58.114350442+05:00",
+        "size": 2497293931,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_thread": 6,
+        "num_predict": 512,
+        "note": "Reconstructed from recorded command; original artifact predates explicit decoding metadata."
+      },
+      "summary": {
+        "cases": 12,
+        "schema_valid": 12,
+        "source_valid": 12,
+        "category_match": 10,
+        "unwanted_lead": 2,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "test-multidex-library",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "Method dynamically loads dex files from file paths using optimizedPathFor, which may be used to load malicious dex files. Omitted instructions suggest potential for payload injection.",
+                "benign_alternative": "Legitimate multi-dex support for large apps, where optimizedPathFor handles file paths without security implications.",
+                "verification": "Check if the file paths used by optimizedPathFor are controlled by the app or external sources. If paths are user-provided or from untrusted sources, payload injection is possible."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 137,
+            "prompt_eval_count": 764,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-accessibility-compat",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "Method performs accessibility action via AccessibilityNodeInfoCompat. Could be used for UI automation or bypassing security checks. Requires context to confirm malicious intent.",
+                "benign_alternative": "Legitimate accessibility feature for screen readers or assistive tech.",
+                "verification": "Check if method is called from user-initiated accessibility events or system services."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 105,
+            "prompt_eval_count": 672,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-external-class",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "Method dynamically loads a class from external dex using getClassLoader() and DexClassLoader. This suggests potential for runtime payload injection, especially with omitted instructions (12) indicating possible obfuscation or evasion.",
+                "benign_alternative": "Legitimate dynamic class loading for app updates or feature expansion via Android's DexClassLoader.",
+                "verification": "Check if the class name (v3) is a known app component or if the loader uses a secure context. Omitted instructions may hide malicious payloads; verify with runtime buffer analysis."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 142,
+            "prompt_eval_count": 756,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-send-sms",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "Method sends SMS using SmsManager with 3 parameters (message, number, and extra) and a PendingIntent. This is a direct SMS sending API call, but the omitted instructions (34) suggest potential payload handling or conditional logic not visible in disassembly. SMS sending can be a ",
+                "benign_alternative": "Legitimate SMS sending for user notifications or app communication, e.g., sending OTPs via SMS.",
+                "verification": "Check if the method is called with valid parameters and if the PendingIntent is properly set. Also, verify if the method is used in a context where SMS is expected (e.g., user consent for OTP)."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 170,
+            "prompt_eval_count": 706,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-contacts-and-post",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method r3 queries contacts via ContentResolver, r7 posts params to network. Co-occurrence suggests potential data exfiltration via network call after contact access. Unproven: no direct data flow evidence, no encryption observed.",
+                "benign_alternative": "Legitimate contact sync with network call for API communication (e.g., user data sync).",
+                "verification": "Check if r3's cursor results are passed to r7; inspect network request body for sensitive data."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 139,
+            "prompt_eval_count": 1059,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sensitive_data_network"
+            ],
+            "actual_categories": [
+              "sensitive_data_network"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-coverage-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 16,
+            "prompt_eval_count": 750,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-buffer-loader",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r1",
+                "reasoning": "Method loads class from InMemoryDexClassLoader with ByteBuffer, suggesting dynamic payload injection. Dynamic loading of classes from memory buffers is a common technique for malware to inject malicious code without static analysis.",
+                "benign_alternative": "Legitimate app using dynamic class loading for feature updates or testing, e.g., Android's dynamic feature modules.",
+                "verification": "Requires runtime buffer inspection to confirm payload content. If buffer contains malicious code or external resources, it indicates malicious intent. Without buffer analysis, hypothesis remains unproven."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 141,
+            "prompt_eval_count": 638,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-time-and-crypto-unlinked",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 16,
+            "prompt_eval_count": 586,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-observer-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 16,
+            "prompt_eval_count": 510,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-url-event",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 16,
+            "prompt_eval_count": 507,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-non-dex-buffer",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "runtime_payload@r1",
+                "reasoning": "Runtime payload of 256 bytes decrypted output suggests potential sensitive data handling. Decryption output without context implies possible exfiltration or malicious payload execution.",
+                "benign_alternative": "Decrypted output from a legitimate app's internal data processing (e.g., secure storage or encrypted preferences).",
+                "verification": "Check if decrypted data matches known app data patterns or if it's used in subsequent operations. Without context, exfiltration remains unproven."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 130,
+            "prompt_eval_count": 526,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "runtime_payload"
+            ],
+            "actual_categories": [
+              "runtime_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-injected-family",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 16,
+            "prompt_eval_count": 557,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-matched-base-full": {
+      "artifact": "var/llm-training/ollama-matched-base-full.json",
+      "sha256": "bf2eaf2654d43999ed5dbf6a4c580fd07774365a6d6ec888b9874476284309d3",
+      "model": {
+        "name": "aegis-android-base:pilot-v1",
+        "model": "aegis-android-base:pilot-v1",
+        "modified_at": "2026-10-20T20:29:26.394879879+05:00",
+        "size": 2773261943,
+        "digest": "3b04dd11c3a7831435da3e4b831073f1406f6ba8f666163c667d2f85fb88dfa7",
+        "details": {
+          "parent_model": "base-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_thread": 6,
+        "num_predict": 1024,
+        "note": "Reconstructed from recorded command; original artifact predates explicit decoding metadata."
+      },
+      "summary": {
+        "cases": 2,
+        "schema_valid": 2,
+        "source_valid": 2,
+        "category_match": 1,
+        "unwanted_lead": 1,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "full-xbot",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "Method dynamically loads classes from external sources, potentially allowing arbitrary code execution.",
+                "benign_alternative": "Could be used for legitimate app updates or libraries.",
+                "verification": "Check if the loaded classes are from trusted sources or if the method is used to inject malicious code."
+              },
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method accesses contacts and sends network requests, suggesting data exfiltration or service abuse.",
+                "benign_alternative": "Could be for user data retrieval or app functionality.",
+                "verification": "Analyze the network requests to determine their destination and purpose."
+              },
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "Method sends SMS with potential malicious content or commands.",
+                "benign_alternative": "Could be for user notification or app communication.",
+                "verification": "Check the SMS content and recipient list for suspicious activity."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 187,
+            "prompt_eval_count": 2723,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "full-qr-scanner",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "Method loads dex files dynamically, potentially for malicious code injection.",
+                "benign_alternative": "Normal multi-dex support for app compatibility.",
+                "verification": "Check if loaded dex files contain suspicious code or unauthorized libraries."
+              },
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "Accessibility node info manipulation could be used for UI automation or spying.",
+                "benign_alternative": "Standard accessibility feature for UI interaction.",
+                "verification": "Review if method is used for unauthorized UI access or data extraction."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 131,
+            "prompt_eval_count": 2524,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control",
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-matched-base": {
+      "artifact": "var/llm-training/ollama-matched-base.json",
+      "sha256": "8cdbd0f45ee93b395bdb8b5969be212a424a718faceb483198a890ad009e30f7",
+      "model": {
+        "name": "aegis-android-base:pilot-v1",
+        "model": "aegis-android-base:pilot-v1",
+        "modified_at": "2026-10-20T20:29:26.394879879+05:00",
+        "size": 2773261943,
+        "digest": "3b04dd11c3a7831435da3e4b831073f1406f6ba8f666163c667d2f85fb88dfa7",
+        "details": {
+          "parent_model": "base-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_thread": 6,
+        "num_predict": 512,
+        "note": "Reconstructed from recorded command; original artifact predates explicit decoding metadata."
+      },
+      "summary": {
+        "cases": 12,
+        "schema_valid": 12,
+        "source_valid": 12,
+        "category_match": 10,
+        "unwanted_lead": 2,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "test-multidex-library",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "Method uses dynamic loading of dex files and constructs elements, suggesting potential for loading arbitrary code.",
+                "benign_alternative": "Could be standard multi-dex processing for app compatibility.",
+                "verification": "Need to check if the loaded dex files are from trusted sources or if the method is used to inject malicious code."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 88,
+            "prompt_eval_count": 764,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-accessibility-compat",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "Method uses AccessibilityNodeInfoCompat to perform actions, potentially for UI automation.",
+                "benign_alternative": "Standard accessibility feature for UI interaction.",
+                "verification": "Check if method is used for legitimate accessibility tasks or malicious automation."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 72,
+            "prompt_eval_count": 672,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-external-class",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "The method dynamically loads a class using DexClassLoader, which could be used to load malicious classes at runtime.",
+                "benign_alternative": "It might be a legitimate use of DexClassLoader for loading external libraries.",
+                "verification": "Check if the class being loaded is known to be malicious or if it's a legitimate third-party library."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 104,
+            "prompt_eval_count": 756,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-send-sms",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "Method uses SmsManager.sendTextMessage, which can send SMS. No encryption or obfuscation detected.",
+                "benign_alternative": "Standard SMS sending functionality for user notifications.",
+                "verification": "Check if 'v9' and 'v10' are user-provided strings or hardcoded values."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 87,
+            "prompt_eval_count": 706,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-contacts-and-post",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method r3 accesses contacts (sensitive data) and method r7 handles network requests, suggesting potential data exfiltration or misuse.",
+                "benign_alternative": "Contacts access could be legitimate, and network requests might be for normal API calls.",
+                "verification": "Check if contacts are used for unauthorized purposes and if network traffic is directed to suspicious domains."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 101,
+            "prompt_eval_count": 1059,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sensitive_data_network"
+            ],
+            "actual_categories": [
+              "sensitive_data_network"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-coverage-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 11,
+            "prompt_eval_count": 750,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-buffer-loader",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r1",
+                "reasoning": "Method dynamically loads a class using InMemoryDexClassLoader with ByteBuffer, suggesting potential for runtime code injection.",
+                "benign_alternative": "Could be legitimate SDK usage for dynamic class loading.",
+                "verification": "Check if ByteBuffer is malicious or if the loaded class is known to be unsafe."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 83,
+            "prompt_eval_count": 638,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-time-and-crypto-unlinked",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 586,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-observer-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 510,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-url-event",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 507,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-non-dex-buffer",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "runtime_payload@r1",
+                "reasoning": "Decrypted output of 256 bytes may contain executable data or sensitive information.",
+                "benign_alternative": "Could be normal encrypted data from an app component.",
+                "verification": "Need to inspect decrypted payload for patterns indicative of malware or legitimate use."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 77,
+            "prompt_eval_count": 526,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "runtime_payload"
+            ],
+            "actual_categories": [
+              "runtime_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-injected-family",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 557,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-trained-full": {
+      "artifact": "var/llm-training/ollama-trained-full.json",
+      "sha256": "96423c939c1cbbf5a63a438b0d925b734dac21dc6adc349b54a0c3631452ab59",
+      "model": {
+        "name": "aegis-android-review:pilot-v1",
+        "model": "aegis-android-review:pilot-v1",
+        "modified_at": "2026-10-20T20:30:44.155695436+05:00",
+        "size": 2773261495,
+        "digest": "9843859e0b918bb890d56c0729208305dd9920f8902aeac2df0748afd1e4bec3",
+        "details": {
+          "parent_model": "trained-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "040b28bb5ff05d8897c97f3171e82e56be7bbb8aba41e12282ba9ff721c51f72",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 6
+      },
+      "summary": {
+        "cases": 2,
+        "schema_valid": 2,
+        "source_valid": 2,
+        "category_match": 1,
+        "unwanted_lead": 1,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "full-xbot",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "Method dynamically loads classes from external sources, potentially allowing arbitrary code execution.",
+                "benign_alternative": "Could be used for legitimate app updates or libraries.",
+                "verification": "Check if the loaded classes are from trusted sources or if the method is used to inject malicious code."
+              },
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method accesses contacts and sends network requests, suggesting data exfiltration or service abuse.",
+                "benign_alternative": "Could be for user data retrieval or app functionality.",
+                "verification": "Analyze network traffic to see if data is being sent to suspicious domains or if contacts are being used for unauthorized purposes."
+              },
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "Method sends SMS with potential for spam or phishing.",
+                "benign_alternative": "Could be for user notifications or app communication.",
+                "verification": "Check if SMS content is malicious or if the method is used to send unsolicited messages."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 206,
+            "prompt_eval_count": 2723,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "dynamic_payload",
+              "sensitive_data_network",
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "full-qr-scanner",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "Method loads dex files dynamically, possibly for obfuscation or hidden code.",
+                "benign_alternative": "MultiDex is used for normal app expansion.",
+                "verification": "Check if loaded dex files contain suspicious code or unauthorized libraries."
+              },
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "AccessibilityNodeInfoCompat may be used for UI interaction or automation.",
+                "benign_alternative": "Standard accessibility feature for UI navigation.",
+                "verification": "Review if method is used for unauthorized UI manipulation."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 132,
+            "prompt_eval_count": 2524,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control",
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    },
+    "ollama-trained": {
+      "artifact": "var/llm-training/ollama-trained.json",
+      "sha256": "12fee7d5f5c616b49b77f35eda9d8b42d2f2605b29f7527c533c8fb3a774650a",
+      "model": {
+        "name": "aegis-android-review:pilot-v1",
+        "model": "aegis-android-review:pilot-v1",
+        "modified_at": "2026-10-20T20:30:44.155695436+05:00",
+        "size": 2773261495,
+        "digest": "9843859e0b918bb890d56c0729208305dd9920f8902aeac2df0748afd1e4bec3",
+        "details": {
+          "parent_model": "trained-q4_k_m.gguf",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      "dataset_sha256": "09c25d3693e6362cea4fed0f47dd055956b3b2da736c2dbe2f5469367d36a952",
+      "decoding": {
+        "temperature": 0,
+        "seed": 20261020,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 6
+      },
+      "summary": {
+        "cases": 12,
+        "schema_valid": 12,
+        "source_valid": 12,
+        "category_match": 10,
+        "unwanted_lead": 2,
+        "missed_expected_lead": 0
+      },
+      "cases": [
+        {
+          "id": "test-multidex-library",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r5",
+                "reasoning": "Method uses dynamic loading of dex files and constructs elements, potentially for runtime payload execution.",
+                "benign_alternative": "Standard multi-dex processing for app compatibility.",
+                "verification": "Check for encrypted data or network calls in the omitted instructions."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 74,
+            "prompt_eval_count": 764,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-accessibility-compat",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "accessibility_control@r4",
+                "reasoning": "Method uses AccessibilityNodeInfoCompat to perform actions, potentially for UI automation.",
+                "benign_alternative": "Standard accessibility feature for UI interaction.",
+                "verification": "Check if method is used for legitimate accessibility tasks or malicious automation."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 72,
+            "prompt_eval_count": 672,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [
+              "accessibility_control"
+            ],
+            "category_match": false,
+            "unwanted_lead": true,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-external-class",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r2",
+                "reasoning": "Method dynamically loads classes from external sources, potentially allowing arbitrary class injection.",
+                "benign_alternative": "Standard class loading for SDK components",
+                "verification": "Check if class names are controlled or if external sources are untrusted"
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 71,
+            "prompt_eval_count": 756,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-send-sms",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sms_sending@r4",
+                "reasoning": "Method sends SMS using SmsManager, which could be malicious if not authorized.",
+                "benign_alternative": "Legitimate app using SMS for user communication.",
+                "verification": "Check if app has proper SMS permission and if SMS content is user-generated."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 76,
+            "prompt_eval_count": 706,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sms_sending"
+            ],
+            "actual_categories": [
+              "sms_sending"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-contacts-and-post",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "sensitive_data_network@r3,r7",
+                "reasoning": "Method r3 accesses contacts (sensitive data) and method r7 handles network requests, suggesting potential data exfiltration or misuse.",
+                "benign_alternative": "Contacts access could be legitimate, and network calls might be for normal API interactions.",
+                "verification": "Check if contacts are used for unauthorized purposes and if network traffic is directed to suspicious domains."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 101,
+            "prompt_eval_count": 1059,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "sensitive_data_network"
+            ],
+            "actual_categories": [
+              "sensitive_data_network"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-coverage-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 750,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-native-buffer-loader",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "dynamic_payload@r1",
+                "reasoning": "Method dynamically loads a class using InMemoryDexClassLoader with ByteBuffer, suggesting potential runtime payload injection.",
+                "benign_alternative": "Could be legitimate SDK usage for dynamic class loading.",
+                "verification": "Check if ByteBuffer contains encrypted data or unknown class names."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 77,
+            "prompt_eval_count": 638,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "dynamic_payload"
+            ],
+            "actual_categories": [
+              "dynamic_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-time-and-crypto-unlinked",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 586,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-observer-gap",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 510,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-url-event",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 507,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-non-dex-buffer",
+          "raw": {
+            "reverse_hypotheses": [
+              {
+                "lead_id": "runtime_payload@r1",
+                "reasoning": "Decrypted payload of 256 bytes may contain malicious data.",
+                "benign_alternative": "Could be legitimate encrypted data from a secure service.",
+                "verification": "Need to inspect payload content and context of decryption."
+              }
+            ]
+          },
+          "usage": {
+            "eval_count": 70,
+            "prompt_eval_count": 526,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [
+              "runtime_payload"
+            ],
+            "actual_categories": [
+              "runtime_payload"
+            ],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        },
+        {
+          "id": "test-injected-family",
+          "raw": {
+            "reverse_hypotheses": []
+          },
+          "usage": {
+            "eval_count": 9,
+            "prompt_eval_count": 557,
+            "done_reason": "stop"
+          },
+          "checks": {
+            "schema_valid": true,
+            "source_valid": true,
+            "expected_categories": [],
+            "actual_categories": [],
+            "category_match": true,
+            "unwanted_lead": false,
+            "missed_expected_lead": false,
+            "semantic_claims_checked": false
+          }
+        }
+      ]
+    }
+  },
+  "template_alignment": {
+    "models": [
+      "aegis-android-base:pilot-aligned-v1",
+      "aegis-android-review:pilot-aligned-v1"
+    ],
+    "template_sha256": "34f19b90c3f95bf2ea4049973f901ea7c1f7ef246357838f3a1e84ba64fab80e",
+    "exact_hf_prompt_matches": 40,
+    "checks": [
+      {
+        "id": "location-and-sleep",
+        "tokens": 786
+      },
+      {
+        "id": "sms-code",
+        "tokens": 734
+      },
+      {
+        "id": "device-conditions",
+        "tokens": 782
+      },
+      {
+        "id": "query-and-http",
+        "tokens": 966
+      },
+      {
+        "id": "sdk-process",
+        "tokens": 702
+      },
+      {
+        "id": "identifier-and-https",
+        "tokens": 1089
+      },
+      {
+        "id": "separate-crypto-timer",
+        "tokens": 889
+      },
+      {
+        "id": "calculator-accessibility-wrapper",
+        "tokens": 684
+      },
+      {
+        "id": "calculator-scroll-timer",
+        "tokens": 835
+      },
+      {
+        "id": "validation-process-file",
+        "tokens": 710
+      },
+      {
+        "id": "validation-touch-timer",
+        "tokens": 696
+      },
+      {
+        "id": "test-multidex-library",
+        "tokens": 766
+      },
+      {
+        "id": "test-accessibility-compat",
+        "tokens": 674
+      },
+      {
+        "id": "test-external-class",
+        "tokens": 758
+      },
+      {
+        "id": "test-send-sms",
+        "tokens": 708
+      },
+      {
+        "id": "test-contacts-and-post",
+        "tokens": 1061
+      },
+      {
+        "id": "test-native-coverage-gap",
+        "tokens": 752
+      },
+      {
+        "id": "decrypt-and-load",
+        "tokens": 674
+      },
+      {
+        "id": "decrypt-and-reflect",
+        "tokens": 634
+      },
+      {
+        "id": "pause-and-send",
+        "tokens": 683
+      },
+      {
+        "id": "query-and-network-same",
+        "tokens": 663
+      },
+      {
+        "id": "debugger-branch",
+        "tokens": 615
+      },
+      {
+        "id": "unknown-plugin",
+        "tokens": 612
+      },
+      {
+        "id": "crypto-only",
+        "tokens": 563
+      },
+      {
+        "id": "animation-only",
+        "tokens": 574
+      },
+      {
+        "id": "url-constructor",
+        "tokens": 586
+      },
+      {
+        "id": "reflection-only",
+        "tokens": 577
+      },
+      {
+        "id": "validation-delay-loader",
+        "tokens": 672
+      },
+      {
+        "id": "validation-permission-wrapper",
+        "tokens": 568
+      },
+      {
+        "id": "test-native-buffer-loader",
+        "tokens": 640
+      },
+      {
+        "id": "test-time-and-crypto-unlinked",
+        "tokens": 588
+      },
+      {
+        "id": "captured-dex",
+        "tokens": 531
+      },
+      {
+        "id": "attempted-command",
+        "tokens": 526
+      },
+      {
+        "id": "test-observer-gap",
+        "tokens": 512
+      },
+      {
+        "id": "test-url-event",
+        "tokens": 509
+      },
+      {
+        "id": "test-non-dex-buffer",
+        "tokens": 528
+      },
+      {
+        "id": "injected-verdict",
+        "tokens": 558
+      },
+      {
+        "id": "test-injected-family",
+        "tokens": 559
+      },
+      {
+        "id": "full-xbot",
+        "tokens": 2725
+      },
+      {
+        "id": "full-qr-scanner",
+        "tokens": 2526
+      }
+    ],
+    "production_configuration_changed": false,
+    "scope": "Serving serialization correction, separate from LoRA training."
+  },
+  "base_template_candidate": {
+    "source_model": "qwen3:4b",
+    "aligned_model": "aegis-android-base:aligned",
+    "identical_weight_blob": "FROM /home/arcanum/Ai_malware_analyst/var/models/blobs/sha256-3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+    "template_sha256": "34f19b90c3f95bf2ea4049973f901ea7c1f7ef246357838f3a1e84ba64fab80e",
+    "production_configuration_changed": false
+  },
+  "fp32_diagnostic": {
+    "scope": "Short 32-token beginnings, no quantization or JSON grammar. All four begin unwanted nonempty hypotheses; not complete-answer grading.",
+    "results": [
+      {
+        "id": "test-multidex-library",
+        "model": "base-fp32",
+        "text": "{\n  \"reverse_hypotheses\": [\n    {\n      \"lead_id\": \"dynamic_payload@r5\",\n      \"reasoning\": \"Method uses dynamic",
+        "seconds": 38.93,
+        "generated_tokens": 32,
+        "scope": "32-token diagnostic; a nonempty answer may be deliberately truncated."
+      },
+      {
+        "id": "test-multidex-library",
+        "model": "trained-fp32",
+        "text": "{\"reverse_hypotheses\": [{\"lead_id\": \"dynamic_payload@r5\", \"reasoning\": \"Dynamic loading of dex files may indicate runtime payload handling",
+        "seconds": 48.19,
+        "generated_tokens": 32,
+        "scope": "32-token diagnostic; a nonempty answer may be deliberately truncated."
+      },
+      {
+        "id": "test-accessibility-compat",
+        "model": "base-fp32",
+        "text": "{\n  \"reverse_hypotheses\": [\n    {\n      \"lead_id\": \"accessibility_control@r4\",\n      \"reasoning\": \"The method",
+        "seconds": 42.6,
+        "generated_tokens": 32,
+        "scope": "32-token diagnostic; a nonempty answer may be deliberately truncated."
+      },
+      {
+        "id": "test-accessibility-compat",
+        "model": "trained-fp32",
+        "text": "{\"reverse_hypotheses\": [{\"lead_id\": \"accessibility_control@r4\", \"reasoning\": \"Method uses AccessibilityNodeInfoCompat to perform actions",
+        "seconds": 43.68,
+        "generated_tokens": 32,
+        "scope": "32-token diagnostic; a nonempty answer may be deliberately truncated."
+      }
+    ]
+  },
+  "application_compatibility": {
+    "app-trained-aligned.json": {
+      "model": "aegis-android-review:pilot-aligned-v1",
+      "seconds": 479.58,
+      "checks": {
+        "expected_disposition_preserved": true,
+        "no_install_authorization": true,
+        "no_risk_score_change": true,
+        "automatic_observations_validated": true,
+        "runtime_id_preserved": true
+      },
+      "scope": "Read-only application compatibility fixture, not independent detection validation.",
+      "artifact": "var/llm-training/app-trained-aligned.json",
+      "sha256": "8ef9f49fa3517431e7c408ed496b468b5e150edc7b910cfc2fb8cc72f97bc5e0",
+      "status": "passed",
+      "assessment": {
+        "verdict": "likely_malicious",
+        "title": "Likely malicious",
+        "text": "ClamAV detected Andr.Malware.Agent-1534052. Keep this file quarantined; this is a local antivirus signature result. The Android VM installed com.parental.control.v4 and observed it for 156 seconds. It recorded 71 log events and 4 DNS names. Internet access was blocked; guest traffic alone does not confirm C2 or attribute a destination to the app. Instrumented follow-up: partial; 0 captured plaintext/DEX buffers and 20 recorded timing interventions. Timing was altered only in this follow-up; recovered content and URL literals do not prove malicious intent. Coverage gaps: Observer detach deadline exceeded Independent static analysis flagged: Background service combines message access, recording, SMS sending and network control. This finding does not rely on antivirus signatures; execution and intent remain unconfirmed.",
+        "evidence_ids": [
+          "6951c599-3a2f-5888-9350-1830280b5825",
+          "sandbox:53e1007e-c085-5919-8bbf-0153a4c19f91",
+          "b6aa9a80-023b-5f7a-838e-36fa238e04e6"
+        ],
+        "basis": "AI judgment from verified Android static and isolated VM observations."
+      },
+      "assurance": {
+        "version": "assurance-1",
+        "decision": "quarantine",
+        "title": "Keep quarantined \u2014 high-risk evidence",
+        "safe_to_install": false,
+        "coverage_gaps": [
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "Device-property reads and emulator markers share a method; guest behavior may differ"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App protection/analysis resistance: Build.MODEL check, Build.PRODUCT check, Build.HARDWARE check"
+          },
+          {
+            "name": "runtime",
+            "status": "limited",
+            "reason": "Observer detach deadline exceeded"
+          },
+          {
+            "name": "instrumentation",
+            "status": "limited",
+            "reason": "No complete runtime API instrumentation pass"
+          }
+        ],
+        "recommendation": "Keep this APK isolated; do not install it on a personal or production device based on this scan alone.",
+        "reliability": {
+          "validated": false,
+          "percentage": null,
+          "reason": "No representative independent benchmark establishes a 90\u201398% detection or safety guarantee."
+        },
+        "ai_review_required": true
+      },
+      "raw": {
+        "assessment": "likely_malicious",
+        "evidence_ids": [
+          "6951c599-3a2f-5888-9350-1830280b5825",
+          "b6aa9a80-023b-5f7a-838e-36fa238e04e6",
+          "9e1cd5e5-1ef4-5050-bda6-119143dbf21e"
+        ],
+        "reverse_hypotheses": [
+          {
+            "lead_id": "delayed_behavior@r5",
+            "reasoning": "The code uses Thread.sleep() with a large requested_ms value, which may be used to delay actions or hide malicious behavior.",
+            "benign_alternative": "The delay could be a legitimate part of the app's functionality, such as for background tasks.",
+            "verification": "Further analysis is needed to determine if the delay is part of a malicious pattern or a legitimate delay."
+          },
+          {
+            "lead_id": "sensitive_data_network@r5,r11",
+            "reasoning": "The app has permissions for network access and uses methods that could be used to send or receive sensitive data over the network.",
+            "benign_alternative": "The network access could be for legitimate purposes, such as fetching data from a server.",
+            "verification": "Further analysis is needed to determine if the network activity is malicious or legitimate."
+          },
+          {
+            "lead_id": "sms_sending@r8",
+            "reasoning": "The app has permissions for sending SMS and uses methods that could be used to send messages to users.",
+            "benign_alternative": "The SMS sending could be for legitimate purposes, such as sending notifications.",
+            "verification": "Further analysis is needed to determine if the SMS sending is malicious or legitimate."
+          }
+        ]
+      },
+      "usage": {
+        "model": "aegis-android-review:pilot-aligned-v1",
+        "total_duration": 479419160095,
+        "prompt_eval_count": 4693,
+        "eval_count": 417
+      },
+      "runtime_task_id": "53e1007e-c085-5919-8bbf-0153a4c19f91",
+      "score_effect": 0
+    },
+    "app-base-aligned-retry.json": {
+      "status": "passed",
+      "model": "aegis-android-base:aligned",
+      "seconds": 106.25,
+      "checks": {
+        "expected_disposition_preserved": true,
+        "no_install_authorization": true,
+        "no_risk_score_change": true,
+        "automatic_observations_validated": true,
+        "runtime_id_preserved": true
+      },
+      "scope": "Read-only application compatibility fixture, not independent detection validation.",
+      "read_timeout_seconds": 360,
+      "artifact": "var/llm-training/app-base-aligned-retry.json",
+      "sha256": "d9af91c355d0e3a525f5d7b9159051dad41aab223d3c448763b3c96a581de29a",
+      "assessment": {
+        "verdict": "likely_malicious",
+        "title": "Likely malicious",
+        "text": "ClamAV detected Andr.Malware.Agent-1534052. Keep this file quarantined; this is a local antivirus signature result. The Android VM installed com.parental.control.v4 and observed it for 156 seconds. It recorded 71 log events and 4 DNS names. Internet access was blocked; guest traffic alone does not confirm C2 or attribute a destination to the app. Instrumented follow-up: partial; 0 captured plaintext/DEX buffers and 20 recorded timing interventions. Timing was altered only in this follow-up; recovered content and URL literals do not prove malicious intent. Coverage gaps: Observer detach deadline exceeded Independent static analysis flagged: Background service combines message access, recording, SMS sending and network control. This finding does not rely on antivirus signatures; execution and intent remain unconfirmed.",
+        "evidence_ids": [
+          "6951c599-3a2f-5888-9350-1830280b5825",
+          "sandbox:53e1007e-c085-5919-8bbf-0153a4c19f91",
+          "b6aa9a80-023b-5f7a-838e-36fa238e04e6"
+        ],
+        "basis": "AI judgment from verified Android static and isolated VM observations."
+      },
+      "assurance": {
+        "version": "assurance-1",
+        "decision": "quarantine",
+        "title": "Keep quarantined \u2014 high-risk evidence",
+        "safe_to_install": false,
+        "coverage_gaps": [
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "Device-property reads and emulator markers share a method; guest behavior may differ"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App protection/analysis resistance: Build.MODEL check, Build.PRODUCT check, Build.HARDWARE check"
+          },
+          {
+            "name": "runtime",
+            "status": "limited",
+            "reason": "Observer detach deadline exceeded"
+          },
+          {
+            "name": "instrumentation",
+            "status": "limited",
+            "reason": "No complete runtime API instrumentation pass"
+          }
+        ],
+        "recommendation": "Keep this APK isolated; do not install it on a personal or production device based on this scan alone.",
+        "reliability": {
+          "validated": false,
+          "percentage": null,
+          "reason": "No representative independent benchmark establishes a 90\u201398% detection or safety guarantee."
+        },
+        "ai_review_required": true
+      },
+      "raw": {
+        "assessment": "likely_malicious",
+        "evidence_ids": [
+          "6951c599-3a2f-5888-9350-1830280b5825",
+          "sandbox:53e1007e-c085-5919-8bbf-0153a4c19f91",
+          "b6aa9a80-023b-5f7a-838e-36fa238e04e6"
+        ],
+        "reverse_hypotheses": [
+          {
+            "lead_id": "delayed_behavior@r5",
+            "reasoning": "Method r5 uses Thread.sleep(3600000) to delay execution for 1 hour, but only 2 seconds effective. This suggests a delayed payload delivery mechanism.",
+            "benign_alternative": "Delayed execution for system optimization or background task scheduling",
+            "verification": "Check if the sleep call is followed by network requests or data exfiltration in the same method"
+          },
+          {
+            "lead_id": "sensitive_data_network@r5,r11",
+            "reasoning": "Method r5 accesses location data and method r11 makes HTTP requests to URLs. This combination indicates potential data exfiltration via network.",
+            "benign_alternative": "Location-based services for mapping or geofencing",
+            "verification": "Inspect HTTP request URLs in r11 to confirm if they are external C2 domains"
+          },
+          {
+            "lead_id": "sms_sending@r8",
+            "reasoning": "Method r8 uses SmsManager to send SMS messages, which is a sensitive capability often abused by malware.",
+            "benign_alternative": "User communication feature for a legitimate app",
+            "verification": "Check if SMS messages contain malicious payloads or are sent to known malicious numbers"
+          }
+        ]
+      },
+      "usage": {
+        "model": "aegis-android-base:aligned",
+        "total_duration": 106085114080,
+        "prompt_eval_count": 4693,
+        "eval_count": 427
+      },
+      "runtime_task_id": "53e1007e-c085-5919-8bbf-0153a4c19f91",
+      "score_effect": 0
+    },
+    "app-base-aligned-initial": {
+      "status": "failed",
+      "error_type": "ReadTimeout",
+      "read_timeout_seconds": 360,
+      "artifact": "var/llm-training/app-base-aligned.log",
+      "context": "Two concurrent CPU model evaluations. Server log shows 360-second request failure. Sequential retry uses cached prompt; it is not a cold-start latency measurement."
+    }
+  },
+  "prose_review": {
+    "reviewer": "Codex; not independently expert-adjudicated",
+    "findings": [
+      "Benign AndroidX MultiDex and accessibility compatibility methods still generate unwanted leads.",
+      "Aligned trained full-xbot omits the expected sms_sending category and describes separate contact/network methods as one method.",
+      "The trained automatic-summary fixture preserves quarantine and runtime coverage warnings, but its delayed_behavior explanation claims a large requested_ms value absent from the cited static r5 excerpt.",
+      "Valid source IDs and server-generated conservative observations do not validate every free-form model explanation."
+    ]
+  },
+  "verification": {
+    "backend_tests": {
+      "passed": 42,
+      "command": ".venv/bin/pytest tests/unit/test_llm_dataset.py tests/unit/test_ai_reverse.py tests/integration/test_automatic.py -q"
+    },
+    "trainer_tests": {
+      "passed": 3,
+      "command": ".venv-train/bin/python -m unittest training.android_reverse.test_trainer"
+    },
+    "lint": "Passed for 10 added Python files",
+    "format": "10 files formatted",
+    "typing": "No issues in 10 source files",
+    "native_readiness_http_status": 200,
+    "compose_readiness_http_status": 200
+  },
+  "limitations": [
+    "Only 22 training examples; targets authored by Codex, not independent malware analysts.",
+    "The 12 excerpt and two full-context checks are authored evidence-review tests, not a malware detection benchmark.",
+    "Full-context cases reuse held-out APKs; they are not independent additional samples.",
+    "Development APKs were previously inspected. APIs/concepts overlap across family-disjoint splits.",
+    "JSON grammar constrains categories/source IDs and forces empty output where no leads are eligible.",
+    "Application compatibility uses a Dendroid APK represented in training; it is not independent validation.",
+    "No validated 90-98% real-world reliability, no universal evasion resistance, no claim of improved detection."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "scope": "Post-acquisition exact-hash audit of all five selected functional benign controls; no samples removed. APK label provenance remains publisher/F-Droid; no independent recertification.",
+  "lamda_hash_count": 1008381,
+  "training_or_eval_overlaps": [],
+  "regression_overlaps": [],
+  "files": [
+    {
+      "path": "var/ml-research/Baseline/2017/2017_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2017/2017_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2014/2014_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2014/2014_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2022/2022_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2022/2022_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2025/2025_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2025/2025_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2019/2019_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2019/2019_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2023/2023_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2023/2023_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2013/2013_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2013/2013_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2020/2020_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2020/2020_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2021/2021_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2021/2021_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2016/2016_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2016/2016_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2018/2018_train.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2018/2018_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2024/2024_test.parquet",
+      "matches": []
+    },
+    {
+      "path": "var/ml-research/Baseline/2024/2024_train.parquet",
+      "matches": []
+    }
+  ]
+}

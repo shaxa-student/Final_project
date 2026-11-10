@@ -1,0 +1,2021 @@
+{
+  "schema": "android-prospective-static-benchmark-v1",
+  "completed_at": "2026-10-22T05:34:14.831372+00:00",
+  "scope": "Static APK pipeline only. Runtime and AI are not evaluated by these detection metrics.",
+  "source": {
+    "dataset": "https://huggingface.co/datasets/Xinzxr/MalEval",
+    "revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4",
+    "repository": "https://github.com/ZhengXR930/MalEval",
+    "repository_revision": "c906fa1e83d89c5f2473f9ef4f93320382cae3df",
+    "archive_sha256": "17cd6100ef55dcd8cf5d48b204508ccfbef0f82de8b8ae833fefa395ca10c343"
+  },
+  "manifest_sha256": "d284a1a98cc836179967d63ef3562360aa2c8ceb71b9d70b03808e2b233b3fc0",
+  "detector_freeze_sha256": "f9c8e749daaacd07514239cdb60376e1bb34f0225ebd4063c6d3c822868ad345",
+  "detector_unchanged": true,
+  "wall_seconds": 538.496,
+  "sample_median_seconds": 43.870999999999995,
+  "combined": {
+    "samples": 10,
+    "invalid_inputs_rejected": 0,
+    "malware": 10,
+    "benign": 0,
+    "true_positives": 8,
+    "false_positives": 0,
+    "true_negatives": 0,
+    "missed_or_abstained_malware": 2,
+    "abstentions": 2,
+    "recall": 0.8,
+    "false_positive_rate": null,
+    "specificity_including_abstentions": null,
+    "recall_95ci": [
+      0.49016247153664183,
+      0.9433178485456247
+    ],
+    "specificity_95ci": [
+      0.0,
+      1.0
+    ],
+    "target_90_percent_validated": false,
+    "gate_blockers": [
+      "Fewer than 100 independently labelled samples in either class",
+      "Reference labels are not independently verified",
+      "Corpus does not establish representative recent deployment coverage",
+      "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+    ],
+    "threshold": 70,
+    "score_key": "score"
+  },
+  "signature_independent": {
+    "samples": 10,
+    "invalid_inputs_rejected": 0,
+    "malware": 10,
+    "benign": 0,
+    "true_positives": 8,
+    "false_positives": 0,
+    "true_negatives": 0,
+    "missed_or_abstained_malware": 2,
+    "abstentions": 2,
+    "recall": 0.8,
+    "false_positive_rate": null,
+    "specificity_including_abstentions": null,
+    "recall_95ci": [
+      0.49016247153664183,
+      0.9433178485456247
+    ],
+    "specificity_95ci": [
+      0.0,
+      1.0
+    ],
+    "target_90_percent_validated": false,
+    "gate_blockers": [
+      "Fewer than 100 independently labelled samples in either class",
+      "Reference labels are not independently verified",
+      "Corpus does not establish representative recent deployment coverage",
+      "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+    ],
+    "threshold": 70,
+    "score_key": "independent_score"
+  },
+  "excluded_prior_overlap": [],
+  "limitations": [
+    "External published corpus, not an independent laboratory audit or a representative random deployment sample.",
+    "Exact-hash overlap checked against all available LAMDA training/evaluation rows and prior local records; family/lineage overlap is not eliminated.",
+    "Malware report hash corroboration is recorded per sample; benign labels are inherited from the dataset, not independently re-certified.",
+    "Failures and coverage-limited negatives count as abstentions, never clean results.",
+    "No detector/rule/threshold changes made after freezing; future tuning on these outcomes converts this corpus to regression data."
+  ],
+  "samples": [
+    {
+      "sha256": "d9208cd995a3228635dbb3c34a3bb2bc9051483c871791e8a2c48de61c07eff6",
+      "path": "var/android-flow-20261022/fresh10/quarantine/d9208cd995a3228635dbb3c34a3bb2bc9051483c871791e8a2c48de61c07eff6.apk",
+      "label": "malware",
+      "family": "Hqwar",
+      "type": "banker",
+      "reference_url": "https://cyble.com/blog/a-new-variant-of-hydra-banking-trojan-targeting-european-banking-users/",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 75,
+      "independent_score": 75,
+      "analysis_complete": true,
+      "failures": {},
+      "coverage_warnings": {},
+      "seconds": 20.487,
+      "stage_seconds": {
+        "metadata": 0.416,
+        "android": 2.883,
+        "antivirus": 14.935,
+        "yara": 0.57,
+        "heuristics": 1.674
+      },
+      "score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.qazchuvs.pcertexo",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.998838,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 30,
+        "api_invocations_inspected": 1027,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "SuspiciousApiList_Landroid/content/Context.getSystemService",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 1.1401
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/content/pm/PackageManager.getPackageInfo",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.86116
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.74248
+          },
+          {
+            "feature": "IntentFilterList_android.app.action.DEVICE_ADMIN_ENABLED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.66372
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.64956
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.RESPOND_VIA_MESSAGE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.45683
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.4112
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SEND_SMS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.36264
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "d9208cd995a3228635dbb3c34a3bb2bc9051483c871791e8a2c48de61c07eff6",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.7,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "02ac729e2be729dd5f6be202fb512f6149431add1ed683d115c0a61d5b257219",
+      "path": "var/android-flow-20261022/fresh10/quarantine/02ac729e2be729dd5f6be202fb512f6149431add1ed683d115c0a61d5b257219.apk",
+      "label": "malware",
+      "family": "ROOTSTV",
+      "type": "rootkit",
+      "reference_url": "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Rootstv/rootstv_node.html",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 100,
+      "independent_score": 100,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Bounded Android call-path budget reached",
+          "Embedded native strings inspected; native code is not decompiled: 4"
+        ],
+        "heuristics": [
+          "Bounded Android call-path budget reached"
+        ]
+      },
+      "seconds": 48.96,
+      "stage_seconds": {
+        "metadata": 0.618,
+        "android": 16.837,
+        "antivirus": 18.846,
+        "yara": 0.982,
+        "heuristics": 11.603
+      },
+      "score_evidence": {
+        "score": 100,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          },
+          {
+            "feature": "Antivirus signature detection",
+            "points": 85,
+            "location": "Andr.Exploit.CVE_2014_7911-1"
+          },
+          {
+            "feature": "Independent static correlation",
+            "points": 75,
+            "location": "An embedded APK has independently elevated code risk"
+          }
+        ],
+        "heuristic_score": 100,
+        "antivirus_detected": true,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 100,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          },
+          {
+            "feature": "Independent static correlation",
+            "points": 75,
+            "location": "An embedded APK has independently elevated code risk"
+          }
+        ],
+        "heuristic_score": 100,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "hottv.box.yuenan",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.689398,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 43,
+        "api_invocations_inspected": 59603,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.85899
+          },
+          {
+            "feature": "RestrictedApiList_android.net.wifi.WifiManager.getConnectionInfo",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.50451
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.38561
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/TelephonyManager.getSubscriberId",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.34359
+          },
+          {
+            "feature": "RestrictedApiList_android.telephony.TelephonyManager.getCellLocation",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.3337
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/TelephonyManager.getDeviceId",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.33275
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.INSTALL_PACKAGES",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.32196
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.28535
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [
+        {
+          "id": "android.embedded_payload_risk",
+          "title": "An embedded APK has independently elevated code risk",
+          "points": 75,
+          "origin": "Recursive Android payload inspection",
+          "evidence": [
+            {
+              "member": "res/raw/launcherupdate.apk",
+              "sha256": "58ed272cff2f3cdcaccf7aefff46f14c8f563faf4935be030adb009310c106d8",
+              "bytes": 324335,
+              "package": "com.larry.update",
+              "depth": 1,
+              "independent_elevated": true,
+              "behavior_findings": [],
+              "learned_classifier": {
+                "status": "completed",
+                "detected": true,
+                "raw_score": 0.862433,
+                "threshold": 0.506,
+                "model_version": "lamda-semantic-2023-v1",
+                "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+                "training_end_year": 2023,
+                "feature_count": 621,
+                "feature_profile": "semantic",
+                "active_features": 29,
+                "api_invocations_inspected": 10276,
+                "verdict": "elevated",
+                "explanations": [
+                  {
+                    "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+                    "present": true,
+                    "effect": "increases",
+                    "log_odds_contribution": 1.12744
+                  },
+                  {
+                    "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+                    "present": true,
+                    "effect": "increases",
+                    "log_odds_contribution": 0.82185
+                  },
+                  {
+                    "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+                    "present": true,
+                    "effect": "increases",
+                    "log_odds_contribution": 0.63563
+                  },
+                  {
+                    "feature": "SuspiciousApiList_Landroid/content/pm/PackageManager.getPackageInfo",
+                    "present": false,
+                    "effect": "increases",
+                    "log_odds_contribution": 0.49428
+                  },
+                  {
+                    "feature": "RequestedPermissionList_android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+                    "present": true,
+                    "effect": "increases",
+                    "log_odds_contribution": 0.40259
+                  },
+                  {
+                    "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+                    "present": false,
+                    "effect": "increases",
+                    "log_odds_contribution": 0.38953
+                  },
+                  {
+                    "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+                    "present": false,
+                    "effect": "decreases",
+                    "log_odds_contribution": -0.37643
+                  },
+                  {
+                    "feature": "SuspiciousApiList_Ljava/lang/Runtime;->exec",
+                    "present": false,
+                    "effect": "decreases",
+                    "log_odds_contribution": -0.30269
+                  }
+                ],
+                "coverage_warnings": [],
+                "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+                "limitations": [
+                  "Research feature benchmark, not an APK-to-verdict safety validation.",
+                  "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+                  "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+                  "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+                  "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+                  "Model score is uncalibrated and is not a probability that an APK is malware."
+                ]
+              },
+              "embedded_packages": [],
+              "coverage_warnings": [],
+              "interpretation": "Packaged APK inspected as inert bytes; installation or execution is not established."
+            }
+          ],
+          "interpretation": "An APK packaged inside this file triggers independent behavioral or learned-code checks. No antivirus, hash catalog, family label or reputation score contributes to this finding. Presence does not prove installation, execution or malicious intent."
+        }
+      ],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "02ac729e2be729dd5f6be202fb512f6149431add1ed683d115c0a61d5b257219",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.71,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": [
+        "Andr.Exploit.CVE_2014_7911-1"
+      ]
+    },
+    {
+      "sha256": "a47049094051135631aea2c9954a6bc7e605ff455cd7ef1e0999042b068a841f",
+      "path": "var/android-flow-20261022/fresh10/quarantine/a47049094051135631aea2c9954a6bc7e605ff455cd7ef1e0999042b068a841f.apk",
+      "label": "malware",
+      "family": "Haken",
+      "type": "adware",
+      "reference_url": "https://gbhackers.com/malicious-app-haken-malware/",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Bounded Android call-path budget reached",
+          "Embedded native strings inspected; native code is not decompiled: 7",
+          "Loaded layout locale budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ],
+        "heuristics": [
+          "Bounded Android call-path budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ]
+      },
+      "seconds": 108.811,
+      "stage_seconds": {
+        "metadata": 0.867,
+        "android": 48.016,
+        "antivirus": 33.127,
+        "yara": 0.717,
+        "heuristics": 25.816
+      },
+      "score_evidence": {
+        "score": 0,
+        "verdict": "no_detection",
+        "contributions": [],
+        "heuristic_score": 0,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": false,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 0,
+        "verdict": "no_detection",
+        "contributions": [],
+        "heuristic_score": 0,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": false,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.vimotech.inongdan",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": false,
+        "raw_score": 0.015579,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 30,
+        "api_invocations_inspected": 197593,
+        "verdict": "below_threshold",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.80038
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.48899
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.38925
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/TelephonyManager.getDeviceId",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.293
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_WIFI_STATE",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.26218
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.24399
+          },
+          {
+            "feature": "UsedPermissionsList_android.permission.WAKE_LOCK",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.20851
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_APP_BADGE",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.19936
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "a47049094051135631aea2c9954a6bc7e605ff455cd7ef1e0999042b068a841f",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.73,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "a0f3df39d20c4eaa410a61a527507dbc6b17c7f974f76e13181e98225bda0511",
+      "path": "var/android-flow-20261022/fresh10/quarantine/a0f3df39d20c4eaa410a61a527507dbc6b17c7f974f76e13181e98225bda0511.apk",
+      "label": "malware",
+      "family": "Xloader",
+      "type": "banker",
+      "reference_url": "https://www.trendmicro.com/en_us/research/19/d/new-version-of-xloader-that-disguises-as-android-apps-and-an-ios-profile-holds-new-links-to-fakespy.html#",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 75,
+      "independent_score": 75,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ],
+        "heuristics": [
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ]
+      },
+      "seconds": 21.509,
+      "stage_seconds": {
+        "metadata": 0.467,
+        "android": 2.484,
+        "antivirus": 16.105,
+        "yara": 0.415,
+        "heuristics": 2.031
+      },
+      "score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.aqyh.xolo",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.996654,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 39,
+        "api_invocations_inspected": 114,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "SuspiciousApiList_Landroid/content/Context.getSystemService",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.96287
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/content/pm/PackageManager.getPackageInfo",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.81197
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.76652
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.59739
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.45015
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.PACKAGE_ADDED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.43522
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.42598
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.38024
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "a0f3df39d20c4eaa410a61a527507dbc6b17c7f974f76e13181e98225bda0511",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.75,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "8cc9ceaefc3a9aac5b1e1a7e482e92ba67d3dfc37fea6709e2c176a87a9adc61",
+      "path": "var/android-flow-20261022/fresh10/quarantine/8cc9ceaefc3a9aac5b1e1a7e482e92ba67d3dfc37fea6709e2c176a87a9adc61.apk",
+      "label": "malware",
+      "family": "SpyNote",
+      "type": "spyware",
+      "reference_url": "https://blog.lookout.com/nation-state-mobile-malware-targets-syrians-with-covid-19-lures",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 75,
+      "independent_score": 75,
+      "analysis_complete": true,
+      "failures": {},
+      "coverage_warnings": {},
+      "seconds": 37.834,
+      "stage_seconds": {
+        "metadata": 0.819,
+        "android": 6.24,
+        "antivirus": 24.045,
+        "yara": 0.723,
+        "heuristics": 5.902
+      },
+      "score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "cmf0.c3b5bm90zq.patch",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.868018,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 74,
+        "api_invocations_inspected": 14209,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.9691
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.PACKAGE_ADDED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.69358
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.45718
+          },
+          {
+            "feature": "HardwareComponentsList_android.hardware.telephony",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.44628
+          },
+          {
+            "feature": "IntentFilterList_android.app.action.DEVICE_ADMIN_ENABLED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.41778
+          },
+          {
+            "feature": "UsedPermissionsList_android.permission.BLUETOOTH",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.37984
+          },
+          {
+            "feature": "UsedPermissionsList_android.permission.CAMERA",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.36786
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.34421
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "8cc9ceaefc3a9aac5b1e1a7e482e92ba67d3dfc37fea6709e2c176a87a9adc61",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.76,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "1a18fc5f117c8240dce9379390fe5da27e6b135246dcb7ac37abb1acf47db0fe",
+      "path": "var/android-flow-20261022/fresh10/quarantine/1a18fc5f117c8240dce9379390fe5da27e6b135246dcb7ac37abb1acf47db0fe.apk",
+      "label": "malware",
+      "family": "LokiBot",
+      "type": "banker",
+      "reference_url": "https://www.threatfabric.com/blogs/lokibot_the_first_hybrid_android_malware",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 75,
+      "independent_score": 75,
+      "analysis_complete": true,
+      "failures": {},
+      "coverage_warnings": {},
+      "seconds": 25.206,
+      "stage_seconds": {
+        "metadata": 0.619,
+        "android": 4.796,
+        "antivirus": 15.688,
+        "yara": 0.517,
+        "heuristics": 3.58
+      },
+      "score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "dd.aS.dd.ssdfgfdgd",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.994987,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 53,
+        "api_invocations_inspected": 7397,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 1.16152
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.76486
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.PACKAGE_ADDED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.61146
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/content/pm/PackageManager.getPackageInfo",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.48632
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.44028
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.QUICKBOOT_POWERON",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.4362
+          },
+          {
+            "feature": "IntentFilterList_android.app.action.DEVICE_ADMIN_ENABLED",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.42856
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.RESPOND_VIA_MESSAGE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.40214
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "1a18fc5f117c8240dce9379390fe5da27e6b135246dcb7ac37abb1acf47db0fe",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.77,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "80c29c908818ebeec6d1f12e4c73019cbac7c8b3f5f06c43d6914242c21cb136",
+      "path": "var/android-flow-20261022/fresh10/quarantine/80c29c908818ebeec6d1f12e4c73019cbac7c8b3f5f06c43d6914242c21cb136.apk",
+      "label": "malware",
+      "family": "Ghimob",
+      "type": "banker",
+      "reference_url": "https://securelist.com/ghimob-tetrade-threat-mobile-devices/99228/",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Bounded Android call-path budget reached"
+        ],
+        "heuristics": [
+          "Bounded Android call-path budget reached"
+        ]
+      },
+      "seconds": 38.782,
+      "stage_seconds": {
+        "metadata": 1.12,
+        "android": 9.306,
+        "antivirus": 21.022,
+        "yara": 0.566,
+        "heuristics": 6.736
+      },
+      "score_evidence": {
+        "score": 0,
+        "verdict": "no_detection",
+        "contributions": [],
+        "heuristic_score": 0,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": false,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 0,
+        "verdict": "no_detection",
+        "contributions": [],
+        "heuristic_score": 0,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": false,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.sysdroidpack.addons",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": false,
+        "raw_score": 0.089042,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 23,
+        "api_invocations_inspected": 26859,
+        "verdict": "below_threshold",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.70709
+          },
+          {
+            "feature": "IntentFilterList_android.accessibilityservice.AccessibilityService",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.58968
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.4568
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.4363
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/TelephonyManager.getDeviceId",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.25871
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_WIFI_STATE",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.22538
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.21278
+          },
+          {
+            "feature": "UsedPermissionsList_android.permission.WAKE_LOCK",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.21179
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "80c29c908818ebeec6d1f12e4c73019cbac7c8b3f5f06c43d6914242c21cb136",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.77,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "1cd44974c02bb0e758f8bb607c62939c1454e36c9205afc4c4865d9b32fd18b8",
+      "path": "var/android-flow-20261022/fresh10/quarantine/1cd44974c02bb0e758f8bb607c62939c1454e36c9205afc4c4865d9b32fd18b8.apk",
+      "label": "malware",
+      "family": "Mapin",
+      "type": "trojan",
+      "reference_url": "https://www.welivesecurity.com/2015/09/22/android-trojan-drops-in-despite-googles-bouncer/",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 75,
+      "independent_score": 75,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Bounded Android call-path budget reached",
+          "Embedded APK assets/systemdata: Bounded Android call-path budget reached",
+          "Embedded APK assets/systemdata: Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence.",
+          "Embedded native strings inspected; native code is not decompiled: 6",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ],
+        "heuristics": [
+          "Bounded Android call-path budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ]
+      },
+      "seconds": 61.836,
+      "stage_seconds": {
+        "metadata": 0.967,
+        "android": 22.104,
+        "antivirus": 32.879,
+        "yara": 0.567,
+        "heuristics": 5.182
+      },
+      "score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.tgame.maria",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.652061,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 31,
+        "api_invocations_inspected": 28826,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.9645
+          },
+          {
+            "feature": "RestrictedApiList_android.telephony.TelephonyManager.getCellLocation",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.69522
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/SmsManager.sendTextMessage",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.62751
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.42009
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_WIFI_STATE",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.37707
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.31523
+          },
+          {
+            "feature": "RestrictedApiList_android.location.LocationManager.getProvider",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.30746
+          },
+          {
+            "feature": "RestrictedApiList_android.telephony.SmsManager.sendTextMessage",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.29101
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "1cd44974c02bb0e758f8bb607c62939c1454e36c9205afc4c4865d9b32fd18b8",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.79,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "486f80edfb1dea13cde87827b14491e93c189c26830b5350e31b07c787b29387",
+      "path": "var/android-flow-20261022/fresh10/quarantine/486f80edfb1dea13cde87827b14491e93c189c26830b5350e31b07c787b29387.apk",
+      "label": "malware",
+      "family": "LeakerLocker",
+      "type": "ransomware",
+      "reference_url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/leakerlocker-mobile-ransomware-acts-without-encryption/",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 100,
+      "independent_score": 100,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Bounded Android call-path budget reached",
+          "Loaded layout locale budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ],
+        "heuristics": [
+          "Bounded Android call-path budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ]
+      },
+      "seconds": 71.714,
+      "stage_seconds": {
+        "metadata": 1.068,
+        "android": 29.657,
+        "antivirus": 27.17,
+        "yara": 0.516,
+        "heuristics": 13.17
+      },
+      "score_evidence": {
+        "score": 100,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Independent static correlation",
+            "points": 30,
+            "location": "Script combines decoding and dynamic evaluation"
+          },
+          {
+            "feature": "Independent static correlation",
+            "points": 75,
+            "location": "A loaded extortion page has a native bridge reaching personal-data collection"
+          }
+        ],
+        "heuristic_score": 100,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": false,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 100,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Independent static correlation",
+            "points": 30,
+            "location": "Script combines decoding and dynamic evaluation"
+          },
+          {
+            "feature": "Independent static correlation",
+            "points": 75,
+            "location": "A loaded extortion page has a native bridge reaching personal-data collection"
+          }
+        ],
+        "heuristic_score": 100,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": false,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.forcemellostudio.blurwallpaperfree",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": false,
+        "raw_score": 0.137278,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 43,
+        "api_invocations_inspected": 108112,
+        "verdict": "below_threshold",
+        "explanations": [
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.87902
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.6607
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.41829
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/TelephonyManager.getDeviceId",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.40352
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SYSTEM_ALERT_WINDOW",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.35973
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.35843
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.SET_WALLPAPER",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.3338
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_COARSE_LOCATION",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.26098
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [
+        {
+          "id": "script.decoded_eval",
+          "title": "Script combines decoding and dynamic evaluation",
+          "points": 30,
+          "origin": "assets/js/jquery.maskedinput.min.js",
+          "transformations": [
+            "utf-8"
+          ],
+          "evidence": [
+            {
+              "match": "function(",
+              "character_offset": 213,
+              "excerpt": "ojects/masked-input-plugin/#license)\n    Version: 1.4.1\n*/\n!function(a){\"function\"==typeof define&&define.amd?define([\"jquery\"],a):a(\"object\"==typeof exports?require(\"jq"
+            },
+            {
+              "match": "fromCharCode(",
+              "character_offset": 2995,
+              "excerpt": "in,i.end),s(i.begin,i.end-1)),c=q(i.begin-1),n>c&&(d=String.fromCharCode(g),j[c].test(d))){if(t(c),C[c]=d,z(),e=q(c),f){var k=function(){a.proxy(a.fn.caret,B,e)()};setTimeou"
+            }
+          ],
+          "interpretation": "Static suspicious pattern; intent and execution are unconfirmed."
+        },
+        {
+          "id": "android.webview_private_data_extortion",
+          "title": "A loaded extortion page has a native bridge reaching personal-data collection",
+          "points": 75,
+          "origin": "Android packaged WebView and native call-path correlation",
+          "evidence": [
+            {
+              "member": "assets/index.html",
+              "threat_excerpt": "data will be sent to every person from your telephone and email contacts",
+              "payment_excerpt": "have to pay a modest RANSOM of $5",
+              "private_data_excerpt": "personal data",
+              "linked_scripts": [
+                "assets/js/jpu.js",
+                "assets/js/main.js"
+              ],
+              "loader": {
+                "member": "classes.dex",
+                "method": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->initWebView()V",
+                "scope": "application",
+                "is_static": false,
+                "is_public": false,
+                "parameter_registers": [
+                  "v8"
+                ]
+              },
+              "load_site": {
+                "tag": "webview_asset",
+                "offset": 224,
+                "api": "v1, v2, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V",
+                "url": "file:///android_asset/index.html",
+                "webview": {
+                  "this_field": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->webView Landroid/webkit/WebView;",
+                  "offset": 216
+                }
+              },
+              "bridge_site": {
+                "tag": "webview_bridge",
+                "offset": 156,
+                "api": "v1, v8, v2, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V",
+                "interface": {
+                  "parameter": 0
+                },
+                "name": "JPU",
+                "webview": {
+                  "this_field": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->webView Landroid/webkit/WebView;",
+                  "offset": 148
+                }
+              },
+              "referenced_bridge_methods": [
+                "checkCard",
+                "checkPayment",
+                "close",
+                "getBrowserHistoryCount",
+                "getCallsCount",
+                "getData",
+                "getPic",
+                "getPicturesCount",
+                "getRandomChromeHistory",
+                "getRandomContacts",
+                "getRandomPictures",
+                "getRandomSMS",
+                "showToast"
+              ],
+              "collection_paths": {
+                "media_images": {
+                  "methods": [
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->getPic(I)Ljava/lang/String;",
+                      "scope": "application",
+                      "is_static": false,
+                      "is_public": true,
+                      "parameter_registers": [
+                        "v1",
+                        "v2"
+                      ]
+                    },
+                    {
+                      "member": "classes.dex",
+                      "method": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->grabRandomPicture(I)Ljava/lang/String;",
+                      "scope": "application",
+                      "is_static": false,
+                      "is_public": false,
+                      "parameter_registers": [
+                        "v14",
+                        "v15"
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    "direct_call"
+                  ],
+                  "source_sites": [],
+                  "sink_sites": [
+                    {
+                      "tag": "query_media_images",
+                      "offset": 68,
+                      "api": "v0 ... v5, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+                      "uri_source": {
+                        "provider": "media_images",
+                        "offset": 58,
+                        "api": "v1, Landroid/provider/MediaStore$Images$Media;->EXTERNAL_CONTENT_URI Landroid/net/Uri;"
+                      }
+                    }
+                  ],
+                  "sink": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;grabRandomPicture(I)Ljava/lang/String;"
+                }
+              }
+            }
+          ],
+          "interpretation": "The exact packaged page passed to WebView.loadUrl threatens disclosure of personal data and demands payment. Its linked scripts reference methods on a bridge registered on the same WebView field; those native methods reach a resolved personal-data provider query and cursor reads. This supports an extortion-interface finding, not proof of successful JavaScript execution, upload, payment, encryption or every threatened capability. A deliberate security demonstration can resemble this behavior and needs context."
+        }
+      ],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "486f80edfb1dea13cde87827b14491e93c189c26830b5350e31b07c787b29387",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.81,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    },
+    {
+      "sha256": "ed47a5871132c22bf4b7888908f35cacc2cd0c2a6e8e0afffea61d0e14792ea4",
+      "path": "var/android-flow-20261022/fresh10/quarantine/ed47a5871132c22bf4b7888908f35cacc2cd0c2a6e8e0afffea61d0e14792ea4.apk",
+      "label": "malware",
+      "family": "HiddenAd",
+      "type": "adware",
+      "reference_url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/multi-tricks-hiddenads-malware/",
+      "split": "holdout",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "archived",
+      "input_valid": true,
+      "intake_policy": {
+        "accepted": true,
+        "reason": null
+      },
+      "score": 75,
+      "independent_score": 75,
+      "analysis_complete": false,
+      "failures": {},
+      "coverage_warnings": {
+        "android": [
+          "Bounded Android call-path budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ],
+        "heuristics": [
+          "Bounded Android call-path budget reached",
+          "Runtime-loaded or decrypted/reflectively invoked code remains unresolved; static coverage cannot establish the executed payload or its absence."
+        ]
+      },
+      "seconds": 103.306,
+      "stage_seconds": {
+        "metadata": 0.868,
+        "android": 23.239,
+        "antivirus": 61.485,
+        "yara": 1.223,
+        "heuristics": 16.237
+      },
+      "score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "independent_score_evidence": {
+        "score": 75,
+        "verdict": "suspicious",
+        "contributions": [
+          {
+            "feature": "Learned Android code classification",
+            "points": 75,
+            "location": "lamda-semantic-2023-v1 \u2014 elevated statistical signal",
+            "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c"
+          }
+        ],
+        "heuristic_score": 75,
+        "antivirus_detected": false,
+        "reputation_detected": false,
+        "learned_detected": true,
+        "limitations": [
+          "Deterministic triage score, not a probability. No detection does not establish safety.",
+          "The limited validation corpus does not establish population-wide detection accuracy."
+        ],
+        "formula_version": "6-android-learned"
+      },
+      "package": "com.codekonditor.venus",
+      "learned_classifier": {
+        "status": "completed",
+        "detected": true,
+        "raw_score": 0.757004,
+        "threshold": 0.506,
+        "model_version": "lamda-semantic-2023-v1",
+        "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+        "training_end_year": 2023,
+        "feature_count": 621,
+        "feature_profile": "semantic",
+        "active_features": 44,
+        "api_invocations_inspected": 55249,
+        "verdict": "elevated",
+        "explanations": [
+          {
+            "feature": "RequestedPermissionList_android.permission.READ_PHONE_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 1.18543
+          },
+          {
+            "feature": "IntentFilterList_android.intent.action.USER_PRESENT",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.51001
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/view/KeyEvent.getDeviceId",
+            "present": false,
+            "effect": "increases",
+            "log_odds_contribution": 0.47735
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.GET_TASKS",
+            "present": false,
+            "effect": "decreases",
+            "log_odds_contribution": -0.29426
+          },
+          {
+            "feature": "RequestedPermissionList_android.permission.ACCESS_WIFI_STATE",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.28895
+          },
+          {
+            "feature": "RestrictedApiList_android.telephony.TelephonyManager.getCellLocation",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.23847
+          },
+          {
+            "feature": "SuspiciousApiList_Landroid/telephony/TelephonyManager.getDeviceId",
+            "present": true,
+            "effect": "increases",
+            "log_odds_contribution": 0.21974
+          },
+          {
+            "feature": "RestrictedApiList_android.os.PowerManager$WakeLock.release",
+            "present": true,
+            "effect": "decreases",
+            "log_odds_contribution": -0.21272
+          }
+        ],
+        "coverage_warnings": [],
+        "interpretation": "Statistical similarity to malware-labelled APKs, independent of signatures and hashes. Training ends in 2023; recent-malware performance is not established. The uncalibrated model score is not a malware probability, observed behavior or safety certificate.",
+        "limitations": [
+          "Research feature benchmark, not an APK-to-verdict safety validation.",
+          "Upstream feature vocabulary/variance selection used all years, including 2025; temporal isolation is imperfect.",
+          "Labels are VirusTotal-derived (0 versus >=4 detections), not independent behavioral ground truth.",
+          "Families and app lineages may overlap across years; this is not an unseen-family guarantee.",
+          "Static features can be hidden or manipulated; runtime coverage and parser failures remain separate.",
+          "Model score is uncalibrated and is not a probability that an APK is malware."
+        ]
+      },
+      "behavior_findings": [],
+      "catalog": {
+        "provider": "MalwareBazaar Android catalog",
+        "hash_disclosed": false,
+        "match": false,
+        "status": "not_found",
+        "sha256": "ed47a5871132c22bf4b7888908f35cacc2cd0c2a6e8e0afffea61d0e14792ea4",
+        "first_seen": null,
+        "family": null,
+        "source": "https://bazaar.abuse.ch/export/csv/full/",
+        "export_sha256": "d5eb49df4b479f726e8b7ef387ed05a36dc577878ed8b24b97eb986f7a15ece2",
+        "catalog_age_hours": 30.83,
+        "stale": false,
+        "meaning": "Not listed in this catalog snapshot; this is not a clean verdict"
+      },
+      "detections": []
+    }
+  ]
+}

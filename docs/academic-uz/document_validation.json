@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-10-23",
+  "document_pages": 48,
+  "metric_recalculation": "passed",
+  "apk_provenance_coverage": "145/145",
+  "real_llm_excerpt_source_url_coverage": "17/17",
+  "llm_dataset_original_hashes": "passed",
+  "tables": 30,
+  "figures": 6,
+  "bibliographic_http_success": "42/42",
+  "docx_structure": "passed",
+  "docx_hyperlinks": 115,
+  "pdf_out_of_page_words": 0,
+  "pdf_replacement_glyphs": 0,
+  "source_file_hashes_unchanged": "passed",
+  "scope": "Documentation verification only; no new malware benchmark or backend test run"
+}

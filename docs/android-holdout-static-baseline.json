@@ -1,0 +1,368 @@
+{
+  "detector_source_sha256": "c7fa1c71b2f30211b5aa21a0f7cef3bc044f87c2804c98737efcb9e528c972a3",
+  "combined": {
+    "samples": 17,
+    "malware": 12,
+    "benign": 5,
+    "true_positives": 2,
+    "false_positives": 0,
+    "true_negatives": 5,
+    "missed_or_abstained_malware": 10,
+    "abstentions": 0,
+    "recall": 0.16666666666666666,
+    "false_positive_rate": 0.0,
+    "specificity_including_abstentions": 1.0,
+    "recall_95ci": [
+      0.04696514218385378,
+      0.4480308622529734
+    ],
+    "specificity_95ci": [
+      0.5655175352168251,
+      1.0
+    ],
+    "target_90_percent_validated": false,
+    "gate_blockers": [
+      "Fewer than 100 independently labelled samples in either class",
+      "Reference labels are not independently verified",
+      "Corpus does not establish representative recent deployment coverage",
+      "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+    ],
+    "threshold": 70,
+    "score_key": "score"
+  },
+  "independent": {
+    "samples": 17,
+    "malware": 12,
+    "benign": 5,
+    "true_positives": 0,
+    "false_positives": 0,
+    "true_negatives": 5,
+    "missed_or_abstained_malware": 12,
+    "abstentions": 2,
+    "recall": 0.0,
+    "false_positive_rate": 0.0,
+    "specificity_including_abstentions": 1.0,
+    "recall_95ci": [
+      2.7755575615628914e-17,
+      0.24249400665524085
+    ],
+    "specificity_95ci": [
+      0.5655175352168251,
+      1.0
+    ],
+    "target_90_percent_validated": false,
+    "gate_blockers": [
+      "Fewer than 100 independently labelled samples in either class",
+      "Reference labels are not independently verified",
+      "Corpus does not establish representative recent deployment coverage",
+      "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+    ],
+    "threshold": 70,
+    "score_key": "independent_score"
+  },
+  "samples": [
+    {
+      "sha256": "9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be",
+      "label": "malware",
+      "family": "xHelper",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/xHelper/9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "4f6146956b50ae3a6e80a1c1f771dba848ba677064eb0e166df5804ac2766898",
+      "label": "malware",
+      "family": "Exodus",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/Exodus/4f6146956b50ae3a6e80a1c1f771dba848ba677064eb0e166df5804ac2766898.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "9e08efc73dc9145358898d2735c5f31d45a2571663c7f4963abd217ae979c7ca",
+      "label": "malware",
+      "family": "farseer",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/farseer/9e08efc73dc9145358898d2735c5f31d45a2571663c7f4963abd217ae979c7ca.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 85,
+      "independent_score": null,
+      "analysis_complete": false,
+      "failures": {
+        "metadata": "RuntimeError: Analyzer exit 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/arcanum/Ai_malware_analyst/services/analysis/cli.py\", line 12, in <module>\n    ",
+        "android": "RuntimeError: Analyzer exit 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/arcanum/Ai_malware_analyst/services/analysis/android.py\", line 575, in <module>",
+        "yara": "RuntimeError: Analyzer exit 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/arcanum/Ai_malware_analyst/services/analysis/cli.py\", line 12, in <module>\n    ",
+        "heuristics": "Unsupported: Unknown Android analysis stage"
+      },
+      "detections": [
+        "Win.Malware.Stin-6870645-0"
+      ],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "bed3e665d2b5fd53aab19b8a62035a5d9b169817adca8dfb158e3baf71140ceb",
+      "label": "malware",
+      "family": "malbus",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/malbus/bed3e665d2b5fd53aab19b8a62035a5d9b169817adca8dfb158e3baf71140ceb.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 6"
+        ],
+        "antivirus": [
+          "Archive scan limits were reached; contents were not fully inspected."
+        ]
+      }
+    },
+    {
+      "sha256": "aba17776b98b8660b50d2a4ef9aa0a79e17f22a47a76b7658b3981f7bddeadd6",
+      "label": "malware",
+      "family": "zazdi_botnet",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/zazdi_botnet/aba17776b98b8660b50d2a4ef9aa0a79e17f22a47a76b7658b3981f7bddeadd6.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Asset text inspection size limit: res/raw/game_of_throne.mp4"
+        ]
+      }
+    },
+    {
+      "sha256": "1264c25d67d41f52102573d3c528bcddda42129df5052881f7e98b4a90f61f23",
+      "label": "malware",
+      "family": "xbot",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/xbot/1264C25D67D41F52102573D3C528BCDDDA42129DF5052881F7E98B4A90F61F23.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 85,
+      "independent_score": null,
+      "analysis_complete": false,
+      "failures": {
+        "heuristics": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+      },
+      "detections": [
+        "Andr.Trojan.Xbot-2"
+      ],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "9d767c41599325ccd0643d6f432b9075775a85c60df176a845605715be230263",
+      "label": "malware",
+      "family": "krep_banking_malware",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/krep_banking_malware/krep.itmtd.ywtjexf-1.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9",
+      "label": "malware",
+      "family": "fake_bankers",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/fake_bankers/79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "48618153df1b2b5be3f83e6e1fa6aa5f517b173b10f3f6e925d1598a22b459e1",
+      "label": "malware",
+      "family": "brazilian_android_RAT",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/brazilian_android_RAT/48618153df1b2b5be3f83e6e1fa6aa5f517b173b10f3f6e925d1598a22b459e1.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "8f6078b87395510b056debebdf388e224ff95e8990a0dd740aedfea6a258784b",
+      "label": "malware",
+      "family": "benews",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/benews/org.benews.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 1"
+        ]
+      }
+    },
+    {
+      "sha256": "642da73bc4c78004304dfed2e6e704ebb352ff9f1db19a19cc2296c86164e723",
+      "label": "malware",
+      "family": "Comebot",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/Comebot/642da73bc4c78004304dfed2e6e704ebb352ff9f1db19a19cc2296c86164e723.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {}
+    },
+    {
+      "sha256": "d56f569e1d056a400e3b1fc19cd5291842bdfde8bf219757ceec4c9378a60292",
+      "label": "malware",
+      "family": "TrojanDownloader.Agent.JI",
+      "source": "https://raw.githubusercontent.com/ashishb/android-malware/3097faef00fb38afaf4bb90e25167907047ec607/TrojanDownloader.Agent.JI/Google-play.apk",
+      "label_basis": "Curated repository family label; not an independent consensus label",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Non-namespaced manifest attributes recovered; Android runtime interpretation requires verification: allowBackup, enabled, exported, minSdkVersion, name, permission, targetSdkVersion"
+        ]
+      }
+    },
+    {
+      "sha256": "7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed",
+      "label": "benign",
+      "family": "FossifyOrg/Calculator",
+      "source": "https://github.com/FossifyOrg/Calculator/releases/download/1.4.0/calculator-10-foss-release.apk",
+      "label_basis": "Official open-source project release; provisional benign reference, not audited ground truth",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 4"
+        ],
+        "antivirus": [
+          "Archive scan limits were reached; contents were not fully inspected."
+        ]
+      }
+    },
+    {
+      "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
+      "label": "benign",
+      "family": "FossifyOrg/Notes",
+      "source": "https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk",
+      "label_basis": "Official open-source project release; provisional benign reference, not audited ground truth",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 4"
+        ],
+        "antivirus": [
+          "Archive scan limits were reached; contents were not fully inspected."
+        ]
+      }
+    },
+    {
+      "sha256": "ee8d6f2121a432181ff0108808c9813883f5065facb944343d3bfde32e770d25",
+      "label": "benign",
+      "family": "FossifyOrg/Voice-Recorder",
+      "source": "https://github.com/FossifyOrg/Voice-Recorder/releases/download/1.7.3/voicerecorder-20-foss-release.apk",
+      "label_basis": "Official open-source project release; provisional benign reference, not audited ground truth",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Embedded native strings inspected; native code is not decompiled: 8"
+        ],
+        "antivirus": [
+          "Archive scan limits were reached; contents were not fully inspected."
+        ]
+      }
+    },
+    {
+      "sha256": "f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d",
+      "label": "benign",
+      "family": "SECUSO/privacy-friendly-qr-scanner",
+      "source": "https://github.com/SecUSo/privacy-friendly-qr-scanner/releases/download/v4.6.19/pfa-qr-scanner-release-v4.6.19.apk",
+      "label_basis": "Official open-source project release; provisional benign reference, not audited ground truth",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "antivirus": [
+          "Archive scan limits were reached; contents were not fully inspected."
+        ]
+      }
+    },
+    {
+      "sha256": "d5aec9fa1e02718743c216193006bfa0ba71a6ade74504d06e046a66b29ed4b8",
+      "label": "benign",
+      "family": "Arcticons-Team/Arcticons",
+      "source": "https://github.com/Arcticons-Team/Arcticons/releases/download/15.3.2/Arcticons-15.3.2-dayNight-release.apk",
+      "label_basis": "Official open-source project release; provisional benign reference, not audited ground truth",
+      "split": "holdout",
+      "score": 0,
+      "independent_score": 0,
+      "analysis_complete": true,
+      "failures": {},
+      "detections": [],
+      "coverage_warnings": {
+        "android": [
+          "Android string/method/indicator inspection budget reached",
+          "Asset text inspection size limit: assets/appfilter.xml",
+          "Asset text inspection size limit: assets/icon_config.xml"
+        ],
+        "antivirus": [
+          "Archive scan limits were reached; contents were not fully inspected."
+        ]
+      }
+    }
+  ],
+  "scope": "Static pipeline on a small historical malware / current open-source convenience corpus. No population-wide accuracy, safety or bypass-resistance claim."
+}

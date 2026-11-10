@@ -1,0 +1,555 @@
+{
+  "created_at": "2026-10-22T08:28:49.548381+00:00",
+  "scope": "Hybrid capability validation on known samples and a harmless transport fixture. Not an independent detection-accuracy benchmark.",
+  "release_freeze": "docs/android-hybrid-freeze.json",
+  "freeze_sha256": "146eb3f2769e447e138de7e7b50c24b2835254f92a3c22a0a94a8e2a166fd2f1",
+  "tests": {
+    "backend_passed": 275,
+    "ruff": "passed",
+    "format": "149 files passed",
+    "mypy": "58 source files passed"
+  },
+  "deployment": {
+    "deep_enabled": true,
+    "hashes": {
+      "services/analysis/android_deep.py": "8b9e93804289b6779718ea90848634ad52e4c872393de8230fc6f42f2e8518bd",
+      "services/worker/tasks.py": "486e5910f91e72d509d2daf9d1c915f974adec24351aa9180ac0c83e410d26fc",
+      "services/ai/reverse.py": "eaf58daf58432e3a2c2138540f34ac3dbb0b38aade9cb1b467be62effc6865ec",
+      "services/ai/automatic.py": "3049f30f0c757e6090f3365cb5b1b8a4d6f9da3a8e9c8d84e4df8f7b48a178d5",
+      "services/reports/report.html": "6055863eb7577687f173d276fa530f1f43fd22754e6a1b75fcc7e83881ec72d0",
+      "apps/api/aegis/config.py": "e2016a8d3bc450a8df13a6d28d59968953bf91046e9417618d6785c0f7e667a2",
+      "rules/android-deep/SourcesAndSinks.txt": "d5b7ad765140421ad335d08f010ca8ddc804e00efee6b40325c27dc0d7ee2857",
+      "scripts/ghidra/AndroidNative.java": "5bdbc2250ed3fcfbb198d90f1fe420851de6cdb6498a5c8e2789474333dac5aa"
+    },
+    "matches_source": true,
+    "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS, mixed mode, sharing)\n",
+    "sandbox_image": "sha256:887320fbdd3cdab239c82d87d2ce43839123fccc76d4eeac66d85fcf240cbb1b",
+    "sandbox_hashes_match_source": true,
+    "sandbox_source_hashes": {
+      "/opt/android_guest.py": "6b91c52939a36d3bd2e31d7f18b51cad11130c395d595d2f3ba28380528daf75",
+      "/app/services/sandbox/scenarios.py": "c228e1cd98148ae23af1154d84920971cc3f8d1ae94c20cf5a750e39df7d7df8",
+      "/app/services/sandbox/instrumentation.py": "a52215287e99d0183b203a706d64f64dbdfbed8c268a6ba53b7d17355e096ff7",
+      "/app/services/sandbox/network_simulation.py": "ecbabcf407f92ebade14172d5282ac8c8b18724cf78513e54438892bb4d89978"
+    }
+  },
+  "selected_static_checks": [
+    {
+      "sha256": "30bf493c79824a255f9b56db74a04e711a59257802f215187faffae9c6c2f8dc",
+      "family": "Haken",
+      "label": "malware",
+      "seconds": 76.103,
+      "deep_seconds": 55.886,
+      "flowdroid_status": "inconclusive",
+      "modeled_flow_count": 0,
+      "native_status": "completed",
+      "native_libraries": [
+        {
+          "member": "lib/arm64-v8a/libkagu-lib.so",
+          "status": "completed",
+          "jni_entries": [
+            "JNI_OnLoad",
+            "Java_com_google_android_gms_location_yzt_sta",
+            "Java_com_haken_compass_BaseReceiver_startTicks",
+            "Java_com_haken_compass_MainActivity_startTicks"
+          ]
+        }
+      ],
+      "coverage_warnings": [
+        "FlowDroid produced no structured result; this is not a negative detection",
+        "Unmodeled library summaries remain; see missing_summaries"
+      ],
+      "score_effect": 0
+    },
+    {
+      "sha256": "59d64fbff1e5a9ac1f8e29660ed9a76e5546ca07c2ff99fe56242fa43b5abec3",
+      "family": "MobOk",
+      "label": "malware",
+      "seconds": 23.233,
+      "deep_seconds": 18.967,
+      "flowdroid_status": "inconclusive",
+      "modeled_flow_count": 0,
+      "native_status": "completed",
+      "native_libraries": [
+        {
+          "member": "lib/armeabi-v7a/libcolor.so",
+          "status": "completed",
+          "jni_entries": [
+            "Java_com_colorful_goldspink_c_d"
+          ]
+        }
+      ],
+      "coverage_warnings": [
+        "FlowDroid produced no structured result; this is not a negative detection",
+        "Unmodeled library summaries remain; see missing_summaries"
+      ],
+      "score_effect": 0
+    },
+    {
+      "sha256": "9501ca777fcfcf723a67d1b0b79f5a1a16113c8027ed72e434017ed5eafe84ef",
+      "family": "FakeApp",
+      "label": "malware",
+      "seconds": 16.553,
+      "deep_seconds": 4.304,
+      "flowdroid_status": "completed",
+      "modeled_flow_count": 6,
+      "native_status": "not_selected",
+      "native_libraries": [],
+      "coverage_warnings": [
+        "Unmodeled library summaries remain; see missing_summaries"
+      ],
+      "score_effect": 0
+    },
+    {
+      "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
+      "family": "Notes",
+      "label": "benign",
+      "seconds": 92.665,
+      "deep_seconds": 66.326,
+      "flowdroid_status": "inconclusive",
+      "modeled_flow_count": null,
+      "native_status": "completed",
+      "native_libraries": [
+        {
+          "member": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "status": "completed",
+          "jni_entries": [
+            "JNI_OnLoad"
+          ]
+        }
+      ],
+      "coverage_warnings": [
+        "flowdroid: Analyzer exit -9: Picked up JAVA_TOOL_OPTIONS: -Duser.home=/tmp/aegis-deep-t24i8_t8 -Djava.io.tmpdir=/tmp/aegis-deep-t24i8_t8 -XX:ActiveProcessorCount=2\n[main] WARN soot.jimple.infoflow.methodSummary.data.provider.LazySummaryProvider - Lazy loading summaries from a jar/zip file might throw a ClosedChannelException. Use the EagerSummaryProvider instead.\n[main] INFO soot.jimple.infoflow.methodSummary.taintWrappers.ReportMissingSummaryWrapper - Initializing summary taint wrapper with summaries for 347 classes...\n[main] INFO soot.jimple.infoflow.cmd.MainClass - Analyzing app /tmp/aegis-deep-t24i8_t8/sample.apk (1 of 1)...\n[main] INFO soot.jimple.infoflow.android.SetupApplication - Initializing Soot...\n[main] INFO soot.jimple.infoflow.android.SetupApplication - Loading dex files...\n[main] WARN soot.jimple.infoflow.android.resources.ARSCFileParser - Unsupported ResTable entry flags encountered: FLAG_WEAK \n[main] INFO soot.jimple.infoflow.android.SetupApplication - ARSC file parsing took 0.15"
+      ],
+      "score_effect": 0
+    },
+    {
+      "sha256": "ee8d6f2121a432181ff0108808c9813883f5065facb944343d3bfde32e770d25",
+      "family": "Voice-Recorder",
+      "label": "benign",
+      "seconds": 87.924,
+      "deep_seconds": 63.867,
+      "flowdroid_status": "inconclusive",
+      "modeled_flow_count": 0,
+      "native_status": "completed",
+      "native_libraries": [
+        {
+          "member": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "status": "completed",
+          "jni_entries": [
+            "JNI_OnLoad"
+          ]
+        },
+        {
+          "member": "lib/arm64-v8a/libandroidlame.so",
+          "status": "completed",
+          "jni_entries": [
+            "Java_com_naman14_androidlame_AndroidLame_initializeDefault",
+            "Java_com_naman14_androidlame_AndroidLame_initialize",
+            "Java_com_naman14_androidlame_AndroidLame_lameEncode",
+            "Java_com_naman14_androidlame_AndroidLame_encodeBufferInterleaved",
+            "Java_com_naman14_androidlame_AndroidLame_lameFlush",
+            "Java_com_naman14_androidlame_AndroidLame_lameClose"
+          ]
+        }
+      ],
+      "coverage_warnings": [
+        "FlowDroid produced no structured result; this is not a negative detection",
+        "Unmodeled library summaries remain; see missing_summaries"
+      ],
+      "score_effect": 0
+    },
+    {
+      "sha256": "ab8f655b3f3a4a9dacace69cfea4d062fe115f7910c33f14802b589e17bd8b37",
+      "family": "org.kde.kdeconnect_tp",
+      "label": "benign",
+      "seconds": 43.554,
+      "deep_seconds": 9.895,
+      "flowdroid_status": "inconclusive",
+      "modeled_flow_count": 0,
+      "native_status": "completed",
+      "native_libraries": [
+        {
+          "member": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "status": "completed",
+          "jni_entries": [
+            "JNI_OnLoad"
+          ]
+        }
+      ],
+      "coverage_warnings": [
+        "FlowDroid produced no structured result; this is not a negative detection"
+      ],
+      "score_effect": 0
+    }
+  ],
+  "cache_check": {
+    "cache_hit": true,
+    "lookup_seconds": 0.04,
+    "original_deep_seconds": 4.304,
+    "flows": 6
+  },
+  "runtime": {
+    "sample_sha256": "41b4dbc8cb144145c9eea8b0e4c9c9da3102ff42500923067ba32a5acfcaa858",
+    "sample_id": "4a159413-d334-4ae6-ac6d-5738b5315d38",
+    "runtime_id": "f96f4b7f-372f-4908-a469-0076028fbc53",
+    "reset_method": "cold_boot_from_read_only_system_image",
+    "reset_verification": {
+      "baseline": true,
+      "synthetic-http": true,
+      "instrumented": true
+    },
+    "observation_seconds": 194,
+    "phases": [
+      {
+        "name": "baseline_ui",
+        "duration_seconds": 45.07
+      },
+      {
+        "name": "synthetic_http",
+        "duration_seconds": 31.31,
+        "status": "completed"
+      },
+      {
+        "name": "instrumented_accelerated",
+        "duration_seconds": 90,
+        "status": "completed"
+      }
+    ],
+    "file_changes": {
+      "baseline": {
+        "before": {
+          "document.txt": "59ca324892708beca97dd668c6b160ecaa52d2d0f499c1332f061a208f5e7ef2",
+          "report.pdf": "7c8e9d59db9e2e7eb7502305c8855ab436893c62223382e105e14c72322a2fa8",
+          "photo.jpg": "16bc122b07fb353eab5254d8c9941fc7b877b0d0e6ae52c3a309dc6ccc526dc8"
+        },
+        "after": {
+          "photo.jpg.enc": "010d6d4d66f8446f0459aaff4070d09322a5413ffb49d34f952d6b33aa2f0095",
+          "document.txt.enc": "4cd286fb11b6f6de7a89e6cece23bbf8794824be9166ab709c1d7d716ff446b8",
+          "report.pdf.enc": "fb17ef6c558fc39b2546395d56872914349bf08cdd4489d40fd6db108492f282"
+        },
+        "removed": [
+          "document.txt",
+          "photo.jpg",
+          "report.pdf"
+        ],
+        "created": [
+          "document.txt.enc",
+          "photo.jpg.enc",
+          "report.pdf.enc"
+        ],
+        "changed": [],
+        "interpretation": "Changes to synthetic guest files during this phase; no malware intent or process attribution is inferred from file changes alone."
+      },
+      "instrumented": {
+        "before": {
+          "document.txt": "59ca324892708beca97dd668c6b160ecaa52d2d0f499c1332f061a208f5e7ef2",
+          "report.pdf": "7c8e9d59db9e2e7eb7502305c8855ab436893c62223382e105e14c72322a2fa8",
+          "photo.jpg": "16bc122b07fb353eab5254d8c9941fc7b877b0d0e6ae52c3a309dc6ccc526dc8"
+        },
+        "after": {
+          "photo.jpg.enc": "010d6d4d66f8446f0459aaff4070d09322a5413ffb49d34f952d6b33aa2f0095",
+          "document.txt.enc": "4cd286fb11b6f6de7a89e6cece23bbf8794824be9166ab709c1d7d716ff446b8",
+          "report.pdf.enc": "fb17ef6c558fc39b2546395d56872914349bf08cdd4489d40fd6db108492f282"
+        },
+        "removed": [
+          "document.txt",
+          "photo.jpg",
+          "report.pdf"
+        ],
+        "created": [
+          "document.txt.enc",
+          "photo.jpg.enc",
+          "report.pdf.enc"
+        ],
+        "changed": [],
+        "interpretation": "Changes to synthetic guest files during this phase; no malware intent or process attribution is inferred from file changes alone."
+      },
+      "network_simulation": {
+        "before": {
+          "document.txt": "59ca324892708beca97dd668c6b160ecaa52d2d0f499c1332f061a208f5e7ef2",
+          "report.pdf": "7c8e9d59db9e2e7eb7502305c8855ab436893c62223382e105e14c72322a2fa8",
+          "photo.jpg": "16bc122b07fb353eab5254d8c9941fc7b877b0d0e6ae52c3a309dc6ccc526dc8"
+        },
+        "after": {
+          "photo.jpg.enc": "010d6d4d66f8446f0459aaff4070d09322a5413ffb49d34f952d6b33aa2f0095",
+          "document.txt.enc": "4cd286fb11b6f6de7a89e6cece23bbf8794824be9166ab709c1d7d716ff446b8",
+          "report.pdf.enc": "fb17ef6c558fc39b2546395d56872914349bf08cdd4489d40fd6db108492f282"
+        },
+        "removed": [
+          "document.txt",
+          "photo.jpg",
+          "report.pdf"
+        ],
+        "created": [
+          "document.txt.enc",
+          "photo.jpg.enc",
+          "report.pdf.enc"
+        ],
+        "changed": [],
+        "interpretation": "Changes to synthetic guest files during this phase; no malware intent or process attribution is inferred from file changes alone."
+      }
+    },
+    "coverage_warnings": [],
+    "containment": {
+      "network": "none",
+      "fresh_userdata": true,
+      "apk_executed_only_in_guest": true,
+      "container_network": "none",
+      "read_only_root": true,
+      "capabilities_dropped": "ALL",
+      "guest_discarded": true
+    }
+  },
+  "http_control": {
+    "sha256": "12fff2fc78cac958e089d74e4e5c5d1eefd05b1f4650623f198b480075fe4a25",
+    "reset_verification": {
+      "baseline": true,
+      "synthetic-http": true,
+      "instrumented": true
+    },
+    "simulation": {
+      "status": "completed",
+      "events": [
+        {
+          "method": "GET",
+          "target": "http://aegis-scenario.invalid/probe",
+          "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "request_body_bytes": 0,
+          "response_status": 200,
+          "response_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "provenance": "synthetic_response"
+        },
+        {
+          "method": "GET",
+          "target": "http://www.google.com/gen_204",
+          "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "request_body_bytes": 0,
+          "response_status": 200,
+          "response_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "provenance": "synthetic_response"
+        },
+        {
+          "method": "GET",
+          "target": "http://aegis-scenario.invalid/probe",
+          "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "request_body_bytes": 0,
+          "response_status": 200,
+          "response_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "provenance": "synthetic_response"
+        },
+        {
+          "method": "GET",
+          "target": "http://www.google.com/gen_204",
+          "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "request_body_bytes": 0,
+          "response_status": 200,
+          "response_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "provenance": "synthetic_response"
+        }
+      ],
+      "outbound_forwarding": false,
+      "response_body": "{}\n",
+      "limitations": [
+        "Only proxy-aware plain HTTP requests receive synthetic empty JSON; TLS CONNECT is rejected.",
+        "No DNS impersonation, internet access, payload retrieval or real server keys/configuration. Requests are not confirmed C2.",
+        "This scenario changes app input and must not be confused with baseline behavior."
+      ],
+      "guided_ui": {
+        "version": "android-scenarios-v2",
+        "events": [
+          {
+            "kind": "guided_ui_tap",
+            "state_sha256": "ae755d6340ea9acd5461fa5fc8cd996089cc1564aa86419e4bebef9a3724dff7",
+            "resource_id": "",
+            "bounds": [
+              0,
+              80,
+              480,
+              800
+            ]
+          }
+        ],
+        "coverage_warnings": [],
+        "limitations": [
+          "At most four target-app widget taps; no credentials, automatic consent or complete UI coverage."
+        ]
+      },
+      "file_changes": {
+        "before": {
+          "document.txt": "59ca324892708beca97dd668c6b160ecaa52d2d0f499c1332f061a208f5e7ef2",
+          "report.pdf": "7c8e9d59db9e2e7eb7502305c8855ab436893c62223382e105e14c72322a2fa8",
+          "photo.jpg": "16bc122b07fb353eab5254d8c9941fc7b877b0d0e6ae52c3a309dc6ccc526dc8"
+        },
+        "after": {
+          "document.txt": "59ca324892708beca97dd668c6b160ecaa52d2d0f499c1332f061a208f5e7ef2",
+          "report.pdf": "7c8e9d59db9e2e7eb7502305c8855ab436893c62223382e105e14c72322a2fa8",
+          "photo.jpg": "16bc122b07fb353eab5254d8c9941fc7b877b0d0e6ae52c3a309dc6ccc526dc8"
+        },
+        "removed": [],
+        "created": [],
+        "changed": [],
+        "interpretation": "Changes to synthetic guest files during this phase; no malware intent or process attribution is inferred from file changes alone."
+      },
+      "duration_seconds": 37.31
+    },
+    "coverage_warnings": [],
+    "fixture_changes": {
+      "baseline": {
+        "removed": [],
+        "changed": [],
+        "created": []
+      },
+      "instrumented": {
+        "removed": [],
+        "changed": [],
+        "created": []
+      },
+      "network_simulation": {
+        "removed": [],
+        "changed": [],
+        "created": []
+      }
+    },
+    "containment_flags_recorded_in": "var/android-hybrid-20261022/network-control-runner.py"
+  },
+  "final_workflow": {
+    "retry_runtime_through_report_seconds": 400.428,
+    "runtime_id": "f96f4b7f-372f-4908-a469-0076028fbc53",
+    "sample_id": "4a159413-d334-4ae6-ac6d-5738b5315d38",
+    "report_id": "5d9750be-c99e-5348-9394-187c829fb1be",
+    "runtime_ai_binding_verified": true,
+    "pdf_pages": 15,
+    "pdf_sha256": "61d862fbdcbfb4fa270ede8ab332fa01a8621e67449a703db943901bf4228757",
+    "sample_hash_verified_in_pdf": true,
+    "scenario_evidence_verified_in_pdf": true,
+    "ai_reverse_version": "android-reverse-review-v7",
+    "ai_reverse_categories": [
+      "behavior_review",
+      "runtime_file_change"
+    ],
+    "risk_score": 75
+  },
+  "compose_flow_workflow": {
+    "timing": {
+      "started_at": "2026-10-22T08:07:46.134547+00:00",
+      "upload_ack_seconds": null,
+      "timing_origin": "Server analysis creation; upload transfer time unavailable after browser response eviction.",
+      "sample_id": "ce692302-c6dd-4a00-acfb-931cb2cebdae",
+      "analysis_id": "ed32e25f-46bc-4e04-9d5a-47c1e0357a27",
+      "sha256": "9501ca777fcfcf723a67d1b0b79f5a1a16113c8027ed72e434017ed5eafe84ef",
+      "size_bytes": 2230744,
+      "deduplicated": null,
+      "poll_interval_seconds": 2,
+      "events": [
+        {
+          "elapsed_seconds": 427.86,
+          "phase": "AI analysis",
+          "percent": 90,
+          "analysis": "completed",
+          "stages": {
+            "metadata": "completed",
+            "android": "completed",
+            "indicators": "completed",
+            "heuristics": "completed",
+            "antivirus": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "score": "completed"
+          },
+          "dynamic": {
+            "id": "f7bb6484-01c5-5699-8254-5ecd88702913",
+            "status": "completed"
+          },
+          "ai_status": "running",
+          "ai_id": "18cfd6bf-7357-50a0-ae4f-10ff1b64229b",
+          "report": {},
+          "risk_score": 0
+        },
+        {
+          "elapsed_seconds": 558.886,
+          "phase": "Preparing report",
+          "percent": 95,
+          "analysis": "completed",
+          "stages": {
+            "metadata": "completed",
+            "android": "completed",
+            "indicators": "completed",
+            "heuristics": "completed",
+            "antivirus": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "score": "completed"
+          },
+          "dynamic": {
+            "id": "f7bb6484-01c5-5699-8254-5ecd88702913",
+            "status": "completed"
+          },
+          "ai_status": "completed",
+          "ai_id": "18cfd6bf-7357-50a0-ae4f-10ff1b64229b",
+          "report": {
+            "id": "1535d343-9f41-5cdd-83e8-1a7572895dce",
+            "status": "running"
+          },
+          "risk_score": 0
+        },
+        {
+          "elapsed_seconds": 560.965,
+          "phase": "Complete",
+          "percent": 100,
+          "analysis": "completed",
+          "stages": {
+            "metadata": "completed",
+            "android": "completed",
+            "indicators": "completed",
+            "heuristics": "completed",
+            "antivirus": "completed",
+            "strings": "completed",
+            "yara": "completed",
+            "score": "completed"
+          },
+          "dynamic": {
+            "id": "f7bb6484-01c5-5699-8254-5ecd88702913",
+            "status": "completed"
+          },
+          "ai_status": "completed",
+          "ai_id": "18cfd6bf-7357-50a0-ae4f-10ff1b64229b",
+          "report": {
+            "id": "1535d343-9f41-5cdd-83e8-1a7572895dce",
+            "status": "completed"
+          },
+          "risk_score": 0
+        }
+      ],
+      "workflow_terminal_seconds": 560.983,
+      "runtime_ai_binding_verified": true,
+      "workflow_reached_terminal_state": true,
+      "pdf_pages": 15,
+      "pdf_sample_hash_verified": true,
+      "report_downloaded_seconds": 561.833,
+      "browser_errors": [],
+      "finished_at": "2026-10-22T08:17:09.873607+00:00"
+    },
+    "decision": "review",
+    "transient_deployment_failure": "Original browser observer saw HTTP 500 during API container replacement; resumed the same analysis after readiness recovered. No sample was re-uploaded for that recovery.",
+    "runtime_limit": "That run used the earlier snapshot observer and retained the optional HTTP restore failure."
+  },
+  "preserved_failed_experiments": [
+    "network-probe-runtime-initial-failure.json",
+    "network-probe-runtime-reconnect.json",
+    "snapshot-debug.log",
+    "live-simplocker-broker-initial.json",
+    "live-simplocker-final/runtime.json"
+  ],
+  "changes_to_model_weights": false,
+  "identity_detection_rules_added": false,
+  "new_detection_percentage_established": false,
+  "last_full_detection_evaluation": "docs/android-flow-evaluation.json",
+  "remaining_limits": [
+    "FlowDroid library/callback/native models are incomplete and some selected runs are inconclusive.",
+    "Bounded native decompilation does not establish full JNI taint or execute decoders.",
+    "This runtime validation used API 28 x86_64; ARM-only and emulator-aware apps can remain unobserved.",
+    "HTTP simulation is proxy-aware plain HTTP with fixed empty JSON; no TLS interception, DNS impersonation, live C2 or server payload retrieval.",
+    "Only bounded target-widget UI exploration; notification/boot/consent/login scenarios are not exhaustive.",
+    "No recent independently labelled family/time-separated deployment accuracy estimate."
+  ]
+}

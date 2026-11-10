@@ -1,0 +1,1412 @@
+ILMIY–TEXNIK HUJJAT • O‘ZBEK TILIDA
+AegisRE
+Sun’iy intellekt yordamida Android
+APK tahlili va teskari muhandislik
+Arxitektura, algoritmlar, o‘qitish ma’lumotlari, eksperimentlar, natijalar
+va qayta takrorlash uchun manbalar.
+Dalillar kesimi: 23-oktabr 2026-yil
+Versiya 1.0 • Mahalliy loyiha dalillariga asoslangan
+Akademik texnik hisobot; mustaqil sertifikatlash emas
+3
+4
+5
+6
+7
+9
+11
+12
+14
+15
+16
+19
+20
+22
+24
+25
+27
+28
+30
+32
+33
+35
+36
+37
+38
+40
+42
+43
+45
+46
+Mundarija
+Annotatsiya
+1. Kirish, muammo va tadqiqot savollari
+2. Ilmiy asos va foydalanilgan tashqi ishlar
+3. T alablar va tahdid modeli
+4. Tizim arxitekturasi va ma’lumotlar modeli
+5. Statik tahlil metodologiyasi
+6. Chuqur tahlil: FlowDroid va Ghidra
+7. Izolyatsiyalangan dinamik tahlil
+8. Xavf balli, qaror va noaniqlik
+9. T ashqi reputatsiya va ma’lumot maxfiyligi
+10. LightGBM detektori: ma’lumotlar va o‘qitish
+11. LLMning amaldagi roli va dalilni sharhlash
+12. Qwen3-4B LoRA tajribasi: to‘liq metodologiya
+13. LoRA natijalari va rad etilgan joriy etish
+14. Eksperiment dizayni va metrikalar
+15. Oxirgi regressiya natijalari
+16. Bezarar nazoratlar: sabab va tuzatishlar
+17. Amaliy holatlar va vaqt o‘lchovlari
+18. Dasturiy vositalar, versiyalar va litsenziyalar
+19. API, joylashtirish va operatsion nazorat
+20. Qayta takrorlash va dalil yaxlitligi
+21. Ishonchlilikka tahdidlar va ochiq muammolar
+22. Keyingi tadqiqotlar rejasi
+23. Xulosa
+A ilova. Ma’lumotlar va model manbalari reyestri
+B ilova. LLM pilot misollari va aniq artefaktlar
+C ilova. Vositalarning mahkamlangan yuklamalari
+D ilova. Dalil–da’vo mosligi va elektron paket
+E ilova. Atamalar lug‘ati
+Foydalanilgan adabiyotlar va rasmiy manbalar
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 2 / 48
+Annotatsiya
+Ushbu  ilmiy-texnik  hujjat  AegisRE  loyihasining  Android  APK  fayllarini  tekshirish  arxitekturasi,
+algoritmlari, dasturiy vositalari, ma’lumotlar manbalari, mashinali o‘qitish tajribalari va kuzatilgan
+natijalarini bayon qiladi. T adqiqot obyekti — Android ilovalarining manifesti, Dalvik kodi, mahalliy
+kutubxonalari  va  cheklangan  virtual  muhitda  kuzatilgan  xatti-harakati.  Tizim  statik  tahlil,
+signatura  tekshiruvi,  semantik  belgilar  asosidagi  LightGBM  modeli,  izolyatsiyalangan  dinamik
+kuzatuv va mahalliy katta til modeli orqali dalillarni sharhlashni birlashtiradi.
+2026-yil 23-oktabrdagi mahalliy qayta sinovda ilgari ishlatilgan 110 ta zararli APKdan 92 tasi
+birlashtirilgan ball bo‘yicha, 87 tasi esa antivirus, YARA va ma’lum xesh katalogi hissalari olib
+tashlanganda yuqori xavf chegarasiga yetgan. T anlangan 35 ta bezarar nazoratda yuqori xavfli
+ogohlantirish kuzatilmagan; chuqur statik tekshiruv hisobga olinganda 26 ta namunada qamrov
+cheklovi saqlangan. Alohida LAMDA tajribasida 2025-yilga tegishli 23 ta zararli vektordan faqat
+bittasi aniqlangan. Bu turli tajribalar bir xil ko‘rsatkichni o‘lchamaydi va umumiy ishonchlilik foizi
+sifatida qo‘shilmaydi.
+Qwen3-4B asosidagi 38 misolli LoRA tajribasida maqsadli matn yo‘qotish funksiyasi kamaygan,
+biroq  dalilni  to‘g‘ri  sharhlash  yaxshilanmagan;  moslashtirilgan  vaznlar  amaldagi  tizimga
+o‘tkazilmagan.  Hujjat  muvaffaqiyatli  va  salbiy  natijalarni  birga  beradi.  Ushbu  ish  mustaqil
+sertifikatlash yoki ilmiy jurnal taqrizidan o‘tgan maqola emas; mavjud kod va saqlangan tajriba
+artefaktlarining qayta tekshiriladigan akademik tavsifidir.
+Kalit  so‘zlar: Android,  APK,  zararli  dastur,  teskari  muhandislik,  statik  tahlil,  dinamik  tahlil,
+LightGBM, LAMDA, Qwen3, LoRA, dalil kelib chiqishi, baholashdagi og‘ish.
+Dalillar  kesimi:  2026-10-23.  Hujjat  uchun  ilova  detektori  yoki  model  vaznlari
+o‘zgartirilmagan  va  yangi  aniqlash  tajribasi  o‘tkazilmagan.  Natijalar  avval  saqlangan
+o‘lchovlardan olingan; bibliografik manbalar hujjat tayyorlash vaqtida tekshirilgan.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 3 / 48
+1. Kirish, muammo va tadqiqot savollari
+Android ilovasidagi xavfli imkoniyat bilan zararli maqsad bir xil tushuncha emas. SMS yuborish,
+joylashuv olish, shifrlash, yangi kod yuklash yoki serverga murojaat qilish qonuniy ilovalarda ham
+uchraydi. Shuning uchun faqat ruxsat nomi, URL satri yoki obfuskatsiya belgisi asosida ilovani
+zararli deb belgilash noto‘g‘ri musbat natijalarni ko‘paytiradi. Aksincha, signatura topilmagani
+ham faylning xavfsizligini isbotlamaydi.
+Loyihaning maqsadi — APK haqida tekshiriladigan dalillar yig‘ish, turli tahlil qatlamlarini bog‘lash,
+yuqori xavfli namunalarni ajratish va tekshiruv yetarli bo‘lmagan holatni foydalanuvchiga ochiq
+ko‘rsatish. Asosiy chiqishlar: qisqa xulosa, 0–100 oralig‘idagi saralash balli, qaror, qamrov holati,
+manbaga bog‘langan topilmalar va PDF/HTML/JSON hisobotlaridir. Ball statistik ehtimollik sifatida
+kalibrlanmagan.
+1-jadval. Tadqiqot savollari va ularni tekshirish shakli
+Savol Mahalliy tekshiruv Natijani talqin qilish
+TS1. Signaturasiz dalillar foyda
+beradimi?
+AV, YARA va xesh katalogi hissalarini
+olib tashlash
+87/110; boshqa usullarning mustaqil
+noldan-kun qobiliyati emas
+TS2. Bezarar ilovalardagi
+cheklovlarni kamaytirish mumkinmi?
+Bir xil 35 APK, parser va graf
+tuzatishlari
+Asosiy statik qamrov proyeksiyasi
+6→25; to‘liq chuqur statik qamrov 9
+TS3. CPUda LLMni moslashtirish
+sharh sifatini oshiradimi?
+Bazaviy va LoRA modelining bir xil
+topshiriqlari
+Yo‘qotish kamaygan, topshiriq
+natijasi yaxshilanmagan
+TS4. Dinamik kuzatuv qo‘shimcha
+dalil beradimi?
+Simplocker, T ermux va Zazdi amaliy
+ish oqimlari
+Alohida kuzatuvlar bor; populyatsion
+dinamik recall o‘lchanmagan
+TS5. T ekshiruv qancha davom etadi?Bosqich va yakuniy hisobot vaqtlariBirgalikdagi CPU yuklamasi; xizmat
+darajasi kafolati emas
+1.1. Ish doirasi va ilmiy hissa
+Joriy mahsulot faqat Android APK uchun mo‘ljallangan. Desktop bajariluvchi fayllarining tahlili va
+marshrutlari  amaldagi  doiraga  kirmaydi.  Tizim  foydalanuvchi  telefonida  doimiy  ishlaydigan
+antivirus  yoki  faol  tahdidni  avtomatik  to‘xtatuvchi  endpoint  agent  emas;  yuklangan  APKni
+serverda tekshiruvchi tahlil platformasidir.
+Amaliy hissa ochiq vositalarni ulash bilan cheklanmaydi: manba joyi saqlanadigan dalil modeli,
+cheklangan chaqiruv yo‘llari va registr kuzatuvi, qamrov yetishmasligini salbiy natijadan ajratish,
+LLM uchun tekshiriladigan gipoteza shakli hamda tahlil–runtime–hisobot versiyalarini bog‘lash
+ishlab chiqilgan. Bular yangi universal aniqlash algoritmi yoki formal to‘liqlik isboti sifatida taqdim
+etilmaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 4 / 48
+2. Ilmiy asos va foydalanilgan tashqi
+ishlar
+DREBIN manifest va koddan ajratilgan statik belgilar bilan Android ilovalarini tavsiflashga oid
+asosiy ishlardan biridir. Ushbu loyihada original DREBIN korpusi bevosita o‘qitish to‘plami sifatida
+yuklangan  deb  hisoblanmaydi;  LAMDA  dagi  belgi  spetsifikatsiyasi  va  mahalliy  mos  ajratgich
+ishlatilgan.  PScout  asosidagi  API–ruxsat  xaritasi  ham  LAMDA  repozitoriysidagi  mahkamlangan
+nusxadan olingan. [4][3][5]
+LAMDA  vaqt  bo‘yicha  taqsimot  o‘zgarishini  o‘rganish  uchun  e’lon  qilingan  Android  belgilari
+to‘plamidir.  Loyihadagi  vaqtga  asoslangan  baholash  shu  to‘plamning  aniq  reviziyasidan
+foydalanadi. TESSERACT ishida baholashning vaqt va namuna tanlash bilan bog‘liq og‘ishlari
+muhokama qilinadi; u bu hujjatda natijalarni talqin qilish uchun qo‘shimcha ilmiy asos bo‘lib,
+o‘rnatilgan detektor komponenti emas. [2][42]
+LightGBM  qaror  daraxtlariga  asoslangan  gradient  kuchaytirish  usulini  taqdim  etadi.  Mahalliy
+tajribada ushbu kutubxona 621 ta semantik belgi bilan ishlatilgan. LoRA esa bazaviy neyron
+tarmoq  vaznlarini  muzlatib,  past  rangli  qo‘shimcha  matritsalarni  o‘qitishga  imkon  beradi;
+loyihadagi  LLM  tajribasi  uning  faqat  oxirgi  ikki  transformer  blokiga  qo‘llangan  cheklangan
+variantidir. [6][15]
+2-jadval. Tashqi manba va loyihadagi vazifa
+Manba Amalda foydalanish Nimani anglatmaydi
+LAMDA LightGBM uchun tayyor statik belgi
+vektorlari
+Millionlab APKning barchasi lokal
+dinamik bajarilgan emas
+MalEval Haqiqiy APKlarning baholash korpusiLLMga butun MalEval korpusi bilan
+fine-tuning qilingan emas
+Qwen3-4B T ayyor bazaviy LLM va alohida LoRA
+tajribasi
+Bazaviy model noldan o‘qitilgan
+emas
+FlowDroid / Ghidra T anlab bajariladigan chuqur tahlilHar bir APKning barcha oqimi va
+native kodi tekshirilgan emas
+Quark / APKiD / ClamAV / YARABir-birini to‘ldiruvchi tahlil qatlamlariVositaning har bir topilmasi zararli
+dastur hukmi emas
+TESSERACT / DREBIN maqolalariMetodologiya va belgi yondashuvini
+tushuntirish
+Maqolalardagi aniqlash foizlari
+bizning natijamiz emas
+MalEval o‘z manbalarida mayda darajadagi zararli xatti-harakatni audit qilish vazifasini ko‘zlaydi.
+Bu  loyiha  undan  APK  va  manba  metama’lumotlarini  olgan,  ammo  mahalliy  test  dizayni  va
+metrikalari MalEval mualliflarining to‘liq protokolini avtomatik takrorlamaydi. [8][9]
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 5 / 48
+3. Talablar va tahdid modeli
+Tizim  yuklangan  faylni,  fayl  nomini,  manifestni,  DEX  satrlarini,  URLlarni,  parser  chiqishini  va
+LLMga  beriladigan  parchalarni  ishonchsiz  kirish  deb  oladi.  Hujumchi  arxiv  hajmini  oshirishi,
+parserni  qiyinlashtirishi,  kodni  shifrlashi,  tahlil  muhitini  aniqlashi  yoki  modelga  buyruq  kabi
+ko‘rinadigan matn joylashtirishi mumkin. Ilova kontenti tizim konfiguratsiyasini o‘zgartirish yoki
+hostda buyruq bajarish vakolatiga ega emas.
+3-jadval. Tahdidlar va nazoratlar
+Tahdid Amaldagi nazorat Qoldiq cheklov
+ZIP bomb / juda katta APK 128 MiB yuklash, 256 MiB ochilgan
+hajm; a’zo va siqish chegaralari
+Chegaradan tashqaridagi mazmun
+tekshirilmaydi
+Parser yoki native vosita xatosiJarayon resurs chegaralari, vaqt
+limiti, xato dalili
+Host foydalanuvchisi ostidagi dev
+jarayoni VM izolyatsiyasiga teng
+emas
+LLM prompt-injection Dalil ishonchsiz deb ko‘rsatiladi,
+ruxsat etilgan ID va sxema
+tekshiriladi
+Erkin matndagi mantiqiy xatolar
+qolishi mumkin
+Namuna orqali tashqi aloqalarAPK VMsi uchun tashqi tarmoq yopiq;
+HTTP simulyatsiya lokal
+Internetga bog‘liq zararli yo‘l
+uyg‘onmasligi mumkin
+Hisobot orqali XSS / URL fetch HTML escaping, tashqi resurs olish
+cheklangan
+Kutubxonalarning o‘z zaifliklari
+alohida boshqariladi
+Workspace ma’lumotiga ruxsatsiz
+kirish
+Sessiya, rol va workspace tekshiruvi;
+CSRF
+Internetga ochiq xizmat alohida
+xavfsizlik auditini talab qiladi
+Zararli dastur va zaif ilova farqlanadi: masalan, noto‘g‘ri eksport qilingan komponent yoki zaif TLS
+siyosati xavfsizlik topilmasidir, lekin uning o‘zi zararli niyatni isbotlamaydi. Xuddi shuningdek,
+“cracked” yoki o‘zgartirilgan ilova nomi dalil o‘rnini bosa olmaydi. Qaror kod, xatti-harakat va
+tekshirilgan manbalarga asoslanadi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 6 / 48
+4. Tizim arxitekturasi va ma’lumotlar
+modeli
+Veb interfeys Next.js va React asosida, API esa FastAPI asosida qurilgan. PostgreSQL namuna,
+tahlil, dalil va hisobot metama’lumotlarini saqlaydi. Redis va Celery statik tahlil, AI, hisobot, tashqi
+ma’lumot  va  sandbox  ishlarini  navbatga  ajratadi.  APKlar  xesh  bilan  manzillanadigan  yopiq
+karantinda turadi. Brauzerga tahlil natijalari uzatiladi; model va broker sirlarini brauzer olmaydi.
+[35][34][37][36]
+1-rasm. AegisRE ma’lumot oqimi va ishonch chegaralari. Chizma loyiha kodidan tuzilgan; tashqi illyustratsiya
+emas.
+Namuna SHA-256 orqali identifikatsiya qilinadi, tahlil esa alohida identifikatorga ega. Bir xil APK
+qayta tahlil qilinsa yangi ish va yangi hisobot versiyasi yaratilishi mumkin. Dinamik kuzatuv va
+avtomatik AI izohi aynan tegishli tahlil hamda runtime ishiga bog‘lanadi. Bu eski AI xulosasi yangi
+dinamik natija o‘rnida ko‘rinib qolishining oldini olish uchun zarur.
+4-jadval. Mantiqiy obyektlar
+Obyekt Saqlanadigan mazmun Muhim bog‘lanish
+Sample Xesh, o‘lcham, karantin yo‘li,
+workspace
+Bir yoki ko‘p Analysis
+Analysis / Stage Bosqich, holat, vaqt, diagnostikaSample → Evidence
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 7 / 48
+Obyekt Saqlanadigan mazmun Muhim bog‘lanish
+Evidence Strukturali fakt, joy, vosita, cheklovAnalysis va manba joyi
+Provider observation Xesh bo‘yicha javob va vaqt Sample; provayder siyosati
+Sandbox task Muhit, kuzatuv, reset,
+instrumentatsiya
+Sample / Analysis
+AI investigation Dalil IDlari, gipoteza, cheklov Analysis va aniq runtime
+Report PDF/HTML/JSONning versiyali nusxasiT egishli dalil va AI holati
+4.1. Oddiy foydalanuvchi ish oqimi
+Foydalanuvchi APK yuklaydi. Server format va hajmni tekshiradi, faylni karantinga yozadi, statik
+ishlarni  rejalashtiradi.  Interfeys  bosqich  nomi  va  bajarilish  holatini  ko‘rsatadi.  Ruxsat  va
+sozlamalar mavjud bo‘lsa, Android VM tahlili avtomatik davom etadi. Runtime yakunlangach yoki
+xato bilan tugagach, AI mavjud dalillarni sharhlaydi va hisobot tayyorlanadi. Oddiy tahlil uchun
+foydalanuvchidan modelga alohida savol yuborish talab etilmaydi.
+Progress qiymati bosqichning ish oqimidagi o‘rnini bildiradi; u qolgan vaqtning aniq bashorati
+emas. AI navbatda turgan, vosita ishlamagan yoki qamrov tugamagan holatlar “hammasi toza”
+degan  xulosaga  aylantirilmaydi.  Runtime  va  tashqi  reputatsiya  uchun  tegishli  rozilik  hamda
+workspace siyosati saqlanadi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 8 / 48
+5. Statik tahlil metodologiyasi
+5-jadval. Sakkiz asosiy bosqich
+Bosqich ID Vazifa Natija
+metadata Fayl identifikatsiyasi, hajm va xeshNamuna metama’lumoti
+antivirus ClamAV tekshiruvi Signatura yoki cheklov
+android Manifest, DEX, resurslar, API va
+yashirish belgilari
+Android dalillari va learned natija
+strings Cheklangan matn ajratish Manbali satrlar
+indicators URL, domen va boshqa indikatorlarNomzod indikatorlar
+yara Mahalliy va pinlangan qoidalarQoida mosliklari
+heuristics Kod korrelyatsiyasi va tanlangan
+deep tahlil
+T opilma va qamrov
+score Dalil hissalarini birlashtirish Deterministik ball
+Androguard manifest, resurs va DEX tuzilmasini ajratish uchun ishlatiladi. Manifestdagi mantiqiy
+qiymat  resurs  identifikatori  orqali  berilgan  bo‘lsa,  turli  konfiguratsiyalardagi  yechimlar
+solishtiriladi; mos kelmagan qiymat noma’lum holat sifatida saqlanadi. Bir resursni o‘qishdagi
+xato butun APKni “toza” deb chiqarishga yoki barcha qolgan dalillarni yo‘qotishga olib kelmasligi
+kerak. [19]
+5.1. Kod bog‘lanishlari va registr dalillari
+Mahalliy  tahlil  ayrim  aniq  metod  chaqiruvlarini  va  modellashtirilgan  asinxron  callbacklarni
+birlashtiradi.  Registrlar  orqali  cheklangan  qiymat  kuzatuvi  satr  yoki  obyektning  qaysi  joyda
+ishlatilganini aniqlashtiradi. Shubhali APIlar turli aloqasiz metodlarda borligi ularni bitta ma’lumot
+oqimi deb e’lon qilishga yetarli emas. Shu sababli manba, metod, offset va dalil turi saqlanadi.
+So‘nggi tuzatishda field qiymatini izlash uchun saqlanadigan registr joylari chegarasi 128 dan
+4096 ga oshirilgan. Yo‘l tahlilidagi metod joylari chegarasi 160 dan 8192 ga oshirilgan. T eskari
+yetib borish tekshiruvi ayni grafda maqsadga yetolmaydigan shoxlarni chiqarib tashlaydi; keyingi
+7 metod chuqurligi, 1500 ko‘rilgan tugun va 32 boshlang‘ich ildiz chegaralari saqlangan. Bu
+o‘zgarish  ko‘proq  qonuniy  kodni  tekshirishga  yordam  beradi,  lekin  cheksiz  yoki  to‘liq  tahlilni
+bermaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 9 / 48
+5.2. Qoidalar, indikatorlar va obfuskatsiya
+Quark/DexTrace xatti-harakat belgilarini chiqarishga yordam beradi. Pinlangan Quark qoidalar
+to‘plamida 280 qoida mavjud; bu barcha 280 qoida har bir APKda to‘liq ishladi yoki zararli xatti-
+harakatni  isbotladi  degani  emas.  APKiD  packer,  himoyalash  va  tahlilga  qarshi  belgilarga  oid
+qo‘shimcha signal beradi. Oddiy build fingerprint yoki kutubxona artefakti bilan zararli payload
+farqlanadi. [20][21][24]
+ClamAV va YARA ma’lum signaturalarga qo‘shimcha tekshiruvdir. T arixiy Android YARA fayllari
+reviziya va xesh bilan saqlangan. T est fixture tegli qoidalar real ballga kiritilmaydi. URL yoki
+domen ajratilishi tarmoq ulanishi kuzatilganini anglatmaydi; kod ichidagi URL avtomatik ravishda
+C2 deb nomlanmaydi va server undan ma’lumot olishga urinmaydi. [28][29][30]
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 10 / 48
+6. Chuqur tahlil: FlowDroid va Ghidra
+T ezkor tekshiruvda hal bo‘lmagan sezgir yoki native yo‘llar uchun FlowDroid va Ghidra tanlab
+ishga tushiriladi. Bundan tashqari, SHA asosidagi deterministik 1/20 audit yo‘naltirishda o‘tkazib
+yuborilgan holatlarni ham tekshirishga xizmat qiladi. Audit xeshdan tanlash uchun foydalanadi;
+xeshni zararli oilaga bog‘laydigan yangi signatura yaratmaydi. Ushbu chuqur topilmalar joriy
+implementatsiyada bevosita raqamli ball qo‘shmaydi.
+FlowDroid 2.15.1 Androidga oid manba–qabul qiluvchi oqimlarni model doirasida izlaydi. Uning
+natijasi tahlil modeli, callbacklar, kutubxona xulosalari va vaqt budjetiga bog‘liq. Oqim topilsa
+ham haqiqiy tarmoq uzatishi, rozilik yo‘qligi yoki zararli niyat avtomatik isbotlanmaydi. Ghidra
+12.1.4 esa tanlangan mahalliy kutubxonalardan JNI va dekompilyatsiya dalillarini chiqaradi. [22]
+[23]
+6-jadval. Chuqur tahlilning amaldagi chegaralari
+Qism Chegara / siyosat Hisobotga ta’siri
+Deep APK 40 MiB gacha Kattaroq APKda cheklov saqlanadi
+FlowDroid tashqi vaqt 120 soniya standart budjet Timeout salbiy natija emas
+FlowDroid Java 1536 MiB heap, 4096 MiB jarayon
+xotira chegarasi
+Resurs tugashi qamrov kamchiligi
+FlowDroid natija XML 8 MiB va xavfli XML
+konstruksiyalariga tekshiruv
+Buzuq yoki yo‘q natija noaniq
+Native tanlov Ko‘pi bilan 2 kutubxona, har biri 8
+MiB gacha
+Qolgan native kod qamrab
+olinmagan
+Native vaqt Har bir kutubxonaga 60 soniya tashqi
+limit
+Qisman natija alohida ko‘rsatiladi
+Keshlash APK, reja, vosita fingerprinti va
+sozlamalar
+Boshqa konfiguratsiya natijasi ko‘r-
+ko‘rona olinmaydi
+FlowDroid chiqishidagi bo‘sh MissingSummaries/Classes elementi endi yo‘q kutubxona xulosalari
+bor  degan  noto‘g‘ri  ogohlantirishga  sabab  bo‘lmaydi.  Biroq  mos  manba/qabul  qiluvchi  ildizi
+topilmagani  sabab  propagatsiya  boshlanmagan  bo‘lsa,  natija  hanuz  noaniq  hisoblanadi.  XML
+yo‘qligi ham “oqim yo‘q” degan dalil emas. Ushbu farqlar ayniqsa katta bezarar ilovalarning
+qamrovini to‘g‘ri ko‘rsatishda muhim.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 11 / 48
+7. Izolyatsiyalangan dinamik tahlil
+APK bajarilishi x86_64 Android virtual qurilmasida, Docker va KVM bilan chegaralangan muhitda
+amalga oshiriladi. API28 yoki API36 tasviri APKning SDK talabiga qarab tanlanadi; 36 dan yuqori
+talab qo‘llab-quvvatlanmaydi. Worker Docker soketini olmaydi: cheklangan buyruqlarni alohida
+broker  bajaradi.  Konteyner  uchun  tashqi  tarmoq  o‘chirilgan,  root  filesystem  faqat  o‘qishga
+berilgan, capabilitylar tushirilgan va no-new-privileges qo‘llangan. [26][39]
+2-rasm. Har bir ssenariy yangi Android holatidan boshlanadi. Sintetik HTTP — shartli bosqich; tashqi C2ga ulanish
+berilmaydi.
+7-jadval. Dinamik ssenariylar
+Ssenariy Nima kuzatiladi Nazorat
+Baseline O‘rnatish, ishga tushirish, log va fayl
+o‘zgarishlari
+Yangi boot, test fayllari xeshi
+Sintetik HTTP Lokal serverning belgilangan
+javobiga munosabat
+Faqat {} JSON; tashqariga forward
+yo‘q, CONNECT rad
+Instrumentatsiya T anlangan API, URL, shifr yechish,
+xotira DEX va taymer voqealari
+Yangi boot, Frida hooklar, real
+kuzatuv vaqti
+Har bir bosqichda document.txt, report.pdf va photo.jpg kabi sun’iy sinov fayllari yaratiladi va
+avvalgi/keyingi  xeshlar  solishtiriladi.  UIAutomator  ko‘pi  bilan  to‘rtta  mos,  faol  target  vidjetni
+bosadi; bu to‘liq foydalanuvchi ssenariylarini qamrab olmaydi. Shared-storage tayyorligi uchun 30
+soniyali chegaralangan yozish sinovi qo‘shilgan: boot tugashi haqidagi signal /sdcard/Download
+yozishga tayyorligini o‘z-o‘zidan isbotlamaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 12 / 48
+7.1. Instrumentatsiya va anti-analysis kuzatuvi
+Frida tanlangan Java APIlari orqali shifrdan chiqqan byte massivlar, xotiradagi DEX yuklash, URL
+yaratish, buyruq bajarishga urinish va ayrim debugger tekshiruvlarini kuzatadi. Ayrim 5 soniyadan
+uzun kutishlar 2 soniyagacha qisqartiriladi, bunday aralashuvlar soni cheklangan va jurnalda qayd
+etiladi.  Bu  barcha  taymerlarni,  native  kutishlarni  yoki  barcha  anti-emulator  mexanizmlarini
+chetlab o‘tish usuli emas. [25]
+Izolyatsiya  budjeti  6  GiB  xotira,  2  CPU  va  512  jarayon  identifikatori  bilan  chegaralangan.
+Instrumentatsiyada  guest  SELinux  holati  o‘zgartirilishi  mumkin;  bu  tahlil  muhitini  real
+telefonnikidan farqlantiradi. ARM-only native kod, jonli SIM, haqiqiy C2 buyruqlari, autentifikatsiya
+ortidagi funksiyalar va uzoq muddatli yashirin yo‘llar ushbu kuzatuv bilan to‘liq tekshirilmaydi.
+7.2. Muvaffaqiyatsiz tezlashtirish tajribasi
+Emulator holat nusxasidan qayta foydalanish sinab ko‘rilgan, ammo ikkinchi yuklashda grafik
+holat buzilishi kuzatilgan. Shu sababli ishlab turgan yo‘l alohida cold bootlarga qaytarilgan. Nusxa
+tiklash Androidda mavjud imkoniyat bo‘lsa ham, aniq mahalliy konfiguratsiyadagi muvaffaqiyatsiz
+tajriba tezlashtirish yutug‘i sifatida ko‘rsatilmaydi. [27]
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 13 / 48
+8. Xavf balli, qaror va noaniqlik
+Koddagi 6-android-learned formulasi dalil hissalarini yig‘ib, natijani 100 bilan chegaralaydi. Bu
+saralash balli bo‘lib, “APKning zararli bo‘lish ehtimoli” emas. Bir xil korrelyatsiya IDsi va bir xil
+YARA qoidasi takror hisoblanmaydi; antivirusning birinchi aniqlashi ballga kiradi. Bir-biriga bog‘liq
+dalillar bo‘lishi mumkinligi uchun bu yig‘indini mustaqil ehtimollar sifatida talqin qilish mumkin
+emas.
+S = min(100, 75·I_ML + 85·I_katalog + 85·I_AV + Σ h_i + 20·N_YARA)
+I_ML = 1, agar model detected=true va status completed yoki limited bo‘lsa.
+S_mustaqil = min(100, 75·I_ML + Σ h_i).
+8-jadval. Ballning manbalari
+Manba Hissa Izoh
+LightGBM musbat 75 Model chegarasi 0.506;
+kalibrlanmagan chiqish
+Ma’lum zararli xesh katalogi 85 Aniq SHA mosligi
+Antivirus aniqlashi 85 Birinchi aniqlash
+Mustaqil statik korrelyatsiya Qoidada berilgan hᵢ T akror ID bir marta
+YARA Har bir noyob qoida uchun 20 Fixture tegli qoidalar chiqariladi
+LLM / deep dalil 0 raqamli ball Izoh, qamrov yoki analyst reviewga
+ta’sir qilishi mumkin
+Qaror alohida assurance siyosati bilan chiqariladi: antivirus musbat yoki S ≥ 70 bo‘lsa karantinda
+saqlash; 20 ≤ S < 70 bo‘lsa mutaxassis ko‘rigi; S < 20 va qamrov kamchiligi bo‘lsa noaniq;
+qolgan  holatda  bajarilgan  tekshiruvlarda  aniqlash  yo‘q.  Ayrim  dalilli  AI  gipotezalari  ko‘rik
+zaruratini oshirishi mumkin, lekin musbat aniqlashni bekor qilmaydi. safe_to_install maydoni false
+bo‘lib qoladi.
+Hisobotdagi 0/100 “0% xavf” degani emas. Namuna zararliligi, tekshiruvning to‘liqligi va
+tizimning  benchmark  sifati  uch  xil  tushunchadir.  Ushbu  loyiha  uchun  90–98%  mustaqil
+ishonchlilik tasdiqlanmagan.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 14 / 48
+9. Tashqi reputatsiya va ma’lumot
+maxfiyligi
+T ashqi  reputatsiya  qatlamida  CIRCL  hashlookup,  VirusT otal  fayl  ma’lumoti  va  MalwareBazaar
+metama’lumotlari ko‘zda tutilgan. Ular teng vazifali emas: xeshning ma’lum katalogda mavjudligi,
+AV konsensusi va mahalliy zararli katalog mosligi turli dalillardir. Natija topilmagani noma’lum
+holat bo‘lib, xavfsizlik tasdig‘i hisoblanmaydi. [33][31][32]
+T ashqi so‘rovlar faqat sozlama, workspace siyosati va rozilik imkon berganda yuboriladi. APKning
+o‘zi  yuklanmaydi;  xesh  bo‘yicha  so‘rov  ishlatiladi.  Provayder  manzillari  oldindan  belgilangan.
+Namuna ichidan topilgan URLlarga so‘rov berilmaydi. OFFLINE_MODE yoqilgan, kalit yo‘q yoki
+servis cheklovi mavjud holat hisobotda mavjud emas yoki ishlamadi deb ko‘rsatilishi kerak.
+MalwareBazaarning ommaviy metama’lumot eksportidan mahalliy APK SHA-256 katalogi tuziladi.
+Atomik almashtirish eski ishlaydigan katalogni muvaffaqiyatsiz yuklama bilan buzmaslik uchun
+qo‘llanadi. Eksport xeshi va import vaqti saqlanadi; 72 soatdan eski, yo‘q yoki buzilgan katalog
+qamrov ogohlantirishini keltiradi. Bu servislar talablarining doimiy mavjudligi yoki barcha tashqi
+APIlar har bir o‘rnatishda sozlanganini anglatmaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 15 / 48
+10. LightGBM detektori: ma’lumotlar va
+o‘qitish
+10.1. Ma’lumotlar kartasi va kelib chiqishi
+Amaldagi lamda-semantic-2023-v1 modeli lokal o‘qitilgan LightGBM modelidir. U 621 ta ikkilik
+semantik belgidan foydalanadi: ruxsatlar, Android API chaqiruvlari, qurilma imkoniyatlari va intent
+belgilari. Antivirus hukmi, oila nomi, fayl xeshi va reputatsiya modelning kirish belgisi emas.
+Modelning o‘zi matn shaklida saqlanadi va inferensiya oldidan xeshi tekshiriladi.
+Manba  —  IQSeC-Lab/LAMDA,  reviziya  ad9614bdd5556767f97ced2fce797c2f06408ebf.  Olingan
+fayllar 2013, 2014 va 2016–2025 yillarni qamrab oladi; 2015-yil fayli yo‘q. 24 ta Parquet fayl va
+bitta feature_mapping.csv uchun aniq havola, SHA-256, loyiha split’i va qabul qilingan qatorlar
+soni ilovadagi CSVda berilgan. Ma’lumotlar kartasi MIT litsenziyasini ko‘rsatadi; bundan barcha
+APKlar yoki tashqi kontentga bir xil qayta tarqatish huquqi kelib chiqmaydi. [1]
+Yorliq siyosatida VirusT otal bo‘yicha 0 aniqlash bezarar, kamida 4 aniqlash zararli sifatida qabul
+qilingan; oraliq noaniq yorliqlar chiqarilgan. Demak, signatura natijalari runtime belgi sifatida
+modelga  berilmasa  ham,  o‘qitish  yorliqlari  AV  asosida  hosil  qilingan.  “Signaturaga  bog‘liq
+bo‘lmagan ball” iborasi yorliqlarning AVdan butunlay mustaqilligini anglatmaydi.
+10.2. Ajratish, takrorlar va ma’lumot sizib o‘tishi
+Loyiha split’i yil bo‘yicha qayta tuzilgan: 2023-yilgacha o‘qitish, 2024 validatsiya va 2025 test.
+Upstream fayllaridagi train/test nomlari aynan loyiha ajratishi emas: bir yilning ikkala fayli ham
+o‘sha yilga belgilangan bitta loyiha guruhiga kiritilgan. Mahalliy ma’lum 29 APK xeshi chiqarish
+ro‘yxatiga yozilgan; kirish hisobida mos kelgan uch qator 2017 train faylidan chiqarilgan.
+9-jadval. O‘qitish korpusining mahalliy hisoblari
+Ko‘rsatkich Qiymat
+O‘qitishga qabul qilingan qatorlar 915 288
+Noyob, zid bo‘lmagan belgi vektorlari 517 089
+Zid yorliqli vektorlar chiqarilgan 2 805
+Model belgilari 621
+Validatsiya: 2024 48 427 = 794 zararli + 47 633 bezarar
+T est: 2025 44 663 = 23 zararli + 44 640 bezarar
+Yangi vektorli 2025 kichik guruhi 34 691 = 14 zararli + 34 677 bezarar
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 16 / 48
+Muhim  cheklov:  upstream  belgi  lug‘ati  va  dispersiya  bo‘yicha  tanlash  barcha  yillardan,  shu
+jumladan 2025-yildan foydalanilgan holda tayyorlangan. Shuning uchun test yili model fittingiga
+kiritilmagan bo‘lsa ham, belgi fazosi orqali kelajak axboroti sizib o‘tishi ehtimoli bor. Oilalar va
+ilova avlodlari yillar o‘rtasida takrorlanishi mumkin. Ushbu tajriba qat’iy toza temporal yoki ilgari
+ko‘rilmagan oilalar kafolati emas.
+3-rasm. LAMDAning loyiha bo‘yicha vaqt ajratishi. Asl fayl nomlaridagi train/test belgisi qayta ajratishdan ustun
+emas; belgi lug‘ati barcha yillardan kelgan.
+10.3. Model parametrlari va tanlash qoidasi
+10-jadval. LightGBM parametrlari
+Parametr Qiymat
+objective binary
+metric binary_logloss
+learning_rate 0.05
+num_leaves 31
+min_data_in_leaf 80
+lambda_l2 5.0
+feature_fraction 0.9
+num_threads 4
+seed 20261020
+deterministic True
+force_col_wise True
+fit_iterations 1194
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 17 / 48
+Parametr Qiymat
+threshold 0.506
+model_version lamda-semantic-2023-v1
+Validatsiyada  recallni  maksimal  qilish,  noto‘g‘ri  musbat  ulushini  0,5%  dan  oshirmaslik,
+spetsifiklikning Wilson 95% pastki chegarasini kamida 99% saqlash va thresholdni 0,5 dan pastga
+tushirmaslik mezonlari ishlatilgan. T anlangan chegara 0,506. Bu tanlov validatsiya to‘plamiga
+moslangan bo‘lib, yangi yil yoki real mijoz trafikida ayni xato ulushini kafolatlamaydi.
+Model  vazni  SHA-256:  45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56
+cc18c88c.  Paketlangan  API–ruxsat  xaritasi  SHA-256:  105942eb28f987a11bb370122ac68895
+fcaa8baf42c08340ca1eb74cd81463e2.  Mos  belgi  ajratgich  ikkita  haqiqiy  APKda  621/621
+belgining tengligi bilan tekshirilgan. Bu foydali parity tekshiruvi, ammo barcha Android versiyalari
+va barcha APKlar uchun ekvivalentlik isboti emas.
+10.4. Temporal va muqobil baholashlar
+11-jadval. Faqat o‘rganilgan modelning xususiyat vektorlari bo‘yicha natijasi
+Guruh TP / zararli Recall FP / bezarar FPR
+2024 validatsiya 458/794 57.68% 178/47633 0.374%
+2025 test 1/23 4.35% 120/44640 0.269%
+2025 yangi vektor0/14 0.00% 109/34677 0.314%
+2025-yil  testida  23  ta  zararli  yozuvdan  bittasi  aniqlangani  umumiy  aniqlik  foizining  sinf
+nomutanosibligi bilan chalg‘itishi mumkinligini ko‘rsatadi. Bezarar yozuvlar juda ko‘p bo‘lganligi
+sabab oddiy accuracy yuqori ko‘rinishi mumkin, holbuki zararli sinf bo‘yicha recall 4,35% bo‘lib
+qoladi. Yangi vektorli zararli guruhda natija 0/14; ilgari ko‘rilmagan oila kichik guruhida 1/16. Shu
+sababli bu model yagona detektor vazifasini bajarmaydi.
+Alohida  grouped-semantic  tajribada  38  067/60  746  zararli  vektor  aniqlangan  va  611/95  731
+bezarar vektor musbat bo‘lgan. Full-feature tajribada bu qiymatlar 32 049/52 450 va 451/95 340.
+Bu muqobil ajratishlar, boshqa maxrajlar va boshqa nomzodlardir; ular amaldagi model bilan
+yangi ansambl sifatida ishga tushirilmagan. Ko‘proq musbat chiqaradigan yumshoq threshold
+noto‘g‘ri ogohlantirishlar sabab rad etilgan; salbiy tajriba JSONi ilovada saqlanadi.
+10.5. Qo‘llanish chegarasi
+Model fayli buzilgan, DEX chaqiruvlari olinmagan yoki tanilgan belgilar yetarli bo‘lmagan holatda
+qat’iy  salbiy  hukm  berilmaydi.  Qisman  tekshiruv  alohida  holat  sifatida  qoladi;  manfiy  model
+chiqishi musbat AV yoki katalog dalilini bekor qilmaydi. Shifrlash, native-only kod, refleksiya,
+keyin yuklanadigan payload va taqsimot o‘zgarishi bu model uchun asosiy cheklovlardir.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 18 / 48
+11. LLMning amaldagi roli va dalilni
+sharhlash
+Amaldagi  generativ  model  —  mahalliy  Ollama  orqali  ishlaydigan  qwen3:4b.  Uning  vazifasi
+dalillarni  qisqa  tushuntirish,  ehtimoliy  zararli  va  qonuniy  izohlarni  ajratish  hamda  keyingi
+tekshiruvni ko‘rsatishdir. U barcha APK kodini cheksiz kontekstda ko‘rmaydi, yangi buyruqlarni
+bajarishga ruxsat olmaydi va raqamli xavf ballining egasi emas. [14][18]
+Statik ajratgich ustuvor Dalvik metod parchalarini manba DEX, metod imzosi, offset va chiqarib
+qoldirilgan instruksiyalar soni bilan saqlaydi. LLMga cheklangan metodlar, URL bog‘lanishlari va
+mavjud  bo‘lsa  runtime  voqealari  beriladi.  T anlashdagi  maqsad  ilovaning  o‘z  kodi  bilan  SDK
+shovqinini farqlash, lekin SDKga o‘xshash nomli paketni tekshirishdan ozod qilmaslikdir. Xom
+payload baytlari o‘rniga xesh, tur va tekshirilgan tavsif ishlatiladi.
+12-jadval. AI gipotezasi shakli
+Maydon Talab
+lead_id / dalil IDlari Faqat server bergan ruxsat etilgan manbalar
+reasoning Dalilga tayangan qisqa ehtimoliy izoh
+benign_alternative Qonuniy ishlatilishning ehtimoliy izohi
+verification Gipotezani tekshirish uchun aniq keyingi qadam
+Cheklov Statik reference bajarilish yoki haqiqiy ma’lumot uzatish
+isboti emas
+Shifrlangan  kodning  bajarilishi  yoki  kechiktirilgan  sezgir  ish  kabi  ayrim  kategoriyalar  uchun
+tegishli API guruhlari bir metodda bo‘lishi talab qilinadi. Ruxsat yoki URLning o‘zi kod dalilini
+almashtirmaydi. Sxema, manba IDsi va minimal dalil tipi tekshiriladi; erkin matnning har bir
+semantik da’vosi formal isbotlanmaydi. Model noto‘g‘ri sababiy bog‘lanish yoki ortiqcha xulosa
+chiqarishi mumkin.
+AI izohi bo‘lmasa, rad etilsa yoki timeout bo‘lsa, tahlil o‘rniga ijobiy xulosa yozilmaydi. Oddiy API
+mavjudligiga asoslangan gipoteza informatsion bo‘lib qoladi; ayrim hal qilinmagan yuklash yoki
+ma’lumot–tarmoq kombinatsiyasi mutaxassis ko‘rigini talab qilishi mumkin. Bu farq LLMni “bosh
+hakam” qilishdan ko‘ra uning xatosi zararini cheklashga xizmat qiladi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 19 / 48
+12. Qwen3-4B LoRA tajribasi: to‘liq
+metodologiya
+12.1. Nima o‘qitilgan va nimada o‘qitilgan?
+Bazaviy checkpoint Qwen/Qwen3-4B, reviziya 1cfa9a7208912126459214e8b04321603b3df60c.
+Apache-2.0  model  kartasi  va  manba  havolasi  bibliografiyada  keltirilgan.  T ajriba  LAMDAning
+millionlab vektorlarini LLMga o‘qitmagan: u alohida, mahalliy tuzilgan 38 ta cheklangan dalilni
+sharhlash  misolidan  foydalanadi.  Bazaviy  modelning  dastlabki  pretraining  korpusi  bu  loyiha
+tomonidan qayta tuzilmagan; mavjud lokal yozuvlar uning to‘liq fayl ro‘yxatini bermaydi. [14]
+13-jadval. LLM pilot ma’lumotlar kartasi
+Ko‘rsatkich Qiymat
+Jami misol 38
+Train / validation / test 22 / 4 / 12
+Haqiqiy APK dalil parchasi 17 — bu noyob APK soni emas
+Sintetik misol 21
+Annotatsiya Codex tuzgan; mustaqil ekspert gold label’i emas
+Vazifa Cheklangan dalilni sharhlash; APK klassifikatsiyasi emas
+Full-context baholash T estdagi ayni ikki APK; qo‘shimcha mustaqil namuna
+emas
+Dataset SHA-256 09c25d3693e6362cea4fed0f47dd055956b3b2da
+736c2dbe2f5469367d36a952
+Train guruhiga Dendroid, xHelper va Fossify Calculator parchalari; validatsiyaga fake_bankers;
+testga xbot, benews va SECUSO QR Scanner parchalari kiritilgan. Har bir guruh sintetik misollar
+bilan  to‘ldirilgan.  Aniq  APK,  oila  va  aynan  bir  xil  dalil  splitlar  orasida  ajratilgan  bo‘lsa  ham,
+umumiy  Android  APIlari  va  tushunchalar  takrorlanadi.  APKlar  oldin  ishlab  chiqish  jarayonida
+ko‘rilgan; bu tegilmagan mustaqil benchmark emas. Asl JSONL fayllari lokal loyiha fayllaridir, ular
+uchun ommaviy nashr havolasi mavjud deb da’vo qilinmaydi.
+12.2. O‘qitish arxitekturasi va parametrlari
+CPUda FP32 hisoblash bilan 36 transformer blokining oxirgi ikki blokidagi q, k, v, o, gate, up va
+down proyeksiyalariga rank 8, alpha 16 LoRA qo‘llangan. Bazaviy vaznlar muzlatilgan; 917 504
+parametr o‘qitilgan. Muzlatilgan dastlabki 34 blokning oraliq chiqishi keshlangan. Keshlangan va
+oddiy hisoblashning yo‘qotish hamda gradient tengligi tekshirilgan; real 4B tekshiruvda qayd
+etilgan maksimal farq 0 bo‘lgan. [15][16]
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 20 / 48
+14-jadval. LoRA o‘qitish konfiguratsiyasi
+Parametr Qiymat
+Bazaviy parametrlar 4 023 385 600
+O‘qitiladigan parametrlar 917 504
+Bloklar / rank / alpha Oxirgi 2 / 8 / 16
+Epoch / optimizer qadami 3 / 66
+Optimizer / peak learning rate AdamW / 0.00008
+Jadval / seed Warmup + cosine / 20261020
+Kontekst chegarasi / CPU thread 2304 / 6
+T anlangan checkpoint 3-epoch, validatsiya mean-example loss bo‘yicha
+O‘qitish va bog‘liq hisoblash 1516.09 s; yuklash, eksport va generatsiya alohida
+T orch / Transformers / PEFT 2.8.0+cpu / 4.56.2 / 0.17.1
+Accelerate / Safetensors 1.10.1 / 0.6.2
+Loss  faqat  assistant  yakuniy  javobi  tokenlari  va  EOS  uchun  hisoblangan;  kirish  matni  shu
+maqsadga  kiritilmagan.  Uzun  kontekstni  yashirin  kesib  tashlashga  yo‘l  qo‘yilmagan.  O‘qitish
+checkpointi test generatsiyasi asosida tanlanmagan. Kichik ma’lumotda pastroq loss ko‘pincha
+berilgan yozish shakliga yaxshiroq moslashishni bildiradi, zararli dastur topish qobiliyatini emas.
+12.3. Eksport va serving nazorati
+Adapterda 28 LoRA tensori o‘zgargan. Birlashtirilgan dense modelda 34 va 35-bloklardagi 14
+tensor o‘zgargan, 384 tensor o‘zgarishsiz qolgan. Safetensorsdan GGUFga eksportda Q4_K_M
+tanlangan,  o‘qitilgan  bloklar  FP16,  bir  o‘lchamli  norm  tensorlari  FP32  saqlangan.  Bazaviy
+taqqoslash modeli ham ayni aniqlik siyosati bilan eksport qilingan. Konvertor reviziyasi 1ba568c5
+ad5c6c718984bd2bf4e7c71485b706f9. [17]
+Chat shablonidagi farqlar alohida tekshirilgan: Ollama va Hugging Face thinking bloklari hamda
+yangi  qatorlar  moslashtirilgan  aliaslar  uchun  40  promptda  bayt  darajasida  tenglik  tekshiruvi
+bajarilgan. Bu nazorat natija yaxshilanmaganini shablon farqi bilan tushuntirib qo‘ymaslik uchun
+kerak. JSON grammatikasiga mos javob yoki haqiqiy manba IDsi javobdagi semantik talqinning
+to‘g‘riligini o‘z-o‘zidan isbotlamaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 21 / 48
+13. LoRA natijalari va rad etilgan joriy
+etish
+15-jadval. Bazaviy va moslashtirilgan LLM taqqoslanishi
+Ko‘rsatkich Bazaviy LoRA Talqin
+Validatsiya mean-example
+NLL
+2.9435 1.4482 Maqsad matniga
+yaqinlashgan
+T est mean-example NLL2.4771 1.1363 Aniqlash accuracy’si emas
+Parcha kategoriyasi mosligi10/12 10/12 Yaxshilanish yo‘q
+Original serving, full-
+context
+1/2 1/2 Yaxshilanish yo‘q
+Moslashtirilgan serving,
+full-context
+1/2 0/2 Kichik testda
+yomonlashgan
+Ishlab turgan modelga
+o‘tkazish
+qwen3:4b saqlangan Rad etilgan Model vaznlari
+almashtirilmagan
+4-rasm. LoRAda loss kamayishi va kategoriyalash natijasi. Turli o‘lchovlar alohida o‘qlarda berilgan; loss aniqlash
+foizi emas.
+Model bezarar AndroidX MultiDex va accessibility yordamchi kodida ortiqcha shubhali izohlar
+berishda davom etgan. Moslashtirilgan full-context xbot javobida SMS dalili o‘tkazib yuborilgan;
+alohida metodlar orasida isbotlanmagan oqim xulosalari kuzatilgan. FP32 grammatikasiz qisqa
+sinovda  ham  bezarar  misol  bo‘yicha  ortiqcha  izoh  kuzatilgani  muammoni  faqat  kvantlashga
+yuklashga asos bermaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 22 / 48
+Ish oqimiga moslik tekshiruvida Dendroid bo‘yicha karantin, runtimega bog‘lanish va manba IDlari
+saqlangan. Ammo bu namuna train guruhida bo‘lgan va matnda kechikish sababiga oid asossiz
+talqin  qolgan;  ushbu  sinov  mustaqil  detection  bahosi  emas.  Keyingi  serving  siyosati  uchta
+metodlararo  targetni  chiqarib  tashlashni  ko‘zlagan,  biroq  v1  tajribasidan  keyin  yangi  vazn
+o‘qitilishi bajarilgan deb hisoblanmaydi.
+Xulosa: haqiqiy fine-tuning bajarilgan, lekin foyda isbotlanmagani uchun asosiy tizimga
+qo‘yilmagan.  AegisREning  amaldagi  LLMi  malware  bazasida  muvaffaqiyatli  maxsus
+o‘qitilgan model sifatida reklama qilinmasligi kerak.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 23 / 48
+14. Eksperiment dizayni va metrikalar
+Oxirgi qayta sinov to‘plami 145 APKdan iborat: 110 zararli yorliqli va 35 bezarar yorliqli namuna.
+Korpus bir necha oldingi guruhdan yig‘ilgan; xatolar tahlil qilinganidan keyin ularning barchasi
+ishlab chiqish regressiya ma’lumotiga aylangan. Bir paytlar holdout deb yozilgan manifest nomi
+shu namunaning hozir ham mustaqil test ekanini anglatmaydi. MalEval, tarixiy Android malware
+repozitoriysi va rasmiy ochiq kodli ilova relizlari kelib chiqish manbalaridir.
+Malware  batchida  chuqur  FlowDroid/Ghidra  ishlari  o‘chirilgan,  chunki  tekshiruvning  maqsadi
+mavjud statik ball saqlanishini tekshirish bo‘lgan. Bezarar batchda chuqur tekshiruv yoqilgan.
+Demak,  bu  ikki  batchdan  barcha  imkoniyatlari  bir  xil  yoqilgan  end-to-end  confusion  matrix
+chiqarish  metodologik  jihatdan  to‘g‘ri  emas.  Runtime  va  AI  bu  110  namunalik  recall
+denominatoriga kirmaydi.
+Recall = TP / (TP + FN)
+FPR = FP / (FP + TN)
+Spetsifiklik = TN / (TN + FP)
+Qamrov = yakunlangan tekshiruvlar soni / jami namunalar
+Ushbu regression hisobotida o‘tkazib yuborish va abstention recall maxrajidan chiqarilmaydi.
+Bu yerda TP — zararli yorliqli va balli kamida 70 bo‘lgan namuna; FP — bezarar yorliqli, ammo
+balli kamida 70 bo‘lgan namuna. Qamrovi yetarli bo‘lmagan salbiy natijalar alohida abstention
+sifatida saqlanadi. “Yuqori xavfli ogohlantirish yo‘q” va “to‘liq tekshirilib bezarar deb tasdiqlandi”
+o‘rtasidagi  farq  yo‘qotilmaydi.  Barcha  yorliqlar  mustaqil  ekspertlar  tomonidan  qayta
+tasdiqlanmagan.
+14.1. Ishonch oralig‘i
+Binar ulushlar uchun Wilsonning 95% intervali ishlatilgan. p = x/n, z = 1,96 bo‘lsa, markaz (p +
+z²/2n)/(1 + z²/n), yarim kenglik z·√(p(1−p)/n + z²/4n²)/(1 + z²/n) shaklida hisoblanadi. Interval
+kichik korpusdagi tasodifiy noaniqlikni bildiradi; namuna tanlashdagi og‘ish, qayta sozlash yoki
+noto‘g‘ri yorliqni tuzatmaydi.
+0/35 yuqori xavfli noto‘g‘ri musbat kuzatilgani xatolik ehtimoli nol ekanini isbotlamaydi. Wilson
+ikki tomonlama 95% intervalining yuqori chegarasi taxminan 9,9% bo‘ladi. Bundan tashqari, ko‘p
+APK  noaniq  holatda  qolgan.  Shuning  uchun  0  FP  natijasi  butun  tizimni  100%  ishonchli  deb
+atashga asos emas.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 24 / 48
+15. Oxirgi regressiya natijalari
+16-jadval. 2026-10-23 statik ball regressiyasi
+Baholash Natija Ulush 95% Wilson
+Birlashtirilgan malware
+aniqlash
+92/110 83.64% 75.61–89.39%
+AV/YARA/katalog
+hissalarisiz
+87/110 79.09% 70.57–85.64%
+Birlashtirilgan ball bo‘yicha
+o‘tmagan
+18/110 16.36% Miss yoki abstention
+Signatura hissalarisiz
+o‘tmagan
+23/110 20.91% Miss yoki abstention
+Bezarar yuqori xavfli
+ogohlantirish
+0/35 0% kuzatilgan Nol populyatsion xato
+isbotlanmagan
+5-rasm. Ilgari ishlatilgan 110 zararli APKda aniqlash. Ko‘k — thresholdga yetgan, kulrang — yetmagan. Bu mustaqil
+mahsulot accuracy’si emas.
+Avvalgi musbat namunalardan birortasi yangi statik ball bo‘yicha yo‘qotilmagan. Model vaznlari
+va 70 ballik chegara o‘zgartirilmagan; namuna xeshi, paket nomi, malware oilasi yoki domeniga
+mos  yangi  maxsus  allowlist/signatura  kiritilmagan.  Ushbu  natija  umumiy  parser  va  graf
+tuzatishlari mavjud signallarni saqlaganini bildiradi.
+17-jadval. Birlashtirilgan ball 70 ga yetmagan namunalar
+Oila / yorliq SHA-256 boshi Ball Holat
+Mapin 12b1bb4f6fcaab88 0 Qamrov cheklangan
+Haken 30bf493c79824a25 0 Qamrov cheklangan
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 25 / 48
+Oila / yorliq SHA-256 boshi Ball Holat
+FraudBot 3f7b367488e761f8 0 Qamrov cheklangan
+Inazigram 464474b7bd50c61b 0 Qamrov cheklangan
+Click 58ce4abd526bb056 0 Qamrov cheklangan
+MobOk 59d64fbff1e5a9ac 0 Qamrov cheklangan
+HiddenAd 8c5826441a7000f9 0 Qamrov cheklangan
+PlainGnome 39cb17cb03a794e6 0 Qamrov cheklangan
+FakeApp 9501ca777fcfcf72 0 Qamrov yetarli
+MobOk 7f5c5a5f57650a44 0 Qamrov cheklangan
+Inazigram 6ca48ef560e3ee8d 0 Qamrov cheklangan
+Bahamut c0de04050bdf26e8 0 Qamrov yetarli
+Click 59ec51a43992698a 0 Qamrov cheklangan
+GhostClicker 11ba0e1e57355297 0 Qamrov cheklangan
+FraudBot 7a4813f68936a37f 0 Qamrov cheklangan
+Inazigram 72295413a7d8ea14 0 Qamrov cheklangan
+Haken a470490940511356 0 Qamrov cheklangan
+Ghimob 80c29c908818ebee 0 Qamrov yetarli
+Jadvaldagi qisqa xesh faqat o‘qish qulayligi uchun; barcha to‘liq SHA-256, ball, manba havolasi,
+vaqt va coverage_warnings qiymati apk_145_natija_va_manbalar.csv faylida berilgan. Ushbu 18
+holat sabablarini tahlil qilish foydali, biroq ularni keyingi “mustaqil test”ga qayta kiritib, yutuqni
+umumlashtirish mumkin emas.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 26 / 48
+16. Bezarar nazoratlar: sabab va
+tuzatishlar
+Avvalgi  35  nazoratdan  oltitasida  asosiy  statik  tekshiruv  qamrovi  yetarli,  29  tasida  cheklov
+bo‘lgan. Muammolar faqat model xatosi bilan bog‘liq emas edi: manifest resurslarini yechish, ko‘p
+initializerli APKda registr budjeti, maqsadga yetmaydigan refleksiya yo‘llari, FlowDroid XML talqini
+va yuklash hajmi chegarasi ham natijaga ta’sir qilgan.
+18-jadval. Qamrovni solishtirishdagi uch xil ko‘rsatkich
+O‘lchov Yetarli qamrov Cheklov To‘g‘ri talqin
+Oldingi asosiy statik 6/35 29/35 Oldingi baseline
+Yangi statik, faqat deep
+gaplar olib tashlangan
+proyeksiya
+25/35 10/35 Eski usul bilan taqqoslash
+uchun hisoblangan
+Yangi, deep tekshiruv bilan9/35 26/35 Oxirgi benign batchining
+haqiqiy statik qamrovi
+6-rasm. 25/35 — taqqoslanadigan proyeksiya; 9/35 — deep tekshiruvli haqiqiy statik batch qamrovi. Hech biri
+o‘rnatishga xavfsizlik ruxsati emas.
+Barcha  35  APK  qabul  qilingan;  108,6  MiB  T ermux  endi  128  MiB  chegaraga  sig‘adi.  Barcha
+nazoratlarda 70 ballik yuqori xavf chegarasi oshmagan. F-Droid namunasi 35 ball bilan ko‘rik
+toifasida qolgan, qolganlari 0 ball olgan. Bu funksional xavf belgisi bilan yuqori xavfli zararli
+aniqlashni ajratish kerakligini ko‘rsatadi.
+Yetarli statik qamrov ulushi mahsulotning yakuniy assurance holatidan farq qiladi: unda runtime
+va instrumentatsiya ham tekshiriladi. 9/35 raqami 9 ta ilova xavfsiz deb sertifikatlangan degani
+emas. Deep modelda mos root topilmasligi, katta APK, native kutubxona budjeti va kutubxona
+xulosalarining yetishmasligi hali ham ko‘rikni talab qilishi mumkin.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 27 / 48
+17. Amaliy holatlar va vaqt o‘lchovlari
+17.1. Termux: katta haqiqiy bezarar APK
+T ermux namunasi 113 880 067 bayt, SHA-256 e6265a57eb5ca363808488e3b01955958bed93bc
+0c8a0d281849b363b11027ec.  Brauzerdagi  yangi  yuklash  harakatidan  boshlab  tasdiq  3,568
+soniyada,  sakkiz  statik  bosqich  147,908  soniyada,  yakuniy  ish  oqimi  702,608  soniyada,  PDF
+yuklab olish 703,908 soniyada tugagan. Bu taxminan 11 daqiqa 44 soniya bo‘lib, umumiy CPU
+yuklamasi ostidagi bitta o‘lchovdir.
+Birinchi runtime ishida Android boot yakunlanganidan keyin umumiy xotira yozishga hali tayyor
+bo‘lmagani aniqlandi. Chegaralangan readiness tekshiruvi qo‘shilgach, faqat runtime–AI–hisobot
+qayta ishga tushirilgan: 499,029 soniya. Bu vaqt original yuklash va statik tahlilni o‘z ichiga
+olmaydi; uni to‘liq tekshiruv vaqti deb ko‘rsatish noto‘g‘ri. Qayta urinishda uch ssenariyning reset
+tekshiruvi muvaffaqiyatli, runtime qamrov ogohlantirishi nol va kuzatuv 243 soniya bo‘lgan.
+Yangilangan 15 sahifalik PDF ayni namuna xeshi va yangi runtimega bog‘langan AI izohini o‘z
+ichiga olgan. Ball 0 bo‘lsa ham, APK kattaligi, native kutubxonalar, strings/indikator budjeti, AV va
+learned/deep  cheklovlari  sabab  umumiy  qaror  inconclusive  bo‘lib  qolgan.  Tuzatilgan  storage
+xatosi yangi assurancega qo‘shilmagan, ammo eski runtime tarixi hisobotda saqlangan.
+17.2. Simplocker: dinamik fayl o‘zgarishi
+Haqiqiy Simplocker namunasi bilan baseline, sintetik HTTP va instrumentatsiya ssenariylarida
+uchta sun’iy sinov fayli yo‘qolishi va uchta .enc fayli yaratilishi qayd etilgan. Har bir bosqichning
+boshlang‘ich holati tekshirilgan. Kuzatuv 194 soniya, runtime boshlanishidan AI va PDFgacha
+400,428 soniya, AI qismi 177,06 soniya bo‘lgan. Bu vaqt oldingi statik tahlilni o‘z ichiga olmaydi.
+Oila haqidagi tashqi ilmiy-texnik tavsif alohida manbada berilgan. [41]
+Ushbu holat cheklangan muhitda ransomwarega mos fayl ta’sirini ko‘rsatadi. Bitta namuna va uch
+ssenariy barcha ransomware oilalari aniqlanishini yoki shifrlangan fayllarni tiklash qobiliyatini
+isbotlamaydi. Sun’iy fayllar shaxsiy foydalanuvchi ma’lumotlari o‘rniga qo‘llangan.
+17.3. Zazdi: muvaffaqiyatsiz aniqlash va keyingi tuzatish
+Win7Launcher 1.1 namunasi SHA-256 4593635ba742e49a64293338a383f482f0f1925871157b5c
+4b1222e79909e838 bilan avval 0 ball olgan. Dalil ajratishda URLlar bo‘lsa ham, AI kontekstida
+aloqasiz  SDK  metodlari  ustun  bo‘lgan;  instrumentatsiya  timeouti  kuzatilgan.  Keyingi  umumiy
+chaqiruv va callback bog‘lanishlari tuzatilgach, ayni APK mustaqil statik korrelyatsiyadan 75 ball
+olgan. Bu rivojlantirish regressiyasi, yangi mustaqil aniqlash natijasi emas. T ashqi Zazdi tavsifi
+SonicWall tadqiqotiga bog‘langan. [40]
+Yakuniy qayta kuzatuvda sakkizta plaintext bufer qayd etilgan, hech biri DEX deb identifikatsiya
+qilinmagan.  Instrumentatsiya  90  soniya  davom  etgan,  lekin  startupdan  oldingi  qism,  UI  va
+capture  budjeti  bo‘yicha  cheklovlar  qolgan.  Statik  collection-to-HTTP  yo‘llarini  topish  real
+exfiltratsiya yoki jonli C2 boshqaruvini isbotlamaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 28 / 48
+17.4. FakeApp va native kod holatlari
+FakeApp  9501  holatida  FlowDroid  oltita  modellashtirilgan  yo‘l,  jumladan  notification/Firebase
+bog‘lanishlarini  ko‘rsatgan;  ball  0  bo‘lib  qolgan,  AI  esa  ko‘rikni  tavsiya  qilgan.  Haken  uchun
+to‘rtta,  MobOk  uchun  bitta  JNI  kirish  dalili  olingan.  Bu  topilmalar  deep  qatlamining  izohga
+foydasini ko‘rsatadi, ammo joriy ball tizimida avtomatik zararli hukmga aylantirilmaydi.
+17.5. Tezlik jadvali va o‘lchash shartlari
+19-jadval. Kuzatilgan vaqtlar
+Ish Vaqt Boshlanish / chegara
+35 benign statik batch medianasi29.934 s / APK Deep yoqilgan; min–max 16.7–448.0
+s
+35 benign batch wall time 1435.084 s Batchning umumiy o‘tgan vaqti
+110 malware statik medianasi34.919 s / APK Deep o‘chirilgan; min–max 12.4–
+135.8 s
+110 malware batch wall time 2208.868 s Batchning umumiy o‘tgan vaqti
+T ermux to‘liq birinchi ish oqimi703.908 s Brauzer yuklashdan PDFgacha;
+runtime storage muammosi bo‘lgan
+T ermux tuzatilgan qayta urinish499.029 s Faqat runtime + AI + hisobot
+Simplocker hybrid 400.428 s Faqat runtime + AI + hisobot
+Bu raqamlar bir xil sharoitdagi tezlik poygasi emas. Batchlar, VM va CPU LLM bir-biriga yuklama
+bergan; bir APKning bosqichlari yoki turli APKlar parallel bajarilishi mumkin. Shu sabab wall time
+medianani namuna soniga ko‘paytirishga teng bo‘lishi shart emas. GPU bilan o‘lchangan nazoratli
+taqqoslash yo‘q; GPU o‘rnatilsa aniq necha marta tezlashishi haqida bu hujjat da’vo qilmaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 29 / 48
+18. Dasturiy vositalar, versiyalar va
+litsenziyalar
+Versiyalar  “eng  yangi”  mahsulot  tavsiyasi  sifatida  emas,  mahalliy  lock-fayllar  va  tajriba
+manifestlarida qayd etilgan holat sifatida beriladi. Veb xizmat muhiti va LLM training muhiti
+alohida. Barcha transitive Python/npm bog‘liqliklari dasturiy_bogliqliklar.csv fayliga chiqarilgan;
+bu lock-fayl inventari bo‘lib, huquqiy audit yoki formal SBOM sertifikati emas.
+20-jadval. Asosiy platforma vositalari
+Vosita Qayd etilgan versiya Vazifa
+fastapi 0.143.2 HTTP API
+sqlalchemy 2.1.4 Ma’lumotlar qatlami
+celery 5.6.3 Vazifa navbati
+androguard 4.1.4 APK/DEX/AXML
+quark-engine 26.10.1 Xatti-harakat dalili
+apkid 3.1.0 Yashirish va packer belgilari
+frida 17.24.3 Dinamik kuzatuv
+lightgbm 4.7.0 Semantik klassifikator
+yara-x 1.21.0 Qoida tekshiruvi
+weasyprint 70.0 PDF yaratish
+FlowDroid 2.15.1 T aint modeli
+Ghidra 12.1.4 Native kod tahlili
+Ollama 0.40.5 (LLM tajriba yozuvi) Mahalliy inferensiya
+Android API28 / API36 x86_64 Dinamik muhit
+Next.js / React 16.4.2 / 19.3.1 Veb interfeys
+T ypeScript / T ailwind 6.0.3 / 4.3.3 Tip tekshiruvi / dizayn
+Python / Node.js 3.12 / 24 (Docker bazalari) API / veb runtime
+PostgreSQL / Redis 18 / 8 (Compose teglari) Ma’lumotlar bazasi / navbat
+T emurin / uv 25 / 0.13.1 (Docker) Java vositalari / Python muhitini
+yig‘ish
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 30 / 48
+Hujjat  tayyorlash  paytidagi  host  inventari:  x86_64,  Intel  Core  7  240H  va  operatsion  tizim
+ko‘rsatgan 16 mantiqiy CPU. ClamAV buyruq qatori 1.4.6 versiyasini qaytargan. Bu joriy inventar;
+o‘zgarib turadigan AV baza reviziyasi barcha eski tajribalarga orqaga tatbiq qilinmaydi. Docker
+Android observer yig‘ish bosqichi Node 22, veb runtime esa Node 24 bazasidan foydalanadi.
+Backenddagi qo‘shimcha vositalar: Uvicorn, Pydantic Settings, Alembic, psycopg, Argon2, HTTPX,
+python-magic, Jinja2, psutil, pyzipper, tldextract va Scapy. Frontend T anStack Query, Lucide va
+Zoddan foydalanadi. Sinovlar pytest, mypy, Ruff, Playwright, T ypeScript va Node test runner bilan
+tekshirilgan. Hisobot yaratish WeasyPrintning HTML/CSS renderiga tayangan. [38]
+21-jadval. Litsenziya va kelib chiqish bo‘yicha qaydlar
+Komponent Mahalliy NOTICE / upstream
+qaydi
+Tarqatishda e’tibor
+AegisRE kodi MIT LICENSE va NOTICE saqlanadi
+Androguard / Ghidra / Qwen3 Apache-2.0 Har bir komponentning alohida
+notice shartlari
+LightGBM / LAMDA kartasi MIT Dataset kartasi va APK huquqlari bir
+xil emas
+Quark-Engine GPL-3.0 Bog‘lash va tarqatish shakli bo‘yicha
+shartlar tekshiriladi
+FlowDroid LGPL-2.1 JAR ichidagi boshqa bog‘liqliklar ham
+tekshiriladi
+T arixiy Yara-Rules GPL-2.0 Qoida fayllaridagi asl izoh saqlanadi
+APKiD GPL-3.0 / upstream tijoriy shartlariAynan olingan reliz shartlari
+tekshiriladi
+Frida wxWindows Library Licence 3.1 qaydiBridge va transitive qismlar alohida
+Android SDK / emulator Android upstream komponent
+shartlari
+T asvir va vositalarning asl
+litsenziyalari
+MalEval Dataset kartasida other Asl foydalanish va qayta tarqatish
+siyosati
+Cantarell font resursi SIL OFL 1.1, mahalliy NOTICE Joriy UI va hujjat shriftlari alohida
+tekshiriladi
+Bu  hujjatdagi  chizma  va  grafiklar  loyiha  ma’lumotlari  asosida  kod  orqali  yaratilgan.  T ashqi
+maqolalardan  rasm  ko‘chirilmagan.  Hujjatning  PDF  shriftlari  DejaVu  oilasidan;  shriftlar
+joylashtirish muhiti orqali olinadi. Litsenziya jadvali komponentlar manbasini ko‘rsatadi, butun
+mahsulotning tarqatilishi barcha huquqiy talablarga muvofiqligini tasdiqlamaydi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 31 / 48
+19. API, joylashtirish va operatsion
+nazorat
+22-jadval. Asosiy API interfeyslari
+Metod va yo‘l Vazifa
+POST /api/v1/samples/upload Xom APK baytlari, X-Filename; format/hajm tekshiruvi
+POST /api/v1/samples/{id}/analyses Android tahlilini yaratish
+GET /api/v1/samples/{id}/briefing Progress, ball, qaror, AI va hisobot holati
+GET /api/v1/samples/{id}/evidence Saqlangan dalillar
+POST /api/v1/samples/{id}/sandbox/submit Rozilik bilan izolyatsiyalangan ish
+GET /api/v1/sandbox/tasks/{id} Runtime ishining holati
+POST /api/v1/samples/{id}/intelligence/refreshHash-only reputatsiya yangilash
+POST /api/v1/reports Versiyali hisobot yaratish
+GET /api/v1/reports/{id}/download format=pdf, html yoki json
+GET /api/v1/system/capabilities Haqiqiy komponent tayyorligi
+Himoyalangan  yo‘llar  autentifikatsiyalangan  sessiya  va  workspace  doirasiga  bog‘langan;
+mutatsiyalar X-CSRF-T oken talab qiladi. Parollar Argon2id bilan saqlanadi, sessiyalar muddati va
+HttpOnly atributi mavjud. Hujjatda login ma’lumotlari, API kalitlari, broker tokenlari va shaxsiy
+sessiyalar berilmaydi. Bular qayta takrorlash uchun ochiq artefakt emas.
+Oxirgi validatsiyada native API/UI 8000/3000 va Compose API/UI 8001/3001 portlarida tayyorlik
+tekshiruvidan o‘tgan. Bu lokal kesimdagi fakt bo‘lib, tashqi domen mavjudligi yoki internetdan
+xavfsiz foydalanish sertifikati emas. Production joylashtirishda TLS, secure-cookie sozlamalari,
+tarmoq kirish chegaralari, zaxira nusxa va yangilash siyosati muhitga mos belgilanadi.
+Karantindagi  fayllarni  foydalanuvchi  ish  muhitida  ishga  tushirmaslik,  runtime  brokerning
+cheklangan API sini saqlash va natijalarni read-only dalil sifatida ko‘rish operatsion modelning bir
+qismidir. LLM ishiga katta model yuklash static workerning resursini siqishi mumkin; navbat, vaqt
+va xotira budjetlari shu sabab alohida kuzatiladi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 32 / 48
+20. Qayta takrorlash va dalil yaxlitligi
+Loyihada har bir tajriba uchun kod va kirish ma’lumotlari xeshi, sozlama, vaqt, yorliq va qamrov
+yozuvlari  saqlanadi.  Hujjatdagi  raqamlarni  qayta  hisoblash  uchun  APKni  qayta  bajarish  shart
+emas: ilovadagi JSON va CSV yetarli. Asl tahlilni qayta bajarish uchun esa ayni xeshli APKlar,
+vositalar, qoida bazalari va mos muhit kerak; bularning barchasi hujjat ZIPiga qo‘shilmagan.
+20.1. Hujjatni qayta yaratish
+python docs/academic-uz/build_document.py
+# Chiqish: docs/academic-uz/AegisRE_Akademik_Hujjat_UZ_2026-10-23.*
+Generator mahalliy docs, rules va training dalillaridan o‘qiydi. PDF uchun WeasyPrint, Word uchun
+python-docx, grafiklar uchun Matplotlib va HTMLni tahlil qilish uchun BeautifulSoup ishlatiladi.
+Generator  detektorni  qayta  o‘qitmaydi,  APKni  bajarmaydi  va  production  sozlamasini
+o‘zgartirmaydi. Qayta yaratishda mahalliy dalil fayllari yangilansa, yangi hujjat kesimi va xeshlari
+ham yangilanadi.
+20.2. LightGBM tajribasini qayta bajarish
+.venv/bin/python -m scripts.fetch_android_training_data
+.venv/bin/python -m scripts.train_android_model \
+  --dataset var/ml-research \
+  --output var/tools/android-model-reproduction \
+  --split-policy temporal --feature-profile semantic
+Bu  buyruq  nomzod  natijasini  yaratadi;  production  vaznlarini  avtomatik  almashtirish  tavsiya
+etilmaydi. Muhim qayta takrorlash cheklovi: trainer chiqariladigan APK xeshlarini joriy holdout
+manifestlari va karantindan ham yig‘adi. Shuning uchun keyinroq o‘zgargan karantin bilan ishga
+tushirish dastlabki 29 xeshli ro‘yxatni aynan takrorlamasligi mumkin. Aniq replikatsiya uchun
+ilovadagi temporal evaluation excluded_apk_hashes va kirish reviziyasi bir xil bo‘lishi kerak.
+20.3. LLM tajribasini qayta bajarish
+.venv-train/bin/python -m scripts.fetch_android_llm_base
+.venv-train/bin/python -m scripts.train_android_llm \
+  --dataset training/android_reverse/pilot.jsonl \
+  --output var/llm-training/reproduction-v1 \
+  --epochs 3 --layers 2 --rank 8 --lr 0.00008 \
+  --threads 6 --max-length 2304 --seed 20261020
+Alohida  training  muhitida  qayd  etilgan  T orch/Transformers/PEFT  versiyalari  o‘rnatilgan  bo‘lishi
+kerak. Har safar yangi chiqish katalogi tanlanadi. JSONL bilan o‘qitishni takrorlash va asl APKdan
+ayni kontekstni qayta ajratish ikki xil ishdir; ikkinchisi eski lokal validation dalillarini ham talab
+qiladi. Bazaviy vaznlar, katta Parquet fayllari va malware APKlar hujjat paketiga joylashtirilmagan,
+ularning manba havolalari va xeshlari berilgan.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 33 / 48
+20.4. Oxirgi tekshirish dalili
+23-jadval. 2026-10-23 release validatsiyasi
+Tekshiruv Saqlangan natija
+Backend testlari 289 o‘tgan
+Frontend testlari 6 o‘tgan
+Python lint / typing O‘tgan
+Frontend lint / types / production build O‘tgan
+Benchmark davomida statik kod xeshlari O‘zgarmagan
+Post-benchmark o‘zgarish Runtime shared-storage readiness tuzatishi
+Deploy tekshiruvi Backend va guest kod xeshlari mos
+T ermux PDF 15 sahifa, xesh va yangi runtime/AI bog‘lanishi
+tekshirilgan
+Unit  testlar  parser,  avtorizatsiya,  qamrov,  schema,  ball  va  regressiya  qoidalarini  tekshiradi.
+T estlarning o‘tishi malware aniqlash recalliga teng emas. Ushbu hujjat tayyorlashda 289+6 test
+qaytadan ishga tushirilmagan; oxirgi release yozuvi manba sifatida keltirilgan. Hujjatning o‘zi
+uchun esa fayl soni, ma’lumot yaxlitligi, metrikalar va PDF/Word tuzilmasi alohida tekshiriladi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 34 / 48
+21. Ishonchlilikka tahdidlar va ochiq
+muammolar
+24-jadval. Natijani umumlashtirish cheklovlari
+Muammo Natijaga ta’sir Keyingi tekshiruv
+Korpus qayta ishlatilgan Sozlash va baholash orasida og‘ishT egilmagan, oldindan muzlatilgan
+yangi test
+T arixiy malware ustun Joriy tahdid tarqalishi ifodalanmaganVaqt va oilaga ajratilgan yangi
+korpus
+Bezarar nazorat atigi 35 FPR oralig‘i keng; funksional xilma-
+xillik kam
+Ko‘p funksiyali real ilovalar va
+ekspert tekshiruvi
+LAMDA belgi lug‘ati barcha yillardanT emporal sizib o‘tish xavfi Lug‘atni faqat train yillarida tuzish
+AVga tayangan yorliqlar Mustaqil xulqiy ground truth yo‘qKo‘p manba va ekspert
+adjudikatsiyasi
+X86_64, tarmoqsiz runtime ARM, live-C2 va uzoq delay qamrovi
+yo‘q
+Alohida xavfsiz, nazoratli test dizayni
+LLM parchali kontekst Muhim yo‘l yo‘qolishi yoki asossiz
+bog‘lanish
+Dalil retrievalini va semantik
+validatorni baholash
+CPU umumiy yuklamasi Vaqtlar beqaror Yakka va parallel p50/p95 tajribalari
+Deep timeout / root yo‘qligi Ko‘p abstention Manba/sink modeli va budjetni asosli
+yaxshilash
+Hech  bir  qatlamning  salbiy  natijasi  barcha  zararli  yo‘llar  yo‘qligini  isbotlamaydi.  Shifrlangan
+payload uchun kalit yoki server javobi bo‘lmasa, asl kod ochilmasligi mumkin. Kechiktirilgan,
+geografiyaga bog‘liq, autentifikatsiya talab qiladigan yoki maxsus qurilmada uyg‘onadigan xatti-
+harakatni qisqa izolyatsiyalangan ishga tushirish bilan to‘liq ko‘rish mumkin emas. Bu cheklovlar
+yo‘q deb yozish tahlilni kuchaytirmaydi; ularni dalil bilan ajratish qarorni ishonchliroq qiladi.
+Noto‘g‘ri musbatlarni kamaytirish uchun namuna yoki paketga allowlist qo‘shish oson, ammo
+bunday yo‘l zararli kodni qonuniy nom ostida yashirishga ochiq bo‘ladi. Loyihadagi tuzatishlar
+umumiy parser va graf mantiqiga qaratilgan. Shu bilan birga mavjud benchmarkga qayta-qayta
+qarashning o‘zi ham metodologik moslashish xavfini tug‘diradi; yangi mustaqil korpus zarur.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 35 / 48
+22. Keyingi tadqiqotlar rejasi
+Quyidagi ishlar bajarilgan natija emas, keyingi bosqich takliflaridir. Birinchi ustuvorlik — yangi,
+mustaqil belgilangan, vaqt va oila bo‘yicha ajratilgan korpus. Model va threshold test ochilishidan
+oldin muzlatiladi; barcha vaqt tugashi, parser xatosi va abstention denominatorlarda saqlanadi.
+Zararli recall, FPR, qamrov va p95 vaqt birgalikda e’lon qilinadi.
+Ikkinchi yo‘nalish — evidence retrieval sifatini baholash: LLMga qaysi metod yoki runtime voqeasi
+yetmaganini o‘lchash, so‘ng haqiqiy argument darajasidagi oqim dalili bilan matnli gipotezani
+ajratish. Kichik Codex targetlarini ko‘paytirishning o‘zi ekspert ground truth o‘rnini bosa olmaydi.
+Yangi fine-tuning faqat teng sharoitdagi bazaviy modeldan ustunligi ko‘rsatilgach ko‘rib chiqiladi.
+Uchinchi  yo‘nalish  —  tezlikni  nazoratli  optimallashtirish:  o‘zgarmagan  dalilni  xesh  asosida
+keshlash, AI va statik ishlar uchun alohida navbat, keraksiz qayta AI generatsiyasini kamaytirish,
+GPU  va  CPUni  bir  xil  prompt/datasetda  solishtirish.  Oldin  muvaffaqiyatsiz  bo‘lgan  emulator
+snapshot yo‘li faqat barqaror reset tekshiruvidan keyin qayta baholanadi.
+T o‘rtinchi yo‘nalish — ishonchlilikni kalibrlash. Saralash ballini haqiqiy ehtimolga aylantirish uchun
+alohida kalibrlash to‘plami, real tarqalishga yaqin sinf nisbati va reliability diagram kerak. Bunday
+ish bajarilmaguncha interfeysdagi 0–100 soni xavf ehtimoli foizi deb ko‘rsatilmasligi lozim.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 36 / 48
+23. Xulosa
+AegisRE Android APK uchun ko‘p qatlamli dalil yig‘ish va tahlil platformasi sifatida ishlaydi. Statik
+tahlil, chegaralangan dinamik kuzatuv, signatura va semantik model, avtomatik LLM izohi hamda
+versiyali  hisobot  bir  ish  oqimiga  birlashtirilgan.  So‘nggi  regressiya  avvalgi  musbat  natijalarni
+saqlagan va bezarar nazoratlarda ayrim qamrov muammolarini kamaytirgan.
+Dalillar 110 ta ilgari ishlatilgan zararli APKda 92 ta birlashtirilgan va 87 ta signatura hissalarisiz
+aniqlashni ko‘rsatadi. Bezarar 35 nazoratda yuqori xavfli ogohlantirish yo‘q, ammo deep bilan 26
+ta qamrov cheklovi mavjud. Alohida temporal learned-model natijasi va rad etilgan LoRA pilot
+tajribasi tizimga ehtiyotkor ilmiy baho berishni talab qiladi. Hozirgi ma’lumotlar 90–98% umumiy
+ishonchlilik yoki chetlab o‘tib bo‘lmaslikni tasdiqlamaydi.
+Loyihaning amaliy qiymati tekshiriladigan dalillarni birlashtirish, yo‘q qamrovni yashirmaslik va
+mutaxassis ko‘rigini tezlashtirishdadir. Keyingi ilmiy yutuq tanish benchmarkni 100%ga chiqarish
+bilan  emas,  yangi  mustaqil  korpusda  xatolar,  qamrov  va  vaqtni  birgalikda  kamaytirish  bilan
+o‘lchanadi.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 37 / 48
+A ilova. Ma’lumotlar va model manbalari
+reyestri
+Havolalar  asl  manbalarga  olib  boradi.  Mahalliy  fayl  nomi  ommaviy  URL  bilan  almashtirib
+to‘qilmagan. Asosiy dataset reviziyalari quyida, har bir yuklama xeshi esa elektron ilovalarda
+saqlangan. Zararli APK baytlari hujjat paketiga kiritilmagan.
+25-jadval. Asosiy ma’lumotlar reyestri
+Resurs Reviziya / hajm Vazifa
+LAMDA ad9614bdd5556767f97ced2f
+ce797c2f06408ebf
+25 fayl; ML train/validation/test
+MalEval a5bd8d81116d2936a3edcd7e
+ae5b26403aabdbd4
+APK regressiya korpusi
+MalEval kodi c906fa1e83d89c5f2473f9ef4f933203
+82cae3df
+Kelib chiqish metama’lumoti
+T arixiy Android malware repo3097faef00fb38afaf4bb90e
+25167907047ec607
+Ilgari olingan APK / LLM dalillari
+LLM pilot JSONL 38 yozuv; 22/4/12 Mahalliy yozilgan targetlar
+LLM full-context 2 yozuv, ayni test APKlari Kontekst hajmi tekshiruvi
+Qwen3-4B 1cfa9a7208912126459214e8
+b04321603b3df60c
+Bazaviy vaznlar
+API-ruxsat mapping 002d3583ba3f1dcfb68cd7f9
+5fb40508de03a4a2a404958c
+061dadea2d9f92eb
+LAMDA/PScout kelib chiqishi
+Baseline/2013/2013_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+208528e70c2c71c3765c4749d0293cd2816ca316dce60ef6eef42899d5aca323.
+Baseline/2013/2013_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+0b83f9a317fa1388406f21837de422cb587cd5ab0ec401dec63f78888b847989.
+Baseline/2014/2014_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+b5967aa77a1d25e9a3671fa38e266cdddd34e5436755cbaf48463ede5b4bb5bc.
+Baseline/2014/2014_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+1f65b6053a174eb34a050c26162b294822d3b30e1cf83deae594f26d0b9d9a6f.
+Baseline/2016/2016_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+daca37c4c706d60497b2cb25bf4cec0d35a5c73dabdfbe747d6f2bf36aa3fc3f.
+Baseline/2016/2016_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+8f0871a41515e1cbb45cc7cc10d6d489629efe80fc6499c8187c0c148a6155cd.
+Baseline/2017/2017_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+56a35dccadc8b51eacba89b279ada9be3e7620477d159da4068c0db3efeafa38.
+Baseline/2017/2017_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+435e5bd1be3be3f36b332d3eb89ecfc5250c6c618f1fb1085f2f0842242b3c4c.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 38 / 48
+Baseline/2018/2018_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+70618444fa642388cdbb7a0747e5b871100c73ec3289a9e78329aa2041a9bcb2.
+Baseline/2018/2018_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+ad01e1224ef3a459a29309c8ad5eceaabd6a7af8b262df0a438f9aeeae1671dd.
+Baseline/2019/2019_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+400a46fe12a3d8110ab4a1073545f023ba148495bfe9c64220fe3dceee71653c.
+Baseline/2019/2019_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+d7ceb62a6730f02652982549a2ed4eac8160351a19b628fba1302fe97ed7d5eb.
+Baseline/2020/2020_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+6d9fe6fe5232c281b08aa34d25d23eb44fbf2a14597ba6eb7d28376db8aaae7b.
+Baseline/2020/2020_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+19d5a25c2304d8af929167724f8785632fe8fe7249266a099603146ca11a7b80.
+Baseline/2021/2021_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+10b2bf2a96be746a80a22d59a7a95c9e4112079d29c92c67ce3c62f556458a7a.
+Baseline/2021/2021_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+b1642ef38f7669951403367bf56c745c535a9250aba4bb25a2502e123c1c30c1.
+Baseline/2022/2022_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+4f74131f710c0dff2daf622183df0ef72b5be12ee01418897b3e4a4729313691.
+Baseline/2022/2022_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+f41b5c4f051dd5dced9adc322b221ac4fab5fa16202b07c168a80ca3d3a1662b.
+Baseline/2023/2023_test.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+58f4f6356d1f88fcaeb5fa04c67a1260b4cbe736c18961dc3e51b6cd121598c2.
+Baseline/2023/2023_train.parquet —  loyiha  guruhi:  train.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+b1dfb0962484943537d1a02445f69454408c6e8a82910e9ef17f418f6dfc6af0.
+Baseline/2024/2024_test.parquet — loyiha guruhi: validation. Aniq reviziyadagi faylni ochish. SHA-256:
+e360ff7a9a0b3f1f8c61b17c0aa5de25ce7cd3411e5bb3e2016fdf724c18f2b9.
+Baseline/2024/2024_train.parquet — loyiha guruhi: validation. Aniq reviziyadagi faylni ochish. SHA-256:
+8cdae48a4765c9af4aae760e92f0d14dc4c2fa89a4164297a110ad0f450f78ff.
+Baseline/2025/2025_test.parquet —  loyiha  guruhi:  test.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+702e8131a328dee30c7c1ef4373cefafc39ccc0ba8c5282257836876c783a3c6.
+Baseline/2025/2025_train.parquet —  loyiha  guruhi:  test.  Aniq  reviziyadagi  faylni  ochish.  SHA-256:
+cf65587318bd2820081fba89f4d1f648a33b44519dbbb88b392ba448ff498846.
+Baseline/feature_mapping.csv —  loyiha  guruhi:  feature_mapping.  Aniq  reviziyadagi  faylni  ochish.
+SHA-256: 2b981d25e0b10f28cbd1918b9bead99af674e3bd13fbb08aeb7afb65f4250435.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 39 / 48
+B ilova. LLM pilot misollari va aniq
+artefaktlar
+26-jadval. LLM real va sintetik misollarining taqsimoti
+Split Kelib chiqish guruhi Misollar
+test SECUSO-privacy-friendly-qr-scanner2
+test benews 1
+test scenario:test-injected-family 1
+test scenario:test-native-buffer-loader1
+test scenario:test-non-dex-buffer 1
+test scenario:test-observer-gap 1
+test scenario:test-time-and-crypto-
+unlinked
+1
+test scenario:test-url-event 1
+test xbot 3
+train FossifyOrg-Calculator 2
+train dendroid 4
+train scenario:animation-only 1
+train scenario:attempted-command1
+train scenario:captured-dex 1
+train scenario:crypto-only 1
+train scenario:debugger-branch 1
+train scenario:decrypt-and-load 1
+train scenario:decrypt-and-reflect 1
+train scenario:injected-verdict 1
+train scenario:pause-and-send 1
+train scenario:query-and-network-same1
+train scenario:reflection-only 1
+train scenario:unknown-plugin 1
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 40 / 48
+Split Kelib chiqish guruhi Misollar
+train scenario:url-constructor 1
+train xHelper 3
+validation fake_bankers 2
+validation scenario:validation-delay-loader1
+validation scenario:validation-permission-
+wrapper
+1
+Pilot JSONL va full_context_eval.jsonlning ayni nusxalari ilovalar/llm_dataset katalogida berilgan;
+ular dalil parchalari va target matnlaridir, bajariluvchi APKlar emas. Misol darajasidagi ID, manba
+turi, APK xeshi, kontekst xeshi va mavjud manba havolalari llm_38_misol_provenance.csv faylida
+joylashgan. Agar asl JSONL faqat lokal report manbasini ko‘rsatgan bo‘lsa, bu chegaralangan
+provenance sifatida saqlanadi.
+27-jadval. LLM artefakt xeshlari
+Artefakt SHA-256
+pilot.jsonl 09c25d3693e6362cea4fed0f47dd055956b3b2da
+736c2dbe2f5469367d36a952
+full_context_eval.jsonl 040b28bb5ff05d8897c97f3171e82e56be7bbb8a
+ba41e12282ba9ff721c51f72
+LoRA adapter 536f4c13a25912bb9775ad11144be139152d3fa0
+03ea2aa7462815f375cd904b
+aegis-android-base:pilot-v1 a7c566c151bbb9faf8a40bc1c9d2d48bb2b2f10f0283af6a
+61b5afb33d3d2b24
+aegis-android-review:pilot-v1 9f3ed6f037ca73b3e278d79e7726a9c7b3bf5173
+4b550d438f677040eac1ac9d
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 41 / 48
+C ilova. Vositalarning mahkamlangan
+yuklamalari
+SDK manifestida upstream SHA-1 berilgan; u SHA-256 deb qayta nomlanmagan. Boshqa quyidagi
+artefaktlar  SHA-256  bilan  qayd  etilgan.  T o‘liq  URLlar  vosita_yuklamalari_pinned.jsonda  ham
+mavjud.
+var/tools/flowdroid/manifest.json
+soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar;  SHA-256:  51dadead47a173c494c2fa48
+55b1e8bd3b54e702a2c4b5ed58e60153009ae218
+var/tools/ghidra/manifest.json
+ghidra_12.1.4_PUBLIC_20260921.zip;  SHA-256:  ddac49f903da9d5bac833e5cc79395098b9c33cf
+d3279be5f31bd00387d2d4db
+var/tools/android-sdk/provenance.json
+platform-tools  —  yuklama;  SHA-1:  477254aa5f903c15cf51001717bdf347fb6b53e0;  9054187
+bayt.
+emulator — yuklama; SHA-1: cd7362ea55dfb86a418958138dc396e74165dd01; 349654171 bayt.
+system-images;android-28;default;x86_64  —  yuklama;  SHA-1:  d47a85c8f4e9fd57df97814a
+d8884eeb0f3a0ef0; 564792723 bayt.
+system-images;android-36;default;x86_64  —  yuklama;  SHA-1:  829c076e8ff448a336097ae2
+5a355b495ba36e2c; 844217077 bayt.
+var/tools/android-sdk/instrumentation/provenance.json
+Frida  17.24.3  —  server  arxivi;  arxiv  SHA-256:  44aead87103ab9738771e5eff659640fb6bf566f
+e83b8629444c1be99f87ce68; binary SHA-256: 1c32715d6c00fb16a80cc5578625c0c194dbed12
+dd9d9623018e74c7764733c4
+var/tools/quark-rules/provenance.json
+Commit  80c902f420cf0b7d70ef9e41a9095e445171d01e;  arxiv  SHA-256  d446efbcb1638c7e
+4e742cb47661fcd2f13d4e6d1596e9e9747840fde46a0550; 280 qoida. [21]
+rules/yara/community/manifest.json
+T arixiy Android YARA fayllarining manbasi va har bir xeshi elektron manifestda berilgan. [30]
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 42 / 48
+D ilova. Dalil–da’vo mosligi va elektron
+paket
+28-jadval. Asosiy da’volarning lokal dalillari
+Da’vo Mahalliy manba
+92/110, 87/110; 35 benign docs/android-benign-evaluation.json
+289+6 test; deploy; T ermux docs/android-benign-release-validation.json
+Statik va runtime kod kesimi docs/android-benign-release-freeze.json
+621 belgi, threshold, vazn xeshi rules/android-model/manifest.json
+LAMDA qatorlari va temporal natija docs/android-model-temporal-evaluation.json
+25 training fayl xeshi docs/android-model-training-inputs.json
+LoRA parametrlari va rad etilgan promotion docs/android-llm-finetuning-evaluation.json
+Hybrid / Simplocker kuzatuvi docs/android-hybrid-validation.json
+Zazdi tuzatish va oraliq muvaffaqiyatsizliklar docs/android-detection-fix-validation.json
+Ball formulasi services/analysis/extract.py
+Qaror va noaniqlik services/analysis/assurance.py
+AI dalil siyosati services/ai/reverse.py
+29-jadval. Elektron ilovalar
+Fayl Mazmun
+apk_145_natija_va_manbalar.csv 145 APK: to‘liq xesh, ball, vaqt, manba va qamrov
+apk_manba_boglanishlari.json APK xeshi → asl manifestlar va mavjud URLlar
+lamda_25_fayl_havola_sha256.csv Aniq training/validation/test yuklama manzillari
+model_621_belgi.csv Model kirish belgilarining to‘liq tartibi
+qwen3_bazaviy_vaznlar.csv 3 ta bazaviy checkpoint shard havolasi, hajmi va
+SHA-256
+llm_38_misol_provenance.csv LLM misollarining split va kelib chiqishi
+llm_dataset/ Aynan foydalanilgan kichik JSONL to‘plamlari
+dasturiy_bogliqliklar.csv Python/npm lock va training versiyalari
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 43 / 48
+Fayl Mazmun
+vosita_yuklamalari_pinned.json SDK, Frida, FlowDroid, Ghidra, qoidalar
+mahalliy_dalillar_sha256.csv T ayanch loyiha fayllarining hujjat kesimidagi xeshlari
+bibliografiya.csv / bibliografiya.bib Manbalar va iqtibos metama’lumotlari
+havolalar_tekshiruvi.json Bibliografik URLlarning HTTP tekshiruvi; ochilmaganlari
+ham qayd etiladi
+dalillar/ Asl eksperiment JSON nusxalari
+paket_sha256.json T ayyor paket fayllarining nazorat xeshlari
+CSVlar  UTF-8  BOM  bilan  saqlanadi.  JSONdagi  original  inglizcha  kalit  va  diagnostikalar  ilmiy
+dalilning aynanligini saqlash uchun tarjima qilinmagan; asosiy akademik bayon o‘zbek tilida.
+Ushbu  hujjat  repozitoriydagi  avvalgi  kesimlarning  barcha  tavsiflarini  joriy  holatga
+tenglashtirmaydi. Nomzod, tajriba, rad etilgan va amaldagi qismlar alohida belgilangan.
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 44 / 48
+E ilova. Atamalar lug‘ati
+30-jadval. Asosiy atamalar
+Atama Ushbu hujjatdagi ma’nosi
+APK Android ilovasining paket fayli
+DEX / Dalvik Android baytkod formati / tegishli instruksiyalar
+C2 Buyruq va boshqaruv infratuzilmasi; oddiy URL bilan teng
+emas
+Statik tahlil Ilovani ishga tushirmasdan tuzilma va kodni tekshirish
+Dinamik tahlil Cheklangan muhitda ishga tushirib kuzatish
+T aint / ma’lumot oqimi Manbadan qabul qiluvchiga modeldagi ma’lumot
+bog‘lanishi
+JNI / native Java va mahalliy mashina kodi orasidagi chegara
+Obfuskatsiya Kod yoki ma’noni tushunishni qiyinlashtirish
+Recall Zararli yorliqli namunalar ichida aniqlangan ulush
+FPR Bezarar yorliqli namunalar ichida noto‘g‘ri musbat ulush
+Abstention Dalil yetarli emasligi sabab qat’iy salbiy xulosa bermaslik
+Coverage / qamrov Rejalangan tekshiruvning bajarilgan qismi va cheklovlari
+Holdout Sozlashda ishlatilmagan ajratilgan baholash guruhi
+Regression Oldin ko‘rilgan namunalarda buzilish yo‘qligini tekshirish
+Concept drift Vaqt bilan belgi va yorliq munosabatining o‘zgarishi
+LoRA Bazaviy vaznga past rangli o‘qitiladigan qo‘shimcha
+NLL / loss Maqsad tokenlarini model bashoratlash yo‘qotishi
+Provenance Dalilning manbasi, versiyasi va kelib chiqish zanjiri
+SHA-256 Fayl baytlarini identifikatsiya qiluvchi kriptografik xesh
+Cold boot Oldingi runtime holatini davom ettirmasdan yangi
+yuklash
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 45 / 48
+Foydalanilgan adabiyotlar va rasmiy
+manbalar
+Quyidagi  manbalar  metodologiya  yoki  aniq  komponentga  bog‘langan.  Murojaat  sanasi:
+2026-10-23.  Ilova  CSVlaridagi  per-fayl  va  per-APK  havolalari  ushbu  asosiy  bibliografiyani
+to‘ldiradi. Havolaning ochilishi undagi barcha faktlar yoki APK yorlig‘i mustaqil tasdiqlanganini
+anglatmaydi.
+[1] IQSeC-Lab. LAMDA: ma’lumotlar to‘plami va kartasi (2025). O‘qitish ma’lumotlari.  https://
+huggingface.co/datasets/IQSeC-Lab/LAMDA
+[2] Md Ahsanul Haque va boshq.. LAMDA: A Longitudinal Android Malware Benchmark for
+Concept Drift Analysis (2025). Ilmiy maqola. https://arxiv.org/abs/2505.18551
+[3] IQSeC-Lab. LAMDA DREBIN belgi ajratgichi — mahkamlangan reviziya. Belgi spetsifikatsiyasi.
+https://github.com/IQSeC-Lab/LAMDA/tree/7728bfafcd5539a286b5f8c47b6f1e3b2d1f4249/code/
+dataset_preparation/drebin-feature-extractor
+[4] Daniel Arp va boshq.. Drebin: Effective and Explainable Detection of Android Malware in
+Your Pocket (2014). Ilmiy asos; original DREBIN korpusi bevosita olinmagan.  https://www.ndss-
+symposium.org/ndss2014/ndss-2014-programme/drebin-effective-and-explainable-detection-
+android-malware-your-pocket/
+[5] Kathy Wain Yee Au, Yi Fan Zhou, Zhen Huang, David Lie. PScout: Analyzing the Android
+Permission  Specification  (2012).  API-ruxsat  xaritasining  ilmiy  kelib  chiqishi.  https://
+security.csl.toronto.edu/blog/wp-publications/auccs2012/
+[6] Guolin Ke va boshq.. LightGBM: A Highly Efficient Gradient Boosting Decision Tree (2017).
+Ilmiy  maqola.  https://proceedings.neurips.cc/paper_files/paper/2017/hash/
+6449f44a102fde848669bdd9eb6b76fa-Abstract.html
+[7]  LightGBM  rasmiy  hujjatlari.  Vosita  /  rasmiy  hujjat.  https://lightgbm.readthedocs.io/en/
+stable/
+[8]  Xinzxr. MalEval  —  ma’lumotlar  to‘plami.  APK  baholash  korpusi.  https://huggingface.co/
+datasets/Xinzxr/MalEval
+[9] MalEval mualliflari. MalEval:  Fine-Grained  Malware  Behavior  Auditing  (2026).  Baholash
+metodologiyasi / rasmiy kod. https://github.com/ZhengXR930/MalEval
+[10] Android malware research corpus — mahkamlangan reviziya. T arixiy APK va LLM dalil
+parchalari manbasi.  https://github.com/ashishb/android-malware/tree/3097faef00fb38afaf4bb90e
+25167907047ec607
+[11]  F-Droid  ilovalar  katalogi.  Bezarar  nazoratlarning  bir  qismi.  https://f-droid.org/en/
+packages/
+[12] Fossify ochiq kodli ilovalari. Bezarar nazoratlar. https://github.com/FossifyOrg
+[13] SECUSO Privacy Friendly QR Scanner. Bezarar nazorat va LLM test parchasi.  https://
+github.com/SecUSo/privacy-friendly-qr-scanner
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 46 / 48
+[14]  Qwen. Qwen3-4B:  bazaviy  modelning  mahkamlangan  reviziyasi.  LLM  bazaviy  vaznlari.
+https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c
+[15] Edward J. Hu va boshq.. LoRA: Low-Rank Adaptation of Large Language Models (2021).
+Ilmiy maqola. https://arxiv.org/abs/2106.09685
+[16]  Hugging  Face  PEFT:  LoRA.  Vosita  /  rasmiy  hujjat.  https://huggingface.co/docs/peft/
+package_reference/lora
+[17] llama.cpp — GGUF konvertori, mahkamlangan reviziya. Vosita / rasmiy hujjat. https://
+github.com/ggml-org/llama.cpp/blob/1ba568c5ad5c6c718984bd2bf4e7c71485b706f9/
+convert_lora_to_gguf.py
+[18] Ollama v0.40.5 — model yaratish implementatsiyasi. Vosita / rasmiy hujjat.  https://
+github.com/ollama/ollama/blob/v0.40.5/server/create.go
+[19] Androguard rasmiy repozitoriysi. Vosita / rasmiy hujjat. https://github.com/androguard/
+androguard
+[20]  Quark-Engine  rasmiy  hujjatlari.  Vosita  /  rasmiy  hujjat.  https://quark-
+engine.readthedocs.io/en/latest/
+[21] Quark qoidalari — mahkamlangan reviziya. Vosita / rasmiy hujjat. https://github.com/
+quark-engine/quark-rules/tree/80c902f420cf0b7d70ef9e41a9095e445171d01e
+[22]  FlowDroid:  statik  ma’lumot  oqimini  tahlil  qilish.  Vosita  /  rasmiy  hujjat.  https://
+github.com/secure-software-engineering/FlowDroid
+[23]  Ghidra  teskari  muhandislik  platformasi.  Vosita  /  rasmiy  hujjat.  https://github.com/
+NationalSecurityAgency/ghidra
+[24]  APKiD:  packer,  protector  va  obfuscator  identifikatsiyasi.  Vosita  /  rasmiy  hujjat.
+https://github.com/rednaga/APKiD
+[25] Frida: Android dinamik instrumentatsiyasi. Vosita / rasmiy hujjat. https://frida.re/docs/
+android/
+[26] Android Emulator buyruq qatori. Vosita / rasmiy hujjat.  https://developer.android.com/
+studio/run/emulator-commandline
+[27] Android Emulator holat nusxalari. Vosita / rasmiy hujjat. https://developer.android.com/
+studio/run/emulator-snapshots
+[28] ClamAV rasmiy hujjatlari. Vosita / rasmiy hujjat. https://docs.clamav.net/
+[29] YARA-X rasmiy hujjatlari. Vosita / rasmiy hujjat. https://virustotal.github.io/yara-x/
+[30]  Yara-Rules  tarixiy  Android  qoidalari  —  reviziya.  Vosita  /  rasmiy  hujjat.  https://
+github.com/Yara-Rules/rules/tree/0f93570194a80d2f2032869055808b0ddcdfb360/deprecated/
+Android
+[31]  VirusTotal:  fayl  haqidagi  ma’lumot  API.  Vosita  /  rasmiy  hujjat.  https://
+docs.virustotal.com/reference/file-info
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 47 / 48
+[32] MalwareBazaar API va metama’lumotlar. Vosita / rasmiy hujjat. https://bazaar.abuse.ch/
+api/
+[33] CIRCL hashlookup. Vosita / rasmiy hujjat. https://circl.lu/services/hashlookup/
+[34] FastAPI. Vosita / rasmiy hujjat. https://fastapi.tiangolo.com/
+[35] Next.js. Vosita / rasmiy hujjat. https://nextjs.org/docs
+[36] Celery. Vosita / rasmiy hujjat. https://docs.celeryq.dev/en/stable/
+[37] PostgreSQL. Vosita / rasmiy hujjat. https://www.postgresql.org/docs/
+[38] WeasyPrint. Vosita / rasmiy hujjat. https://doc.courtbouillon.org/weasyprint/stable/
+[39]  Docker  konteyner  xavfsizligi.  Vosita  /  rasmiy  hujjat.  https://docs.docker.com/engine/
+security/
+[40]  SonicWall. Zazdi  botnetining  FCM  orqali  aloqasi  —  original  tadqiqot  (2019).  Amaliy
+holatning tashqi tavsifi. https://www.sonicwall.com/it-it/blog/the-android-zazdi-botnet-uses-fcm-to-
+communicate-with-its-infected-bots
+[41] ESET. Simplocker: new variants — original tadqiqot (2014). MalEval namunasi uchun tashqi
+oila tavsifi. https://www.welivesecurity.com/2014/06/25/simplocker-new-variants/
+[42] Feargus Pendlebury va boshq.. TESSERACT: Eliminating Experimental Bias in Malware
+Classification across Space and Time (2019). Baholash dizayni uchun qo‘shimcha ilmiy asos;
+dastur  komponenti  emas.  https://www.usenix.org/conference/usenixsecurity19/presentation/
+pendlebury
+AegisRE • Android tahlili Akademik hujjat | 23.10.2026
+Dalil • metodologiya • natija 48 / 48

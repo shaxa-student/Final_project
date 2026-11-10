@@ -1,0 +1,18 @@
+[
+  {
+    "stack": "native",
+    "available": true,
+    "version": "lamda-semantic-2023-v1",
+    "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+    "training_end_year": 2023,
+    "product_accuracy_validated": false
+  },
+  {
+    "stack": "compose",
+    "available": true,
+    "version": "lamda-semantic-2023-v1",
+    "model_sha256": "45efaf7e0a6732420e8ccdc48eaad2326ab31ef0aca1afb86206aa56cc18c88c",
+    "training_end_year": 2023,
+    "product_accuracy_validated": false
+  }
+]

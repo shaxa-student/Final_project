@@ -1,0 +1,316 @@
+{
+  "static_benchmark": {
+    "baseline": "android-maleval-baseline.json",
+    "regression": "android-maleval-regression.json",
+    "fresh": "android-maleval-fresh.json",
+    "static_detector_unchanged_during_final_runs": true,
+    "no_90_to_98_percent_claim": true
+  },
+  "backend_tests_passed": 192,
+  "changed_analysis_and_ai_modules_typecheck": "passed",
+  "ui": [
+    {
+      "port": 3000,
+      "browser_errors": [],
+      "widths": [
+        1440,
+        1024,
+        768,
+        390,
+        320
+      ],
+      "overflow": false,
+      "keyboard_tabs": true,
+      "mobile_logout": true,
+      "upload_rejection": true,
+      "pdf_download": true,
+      "reduced_motion": true
+    },
+    {
+      "port": 3001,
+      "browser_errors": [],
+      "widths": [
+        1440,
+        1024,
+        768,
+        390,
+        320
+      ],
+      "overflow": false,
+      "keyboard_tabs": true,
+      "mobile_logout": true,
+      "upload_rejection": true,
+      "pdf_download": true,
+      "reduced_motion": true
+    }
+  ],
+  "workflow": {
+    "started_at": "2026-10-21T06:41:47.658526+00:00",
+    "upload_ack_seconds": 0.221,
+    "timing_origin": "Client upload action",
+    "sample_id": "f4836f1a-9b0b-4ee3-92d7-a6390226868a",
+    "analysis_id": "d57676ee-37be-4157-a701-6c7815af4518",
+    "sha256": "8407fed605805f0e7ef9628767d0aff1014e7231549b09f3c0d0cb723f07c48a",
+    "size_bytes": 13346338,
+    "deduplicated": true,
+    "poll_interval_seconds": 2,
+    "events": [
+      {
+        "elapsed_seconds": 0.259,
+        "phase": "Identifying file",
+        "percent": 0,
+        "analysis": "running",
+        "stages": {
+          "antivirus": "queued",
+          "android": "queued",
+          "strings": "queued",
+          "indicators": "queued",
+          "yara": "queued",
+          "heuristics": "queued",
+          "score": "queued",
+          "metadata": "running"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 2.295,
+        "phase": "Checking for malware",
+        "percent": 10,
+        "analysis": "running",
+        "stages": {
+          "android": "queued",
+          "strings": "queued",
+          "indicators": "queued",
+          "yara": "queued",
+          "heuristics": "queued",
+          "score": "queued",
+          "antivirus": "running",
+          "metadata": "completed"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 36.878,
+        "phase": "Inspecting Android code",
+        "percent": 20,
+        "analysis": "running",
+        "stages": {
+          "strings": "queued",
+          "indicators": "queued",
+          "yara": "queued",
+          "heuristics": "queued",
+          "score": "queued",
+          "android": "running",
+          "metadata": "completed",
+          "antivirus": "completed"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 67.409,
+        "phase": "Checking suspicious patterns",
+        "percent": 60,
+        "analysis": "running",
+        "stages": {
+          "score": "queued",
+          "heuristics": "running",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed"
+        },
+        "dynamic": {},
+        "ai_status": "waiting_for_analysis",
+        "ai_id": null,
+        "report": {},
+        "risk_score": null
+      },
+      {
+        "elapsed_seconds": 71.49,
+        "phase": "Android VM analysis",
+        "percent": 85,
+        "analysis": "completed",
+        "stages": {
+          "heuristics": "completed",
+          "score": "completed",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed"
+        },
+        "dynamic": {
+          "id": "845ec76a-33fd-52d0-97ea-ec077c81a987",
+          "status": "running"
+        },
+        "ai_status": "not_generated",
+        "ai_id": null,
+        "report": {},
+        "risk_score": 75
+      },
+      {
+        "elapsed_seconds": 281.09,
+        "phase": "Complete",
+        "percent": 100,
+        "analysis": "completed",
+        "stages": {
+          "heuristics": "completed",
+          "score": "completed",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed"
+        },
+        "dynamic": {
+          "id": "845ec76a-33fd-52d0-97ea-ec077c81a987",
+          "status": "completed"
+        },
+        "ai_status": "not_generated",
+        "ai_id": null,
+        "report": {},
+        "risk_score": 75
+      },
+      {
+        "elapsed_seconds": 283.175,
+        "phase": "AI analysis",
+        "percent": 90,
+        "analysis": "completed",
+        "stages": {
+          "heuristics": "completed",
+          "score": "completed",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed"
+        },
+        "dynamic": {
+          "id": "845ec76a-33fd-52d0-97ea-ec077c81a987",
+          "status": "completed"
+        },
+        "ai_status": "running",
+        "ai_id": "22330d7d-707e-579c-b658-138b0acc7588",
+        "report": {},
+        "risk_score": 75
+      },
+      {
+        "elapsed_seconds": 498.383,
+        "phase": "Preparing report",
+        "percent": 95,
+        "analysis": "completed",
+        "stages": {
+          "heuristics": "completed",
+          "score": "completed",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed"
+        },
+        "dynamic": {
+          "id": "845ec76a-33fd-52d0-97ea-ec077c81a987",
+          "status": "completed"
+        },
+        "ai_status": "completed",
+        "ai_id": "22330d7d-707e-579c-b658-138b0acc7588",
+        "report": {
+          "id": "2d13f363-2f30-53ee-93b0-3a323891b03b",
+          "status": "running"
+        },
+        "risk_score": 75
+      },
+      {
+        "elapsed_seconds": 500.451,
+        "phase": "Complete",
+        "percent": 100,
+        "analysis": "completed",
+        "stages": {
+          "heuristics": "completed",
+          "score": "completed",
+          "metadata": "completed",
+          "antivirus": "completed",
+          "android": "completed",
+          "strings": "completed",
+          "indicators": "completed",
+          "yara": "completed"
+        },
+        "dynamic": {
+          "id": "845ec76a-33fd-52d0-97ea-ec077c81a987",
+          "status": "completed"
+        },
+        "ai_status": "completed",
+        "ai_id": "22330d7d-707e-579c-b658-138b0acc7588",
+        "report": {
+          "id": "2d13f363-2f30-53ee-93b0-3a323891b03b",
+          "status": "completed"
+        },
+        "risk_score": 75
+      }
+    ],
+    "workflow_terminal_seconds": 500.467,
+    "runtime_ai_binding_verified": true,
+    "workflow_reached_terminal_state": true,
+    "pdf_pages": 11,
+    "pdf_sample_hash_verified": true,
+    "report_downloaded_seconds": 501.257,
+    "browser_errors": [],
+    "finished_at": "2026-10-21T06:50:11.131578+00:00"
+  },
+  "risk_score": 75,
+  "ai_status": "completed",
+  "ai_prompt_version": "automatic-assessment-v6-bounded-embedded-review",
+  "runtime_warnings": [
+    "No matching app process remained at the end of observation.",
+    "A fatal exception occurred in the captured guest logs; inspect event attribution.",
+    "Instrumented target detached before observation completed: process-terminated"
+  ],
+  "runtime_instrumentation_status": "partial",
+  "report_pdf_sha256": "5e0f5dba05bd6e6fa359ba37b8e74f330cdd8ab178c2dc3b3e75e69b81e5c535",
+  "report_json_sha256": "648c8839851bad6b8ad6aaf722e11de4aa408a32a7270f245e8629b97e5ba948",
+  "release_ui_ai_source_hashes": {
+    "services/ai/agent.py": "2e74a9ab3770e8f7870cf17dbebaf12bd372656e095151b1cae32e564dd87c09",
+    "services/ai/automatic.py": "3ec51de5a3e1267b670bbb34fddb6a57e6661873b6dffa28f8522e3cb8c5c3af",
+    "services/ai/reverse.py": "2f664181923f8118e575dba4a0e3e339390c8cf7437045c57aa63ae70b10a9fe",
+    "apps/web/components/workbench.tsx": "0f3b0dca3818c2219b17ea412f48250c8e4fbe199745017ba7f3912529baf9d9",
+    "apps/web/components/briefing.tsx": "25e82214acb3f0d9e8f94c4a98a5e2601a182214a59cf7af672d7985a7754297",
+    "apps/web/components/api.ts": "8f9dd40423bf409c79be73547102d993a19d36c787c5d79ba7afc188c753e42e",
+    "apps/web/app/globals.css": "c6329ce291c88547e6d264040da4c739d895d16a5919e069642db8924ab53cff",
+    "apps/web/app/layout.tsx": "fe1d7f52c2de1eeadd2e98e2e4d473debb5c32f48292e01031560d00732a2ad2",
+    "apps/web/next.config.ts": "f84f1174f3b35a8c2fbb2a3c8745bedf28b7cddae89728307497d4a13223ac20",
+    "services/reports/report.html": "7c8f24477f679bd0c01c6efef65a0ccfc0acfcae6af2f01c98f4d8850f899427"
+  },
+  "prior_failed_workflow": {
+    "path": "var/android-generalization-20261021/live-upload",
+    "ai_error": "ReadTimeout",
+    "error_at_about_seconds": 706.924,
+    "status_binding_repaired_at_about_seconds": 1014.083,
+    "note": "Do not interpret time spent debugging/restoring failed-job references as normal analysis latency. Original failure and report snapshots are preserved."
+  },
+  "refreshed_download_report": {
+    "id": "296cca2d-d6b1-4140-b57c-c3c30003bcbe",
+    "pages": 11,
+    "pdf_sha256": "97e63a8d96f4f5d9bca43cd37e988330d37bd54ca6e2a2f55b7f9a8144b898b9",
+    "json_sha256": "f97313b882d94541c594bc5c04688e36069df9d2ba622e51c0fd338f51b3d9d4",
+    "analysis_id": "d57676ee-37be-4157-a701-6c7815af4518",
+    "purpose": "Blue report accents and removal of duplicated automatic summary paragraphs; same completed analysis and AI/runtime evidence. Original automatic report and timing are preserved."
+  }
+}

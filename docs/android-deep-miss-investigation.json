@@ -1,0 +1,421 @@
+{
+  "scope": "Manual read-only investigation of all ten prior misses. No sample execution or C2 contacts. Research descriptions are separate from observed local code; labels and identities do not participate in detection.",
+  "cases": [
+    {
+      "family": "Bahamut",
+      "sha256": "a5ba85f082785c4368ac9d16663636d297ebc6eefacb5ab6303abac765de1b4c",
+      "baseline_score": 0,
+      "gap": "Recovered lifecycle evidence",
+      "observed_in_bytes": "A contacts helper result is stored in an AsyncTask instance field during onPreExecute and the same field is read by its scheduled background network method. An SMS provider URI is initialized in a static field. Browser-history collection and background recording are also present.",
+      "change_or_next_work": "Single-writer provider constants and canonical lifecycle field correlation now recover the missing context. This is static capability correlation; transmitted argument taint and actual execution remain unproved.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/ind/kashmirweather/service/WeatherMs;-><clinit>()V",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 5
+        },
+        {
+          "method": "Lcom/ind/kashmirweather/service/WeatherMs;->sentSm(Landroid/content/Context;)V",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 69
+        },
+        {
+          "method": "Lcom/ind/kashmirweather/service/WeatherSe;->doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+          "superclass": "Landroid/os/AsyncTask;",
+          "instruction_count": 4
+        },
+        {
+          "method": "Lcom/ind/kashmirweather/service/WeatherSe;->doInBackground([Ljava/lang/Void;)Ljava/lang/Void;",
+          "superclass": "Landroid/os/AsyncTask;",
+          "instruction_count": 56
+        },
+        {
+          "method": "Lcom/ind/kashmirweather/service/WeatherSe;->onPreExecute()V",
+          "superclass": "Landroid/os/AsyncTask;",
+          "instruction_count": 61
+        }
+      ],
+      "method_cache_sha256": "bd3dfeda313edf96cf86c9704c997a2cb95f21b9aa60add8ab1882e8b480fa1b",
+      "research_context_url": null,
+      "label_hash_corroboration": null,
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "LeakerLocker",
+      "sha256": "299b3a90f96b3fc1a4e3eb29be44cb325bd6750228a9342773ce973849507d12",
+      "baseline_score": 30,
+      "gap": "Recovered active WebView evidence",
+      "observed_in_bytes": "The exact local HTML page passed to WebView.loadUrl contains a disclosure threat and payment demand. Linked scripts reference a native bridge on that WebView; bridge calls reach MediaStore image queries and cursor reads. Several claimed data counts are derived from JSON or random fallback values, so the ransom message is not evidence of every claimed theft.",
+      "change_or_next_work": "The new finding joins the loaded document, script references, bridge registration and personal-data query path. It detects an extortion interface without claiming file encryption or actual upload.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->grabRandomPicture(I)Ljava/lang/String;",
+          "superclass": "Landroid/app/Activity;",
+          "instruction_count": 99
+        },
+        {
+          "method": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->initWebView()V",
+          "superclass": "Landroid/app/Activity;",
+          "instruction_count": 56
+        },
+        {
+          "method": "Lcom/forcemellostudio/blurwallpaperfree/AdActivity;->getRandomPictures(I)Ljava/lang/String;",
+          "superclass": "Landroid/app/Activity;",
+          "instruction_count": 27
+        }
+      ],
+      "method_cache_sha256": "eafd2be31e7cdbed1e51779e116592be38d487b746b870a1026f982d95c975ee",
+      "research_context_url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/leakerlocker-mobile-ransomware-acts-without-encryption/",
+      "label_hash_corroboration": null,
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "FakeApp",
+      "sha256": "126547985987c3ecb1321a3a565d8565b64d437fd28418a6ba4bbc3220f684d2",
+      "baseline_score": 0,
+      "gap": "Cloud storage and notification flows",
+      "observed_in_bytes": "The NotificationListenerService callback reads notification contents, builds a model object, writes it with Firebase DatabaseReference.setValue and cancels notifications. A separate click handler copies EditText values into another model written to Firebase. Classes sit under an android/ namespace, which must not be trusted as a library allowlist.",
+      "change_or_next_work": "Add register/heap source-to-sink summaries for object setters and cloud storage; correlate actual notification suppression with sensitive-input transmission. Validate against legitimate notification synchronization, password managers and remote-support apps. Notification permission or Firebase use alone is insufficient.",
+      "method_witnesses": [
+        {
+          "method": "Landroid/tbtdemo/code_girs$1;->onClick(Landroid/view/View;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 82
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker1(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker2(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker3(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker4(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker5(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker6(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_insert_model;->setTinker7(Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Landroid/tbtdemo/code_servise;->onNotificationPosted(Landroid/service/notification/StatusBarNotification;)V",
+          "superclass": "Landroid/service/notification/NotificationListenerService;",
+          "instruction_count": 183
+        }
+      ],
+      "method_cache_sha256": "66c7b17ecd74d54303f2bc3666315252e688768ad41328e84dbd4b5682e0fc61",
+      "research_context_url": "https://www.welivesecurity.com/2019/06/17/malware-google-permissions-2fa-bypass/",
+      "label_hash_corroboration": {
+        "algorithm": "md5",
+        "digest": "8c93cf8859e3ed350b7c8722e4a8f9a3",
+        "primary_report_match": true
+      },
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "Mapin",
+      "sha256": "12b1bb4f6fcaab8868e9bf22956013ae1d86cfbb195ce90fee77cc3ae6d22948",
+      "baseline_score": 0,
+      "gap": "Remote command and delayed lifecycle modeling",
+      "observed_in_bytes": "The code contains GCM Intent dispatch, network-change receivers, persisted timing values, device-administrator activation checks and HTTP download/request methods. The observed encrypted DexClassLoader path is inside an advertising library and cannot alone identify the malicious behavior.",
+      "change_or_next_work": "Resolve remote command arguments through Intent handlers into downloads, package installation and background ad presentation. Add controlled timer/connectivity scenarios. Distinguish legitimate managed-device workflows instead of labeling all device administrators as malware.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/appgp/main/GCMIntentService;->a(Landroid/content/Context; Landroid/content/Intent;)V",
+          "superclass": "Lcom/google/android/gcm/a;",
+          "instruction_count": 140
+        },
+        {
+          "method": "Lcom/appgp/main/MainActivity;->a(Ljava/lang/String;)V",
+          "superclass": "Landroid/app/Activity;",
+          "instruction_count": 47
+        },
+        {
+          "method": "Lcom/appgp/main/NetworkStateReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 107
+        }
+      ],
+      "method_cache_sha256": "46c1f9fc5f0b039c71787433d64003bf1b41ae9dd4a3711497b074c6ad81cf5d",
+      "research_context_url": "https://www.welivesecurity.com/2015/09/22/android-trojan-drops-in-despite-googles-bouncer/",
+      "label_hash_corroboration": {
+        "algorithm": "md5",
+        "digest": "c19896fdd3b96b9324c6b79cc39eca5b",
+        "primary_report_match": true
+      },
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "Haken",
+      "sha256": "30bf493c79824a255f9b56db74a04e711a59257802f215187faffae9c6c2f8dc",
+      "baseline_score": 0,
+      "gap": "Native entry points and reflected interaction",
+      "observed_in_bytes": "BaseReceiver calls a native startTicks method; class initializers load a small JNI library. Four ABI builds are packaged, including x86 and x86_64, so this is not simply an ARM-only installation issue. Java worker/timer setup exists under SDK-looking namespaces.",
+      "change_or_next_work": "Resolve JNI registrations, reflected Android API calls and native-to-Java call edges, then capture input dispatch in an isolated guest with controlled triggers. The existing native stage scans strings; it does not reconstruct this execution path.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/google/android/gms/internal/JHandler;->clm(Landroid/content/Context;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 96
+        },
+        {
+          "method": "Lcom/google/android/gms/location/yzt;-><clinit>()V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 3
+        },
+        {
+          "method": "Lcom/haken/compass/BaseReceiver;-><clinit>()V",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 3
+        },
+        {
+          "method": "Lcom/haken/compass/BaseReceiver;-><init>()V",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/haken/compass/BaseReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 2
+        }
+      ],
+      "method_cache_sha256": "3cf089e96e36030e532a7731a1f3d5743b7347ff40e265f86e5ab5cc8365f137",
+      "research_context_url": "https://research.checkpoint.com/2020/android-app-fraud-haken-clicker-and-joker-premium-dialer/",
+      "label_hash_corroboration": {
+        "algorithm": "sha256",
+        "digest": "30bf493c79824a255f9b56db74a04e711a59257802f215187faffae9c6c2f8dc",
+        "primary_report_match": true
+      },
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "FraudBot",
+      "sha256": "3f7b367488e761f89b4adeb5dc1b961766c238d41ebb9fbd726da8499d1fce26",
+      "baseline_score": 0,
+      "gap": "Externally supplied decryption input",
+      "observed_in_bytes": "A response handler reads a JSON string and passes it to a service helper. That helper converts the supplied value to bytes, combines it with an asset through Cipher.doFinal, writes a file, creates reflected classes and deletes intermediate files. The string decoder also depends on caller stack information.",
+      "change_or_next_work": "Recover constant/encoded API names and model the response-to-key-to-loader flow. Recover the decrypted payload in isolation if the necessary input is available; absent key material or server responses must stay unresolved. Encryption alone is not a malicious-payload finding.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/bitv/freeaudiomessages/DataSyncer;->b(Ljava/lang/String;)V",
+          "superclass": "Landroid/app/Service;",
+          "instruction_count": 130
+        },
+        {
+          "method": "Lcom/bitv/freeaudiomessages/DataSyncer;->b([B [B)[B",
+          "superclass": "Landroid/app/Service;",
+          "instruction_count": 17
+        },
+        {
+          "method": "Lcom/bitv/freeaudiomessages/IntentsReceiver;->b(Ljava/lang/String;)Ljava/lang/String;",
+          "superclass": "Landroid/content/BroadcastReceiver;",
+          "instruction_count": 54
+        },
+        {
+          "method": "Lcom/bitv/freeaudiomessages/w;->b(Lorg/json/JSONObject;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 28
+        }
+      ],
+      "method_cache_sha256": "b43d7a002da23e747bc1495059ad9212649d340635fe0646b22c25169c0f9855",
+      "research_context_url": null,
+      "label_hash_corroboration": null,
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "Inazigram",
+      "sha256": "464474b7bd50c61ba117573d1def10b047c5c113a02034ccaed91b99754e0098",
+      "baseline_score": 0,
+      "gap": "Remote WebView content and destination identity",
+      "observed_in_bytes": "The application uses a WebView wrapper that loads a URL passed through fragment arguments. The focused review did not recover the reported credential form and submission path as a local native form. The APK SHA-1 matches the original researcher sample list.",
+      "change_or_next_work": "Obtain preserved remote page/content evidence or capture the page in an isolated, attributable session, then establish form-input-to-destination flow and impersonation evidence. A remote WebView or login form alone cannot distinguish phishing from legitimate applications.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/tr/nsgrfllowers/fragment/MainFragment;->handleArguments(Landroid/os/Bundle;)V",
+          "superclass": "Lcom/tr/nsgrfllowers/fragment/TaskFragment;",
+          "instruction_count": 22
+        },
+        {
+          "method": "Lcom/tr/nsgrfllowers/fragment/MainFragment;->loadData()V",
+          "superclass": "Lcom/tr/nsgrfllowers/fragment/TaskFragment;",
+          "instruction_count": 16
+        },
+        {
+          "method": "Lcom/tr/nsgrfllowers/fragment/MainFragment;->newInstance(Ljava/lang/String; Ljava/lang/String;)Lcom/tr/nsgrfllowers/fragment/MainFragment;",
+          "superclass": "Lcom/tr/nsgrfllowers/fragment/TaskFragment;",
+          "instruction_count": 10
+        }
+      ],
+      "method_cache_sha256": "3c511462289d3138a13dd46adb68074914d3893c3518d784aab03f499c1678fb",
+      "research_context_url": "https://www.welivesecurity.com/2017/03/09/new-instagram-credentials-stealers-discovered-google-play/",
+      "label_hash_corroboration": {
+        "algorithm": "sha1",
+        "digest": "f32c674dba78a748256991a7dbb2409fda0cf302",
+        "primary_report_match": true
+      },
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "Click",
+      "sha256": "58ce4abd526bb056d6b95ed97254816ba9bbfc008182ed91baaff433c8a199b5",
+      "baseline_score": 0,
+      "gap": "Remote configuration, reflection and delayed behavior",
+      "observed_in_bytes": "The APK includes a functional guide application, Firebase configuration loading and ordinary ad SDK code. The focused static review did not establish the hidden interaction chain. The published researcher report describes delayed, configuration-driven reflected behavior; that family description is context, not evidence of execution in this run.",
+      "change_or_next_work": "Analyze all namespaces, remote configuration dispatch, reflection targets and hidden WebView interaction with reproducible timing scenarios. Preserve missing server responses as coverage gaps; a Firebase client or ad library alone cannot justify detection.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/sdeteam/a/a/a;-><init>()V",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 7
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/sdeteam/a/a/a; Ljava/io/Serializable;)Ljava/io/Serializable;",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/sdeteam/a/a/a;)Ljava/lang/String;",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/sdeteam/a/a/a; Ljava/lang/String;)Ljava/lang/String;",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/sdeteam/a/a/a; Z)Z",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->b(Lcom/sdeteam/a/a/a;)Ljava/io/Serializable;",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->c(Lcom/sdeteam/a/a/a;)Ljava/lang/Runnable;",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->d(Lcom/sdeteam/a/a/a;)Z",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/google/firebase/a/a;)V",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 31
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/google/firebase/a/b;)V",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 3
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->a(Lcom/google/firebase/auth/FirebaseAuth;)V",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 39
+        },
+        {
+          "method": "Lcom/sdeteam/a/a/a;->m()Landroid/os/Handler;",
+          "superclass": "Landroidx/appcompat/app/e;",
+          "instruction_count": 7
+        }
+      ],
+      "method_cache_sha256": "6d126077397fa5d36efcd23b6bb539b08264a6ed5d106cc087e14a0cd6fc3f74",
+      "research_context_url": "https://news.drweb.com/show/?i=13382&lng=en",
+      "label_hash_corroboration": null,
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "MobOk",
+      "sha256": "59d64fbff1e5a9ac1f8e29660ed9a76e5546ca07c2ff99fe56242fa43b5abec3",
+      "baseline_score": 0,
+      "gap": "Notification-to-script flow through shared objects",
+      "observed_in_bytes": "A NotificationListenerService callback extracts four-to-six-digit text using a regular expression and stores a record in a queue. Separate WebView callbacks inject decoded JavaScript. Wi-Fi control and HTTP methods are also present; the full queue-to-submission value flow is not yet resolved.",
+      "change_or_next_work": "Model queued object fields, callback dispatch, JavaScript bridges and WebView form submission. Verify whether captured notification digits supply an automated subscription request. OTP parsing or WebView automation individually also occur in legitimate software.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/colorful/goldspink/NService;->onNotificationPosted(Landroid/service/notification/StatusBarNotification;)V",
+          "superclass": "Landroid/service/notification/NotificationListenerService;",
+          "instruction_count": 134
+        },
+        {
+          "method": "Lcom/colorful/goldspink/ap;->c(Landroid/content/Context;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 33
+        },
+        {
+          "method": "Lcom/colorful/goldspink/ce;->onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V",
+          "superclass": "Landroid/webkit/WebViewClient;",
+          "instruction_count": 136
+        },
+        {
+          "method": "Lcom/colorful/goldspink/cu;->a()Lcom/colorful/goldspink/cu;",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 2
+        },
+        {
+          "method": "Lcom/colorful/goldspink/cu;->a(Lcom/colorful/goldspink/ct;)Lcom/colorful/goldspink/cs;",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 24
+        },
+        {
+          "method": "Lcom/colorful/goldspink/cu;->a(Lcom/colorful/goldspink/cs;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 62
+        }
+      ],
+      "method_cache_sha256": "bdb1ac7e9d40b35d7cdb381a2e28ef19c9f9a2179b4a02f546112817b15522f8",
+      "research_context_url": "https://securelist.com/mobile-subscriptions/91211/",
+      "label_hash_corroboration": null,
+      "research_context_is_not_a_detection_rule": true
+    },
+    {
+      "family": "HiddenAd",
+      "sha256": "8c5826441a7000f957ece60a3e5294732f9a430d4bec0113bb13b99c73fba47c",
+      "baseline_score": 0,
+      "gap": "Encoded native/DEX payload recovery",
+      "observed_in_bytes": "The APK has an opaque binary asset, an indirect System.load helper and code disabling an activity component. No ordinary .so member is present in the APK. Treating the visible ad library or component-disable call alone as malware would skip the unresolved payload.",
+      "change_or_next_work": "Recover the encoded native loader and asset payload, record transformations and analyze the recovered bytes; extend native/JNI and lifecycle coverage. Component disabling may also support user-selected alternate icons, so it needs the linked concealed-ad behavior.",
+      "method_witnesses": [
+        {
+          "method": "Lcom/wigomobile/textviewerxd/Splash05d8;->setImage0705(Landroid/app/Activity; [B [B)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 29
+        },
+        {
+          "method": "Lcom/wigomobile/textviewerxd/bpuFGDhdP;->DYPgWd(Ljava/lang/Object; Ljava/lang/String;)V",
+          "superclass": "Ljava/lang/Object;",
+          "instruction_count": 3
+        }
+      ],
+      "method_cache_sha256": "877a73ddc2ba89ba60e66e0e6110d1bd17a98fffd76c1e96a991e9e83d38d7bf",
+      "research_context_url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/multi-tricks-hiddenads-malware/",
+      "label_hash_corroboration": null,
+      "research_context_is_not_a_detection_rule": true
+    }
+  ]
+}

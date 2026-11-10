@@ -1,0 +1,143 @@
+name: aegisre
+x-backend: &backend
+  build:
+    context: ..
+    dockerfile: infra/docker/backend.Dockerfile
+  env_file: ../.env
+  environment:
+    DATABASE_URL: postgresql+psycopg://aegis:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/aegis
+    REDIS_URL: redis://redis:6379/0
+    STORAGE_ROOT: /data/quarantine
+    REPORT_ROOT: /data/reports
+    QUARK_RULES: /opt/quark-rules/rules
+    CLAMAV_DATABASE: /opt/clamav
+    ANDROID_REPUTATION_DB: /opt/reputation/android-malware.sqlite
+    OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    WEB_ORIGIN: ${DOCKER_WEB_ORIGIN:-http://localhost:3001}
+    SESSION_COOKIE_NAME: aegis_compose_session
+    ANDROID_DEEP_TOOLS: /opt/deep-tools
+    ANDROID_DEEP_CACHE: /data/quarantine/.deep-cache
+  volumes:
+    - ../var/tools/quark-rules:/opt/quark-rules:ro
+    - ../var/tools/reputation:/opt/reputation:ro
+    - ../var/tools/flowdroid:/opt/deep-tools/flowdroid:ro
+    - ../var/tools/ghidra/ghidra_12.1.4_PUBLIC:/opt/deep-tools/ghidra/ghidra_12.1.4_PUBLIC:ro
+    - ../var/tools/ghidra/manifest.json:/opt/deep-tools/ghidra/manifest.json:ro
+    - ../var/tools/android-build:/opt/deep-tools/android-build:ro
+    - quarantine:/data/quarantine
+    - reports:/data/reports
+    - ${CLAMAV_DATABASE_HOST:-../var/tools/clamav}:/opt/clamav:ro
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: ["/tmp:size=1g,mode=1777"]
+  networks: [internal]
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  extra_hosts: [host.docker.internal:host-gateway]
+services:
+  signatures:
+    image: aegisre-api
+    profiles: [signature-updates]
+    user: ${SIGNATURE_UID:-1000}:${SIGNATURE_GID:-1000}
+    command: [python, -m, scripts.update_antivirus, --daemon]
+    environment:
+      CLAMAV_DATABASE: /signatures
+    volumes:
+      - ${CLAMAV_DATABASE_HOST:-../var/tools/clamav}:/signatures
+    networks: [gateway]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp:size=512m,mode=1777]
+    mem_limit: 2g
+    pids_limit: 64
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: aegis
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [postgres:/var/lib/postgresql]
+    networks: [internal]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U aegis -d aegis]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 1g
+  redis:
+    image: redis:8-alpine
+    command: [redis-server, --appendonly, 'yes', --maxmemory, 256mb, --maxmemory-policy, noeviction]
+    volumes: [redis:/data]
+    networks: [internal]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 384m
+  migrate:
+    <<: *backend
+    command: [alembic, upgrade, head]
+    restart: 'no'
+  api:
+    <<: *backend
+    ports: ['127.0.0.1:8001:8000']
+    networks: [internal, gateway]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 1g
+  worker:
+    <<: *backend
+    command: [celery, -A, 'services.worker.celery_app:celery', worker, -Q, 'static,reports,celery', --concurrency=2, --loglevel=INFO]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    mem_limit: 8g
+    pids_limit: 256
+  integrations:
+    <<: *backend
+    command: [celery, -A, 'services.worker.celery_app:celery', worker, -Q, 'ai,enrichment,sandbox', --concurrency=1, --loglevel=INFO]
+    networks: [internal, gateway]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    mem_limit: 2g
+  beat:
+    <<: *backend
+    command: [celery, -A, 'services.worker.celery_app:celery', beat, --schedule, /tmp/celerybeat, --loglevel=INFO]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    mem_limit: 256m
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+    ports: ['127.0.0.1:3001:3000']
+    networks: [gateway]
+    depends_on:
+      api: {condition: service_healthy}
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp:size=64m]
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+networks:
+  internal: {internal: true}
+  gateway: {}
+volumes:
+  postgres: {}
+  redis: {}
+  quarantine: {}
+  reports: {}

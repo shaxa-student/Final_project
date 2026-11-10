@@ -1,0 +1,452 @@
+{
+  "date": "2026-10-20T14:19:52.676398+00:00",
+  "backend_tests": 163,
+  "frontend_tests": 5,
+  "checks": [
+    "Python lint/format/mypy",
+    "TypeScript/lint",
+    "native production build",
+    "Docker backend/web builds"
+  ],
+  "native_workflow": {
+    "stack": "native",
+    "sample_id": "5e106ac3-28e2-4404-af51-d9fe7e40663a",
+    "analysis_id": "f73dacc4-565c-4799-9448-c8bd9b3c4fa3",
+    "risk_score": 100,
+    "reverse_review": {
+      "version": "android-reverse-review-v1",
+      "status": "completed",
+      "review_required": true,
+      "hypotheses": [
+        {
+          "category": "delayed_behavior",
+          "title": "Delayed sensitive behavior needs inspection",
+          "reasoning": "The method Lcom/connect/MyService$2;->run()V uses Thread.sleep(3600000) to delay execution for 1 hour, but only 2 seconds effective. This suggests a delayed payload delivery mechanism.",
+          "benign_alternative": "The delay is part of a legitimate background service for resource management or user experience.",
+          "verification": "Check if the sleep delay is followed by network requests or sensitive data access in the same method.",
+          "evidence_ids": [
+            "9e1cd5e5-1ef4-5050-bda6-119143dbf21e"
+          ],
+          "sources": [
+            {
+              "atom_id": "r5",
+              "evidence_id": "9e1cd5e5-1ef4-5050-bda6-119143dbf21e",
+              "kind": "method",
+              "tags": [
+                "delay",
+                "sensitive_access"
+              ],
+              "fact": {
+                "location": {
+                  "member": "classes.dex",
+                  "method": "Lcom/connect/MyService$2;->run()V",
+                  "scope": "dependency_or_other"
+                },
+                "instruction_count": 2234,
+                "omitted_instructions": 2226,
+                "instructions": [
+                  {
+                    "offset": 460,
+                    "opcode": "invoke-static",
+                    "operands": "v2, Lcom/connect/MyService;->access$13(Lcom/connect/MyService;)Landroid/location/Location;"
+                  },
+                  {
+                    "offset": 466,
+                    "opcode": "move-result-object",
+                    "operands": "v2"
+                  },
+                  {
+                    "offset": 468,
+                    "opcode": "invoke-virtual",
+                    "operands": "v2, Landroid/location/Location;->getLatitude()D"
+                  },
+                  {
+                    "offset": 474,
+                    "opcode": "move-result-wide",
+                    "operands": "v2"
+                  },
+                  {
+                    "offset": 476,
+                    "opcode": "invoke-static",
+                    "operands": "v2, v3, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;"
+                  },
+                  {
+                    "offset": 1350,
+                    "opcode": "move-result",
+                    "operands": "v1"
+                  },
+                  {
+                    "offset": 1354,
+                    "opcode": "invoke-static",
+                    "operands": "v1, v2, Ljava/lang/Thread;->sleep(J)V"
+                  },
+                  {
+                    "offset": 1422,
+                    "opcode": "invoke-static",
+                    "operands": "v1, v2, Ljava/lang/Thread;->sleep(J)V"
+                  }
+                ]
+              }
+            }
+          ],
+          "status": "hypothesis",
+          "review_priority": "review",
+          "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+        },
+        {
+          "category": "sensitive_data_network",
+          "title": "Sensitive access and networking need data-flow review",
+          "reasoning": "The method Lcom/connect/MyService$2;->run()V accesses location data and the method Lcom/connect/Dialog;->getInputStreamFromUrl(Ljava/lang/String; Ljava/lang/String;)Ljava/io/InputStream; makes HTTP requests. This combination indicates potential data exfiltration.",
+          "benign_alternative": "The HTTP requests are for legitimate app functionality like location-based services.",
+          "verification": "Inspect network traffic for URLs containing sensitive data patterns or known malicious domains.",
+          "evidence_ids": [
+            "9e1cd5e5-1ef4-5050-bda6-119143dbf21e"
+          ],
+          "sources": [
+            {
+              "atom_id": "r5",
+              "evidence_id": "9e1cd5e5-1ef4-5050-bda6-119143dbf21e",
+              "kind": "method",
+              "tags": [
+                "delay",
+                "sensitive_access"
+              ],
+              "fact": {
+                "location": {
+                  "member": "classes.dex",
+                  "method": "Lcom/connect/MyService$2;->run()V",
+                  "scope": "dependency_or_other"
+                },
+                "instruction_count": 2234,
+                "omitted_instructions": 2226,
+                "instructions": [
+                  {
+                    "offset": 460,
+                    "opcode": "invoke-static",
+                    "operands": "v2, Lcom/connect/MyService;->access$13(Lcom/connect/MyService;)Landroid/location/Location;"
+                  },
+                  {
+                    "offset": 466,
+                    "opcode": "move-result-object",
+                    "operands": "v2"
+                  },
+                  {
+                    "offset": 468,
+                    "opcode": "invoke-virtual",
+                    "operands": "v2, Landroid/location/Location;->getLatitude()D"
+                  },
+                  {
+                    "offset": 474,
+                    "opcode": "move-result-wide",
+                    "operands": "v2"
+                  },
+                  {
+                    "offset": 476,
+                    "opcode": "invoke-static",
+                    "operands": "v2, v3, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;"
+                  },
+                  {
+                    "offset": 1350,
+                    "opcode": "move-result",
+                    "operands": "v1"
+                  },
+                  {
+                    "offset": 1354,
+                    "opcode": "invoke-static",
+                    "operands": "v1, v2, Ljava/lang/Thread;->sleep(J)V"
+                  },
+                  {
+                    "offset": 1422,
+                    "opcode": "invoke-static",
+                    "operands": "v1, v2, Ljava/lang/Thread;->sleep(J)V"
+                  }
+                ]
+              }
+            },
+            {
+              "atom_id": "r11",
+              "evidence_id": "9e1cd5e5-1ef4-5050-bda6-119143dbf21e",
+              "kind": "method",
+              "tags": [
+                "network"
+              ],
+              "fact": {
+                "location": {
+                  "member": "classes.dex",
+                  "method": "Lcom/connect/Dialog;->getInputStreamFromUrl(Ljava/lang/String; Ljava/lang/String;)Ljava/io/InputStream;",
+                  "scope": "dependency_or_other"
+                },
+                "instruction_count": 57,
+                "omitted_instructions": 52,
+                "instructions": [
+                  {
+                    "offset": 176,
+                    "opcode": "move-result-object",
+                    "operands": "v6"
+                  },
+                  {
+                    "offset": 178,
+                    "opcode": "invoke-direct",
+                    "operands": "v5, v6, Lorg/apache/http/client/methods/HttpGet;-><init>(Ljava/lang/String;)V"
+                  },
+                  {
+                    "offset": 184,
+                    "opcode": "invoke-interface",
+                    "operands": "v2, v5, Lorg/apache/http/client/HttpClient;->execute(Lorg/apache/http/client/methods/HttpUriRequest;)Lorg/apache/http/HttpResponse;"
+                  },
+                  {
+                    "offset": 190,
+                    "opcode": "move-result-object",
+                    "operands": "v3"
+                  },
+                  {
+                    "offset": 192,
+                    "opcode": "invoke-interface",
+                    "operands": "v3, Lorg/apache/http/HttpResponse;->getEntity()Lorg/apache/http/HttpEntity;"
+                  }
+                ]
+              }
+            }
+          ],
+          "status": "hypothesis",
+          "review_priority": "informational",
+          "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+        },
+        {
+          "category": "sms_sending",
+          "title": "SMS sending needs authorization review",
+          "reasoning": "The method Lcom/connect/MyService$sendText;->doInBackground([Ljava/lang/String;)Ljava/lang/String; uses SmsManager to send SMS messages, which is a high-risk capability for malware.",
+          "benign_alternative": "The SMS sending is part of a legitimate app like a messaging service.",
+          "verification": "Check if SMS messages contain sensitive data or are sent to known malicious numbers.",
+          "evidence_ids": [
+            "9e1cd5e5-1ef4-5050-bda6-119143dbf21e"
+          ],
+          "sources": [
+            {
+              "atom_id": "r8",
+              "evidence_id": "9e1cd5e5-1ef4-5050-bda6-119143dbf21e",
+              "kind": "method",
+              "tags": [
+                "sms_sending"
+              ],
+              "fact": {
+                "location": {
+                  "member": "classes.dex",
+                  "method": "Lcom/connect/MyService$sendText;->doInBackground([Ljava/lang/String;)Ljava/lang/String;",
+                  "scope": "dependency_or_other"
+                },
+                "instruction_count": 71,
+                "omitted_instructions": 66,
+                "instructions": [
+                  {
+                    "offset": 38,
+                    "opcode": "move-object",
+                    "operands": "v4, v2"
+                  },
+                  {
+                    "offset": 40,
+                    "opcode": "move-object",
+                    "operands": "v5, v2"
+                  },
+                  {
+                    "offset": 42,
+                    "opcode": "invoke-virtual/range",
+                    "operands": "v0 ... v5, Landroid/telephony/SmsManager;->sendTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Landroid/app/PendingIntent; Landroid/app/PendingIntent;)V"
+                  },
+                  {
+                    "offset": 48,
+                    "opcode": "iget-object",
+                    "operands": "v1, v8, Lcom/connect/MyService$sendText;->this$0 Lcom/connect/MyService;"
+                  },
+                  {
+                    "offset": 52,
+                    "opcode": "new-instance",
+                    "operands": "v2, Ljava/lang/StringBuilder;"
+                  }
+                ]
+              }
+            }
+          ],
+          "status": "hypothesis",
+          "review_priority": "informational",
+          "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+        }
+      ],
+      "warnings": [],
+      "evidence_atoms_reviewed": 12,
+      "omitted_items": 32,
+      "interpretation": "AI hypotheses, not verified malicious behavior. Citations and minimum evidence types were checked; generated explanations can be wrong. No hypothesis is not a safety result.",
+      "score_effect": 0
+    },
+    "runtime": {
+      "id": "53e1007e-c085-5919-8bbf-0153a4c19f91",
+      "status": "completed"
+    },
+    "ai_status": "completed",
+    "ai_runtime_id": "53e1007e-c085-5919-8bbf-0153a4c19f91",
+    "report": {
+      "id": "719157d8-237e-5505-b0e6-9ece2b69b1f2",
+      "status": "completed"
+    },
+    "download": "/home/arcanum/Downloads/AegisRE-Android-AI-reverse-native.pdf",
+    "phases": [
+      "AI analysis",
+      "Android VM analysis",
+      "Checking for malware",
+      "Checking suspicious patterns",
+      "Complete",
+      "Identifying file",
+      "Inspecting Android code",
+      "Matching threat rules"
+    ],
+    "browser_errors": [],
+    "mobile_overflow": false
+  },
+  "pdf_matches_stored_sha256": true,
+  "report_matches_latest_ai_investigation": true,
+  "json_download": "/home/arcanum/Downloads/AegisRE-Android-AI-reverse-native.json",
+  "android_schema": "android-static-3",
+  "method_windows": 40,
+  "runtime_observer_status": "partial",
+  "runtime_coverage_warnings": [
+    "Observer detach deadline exceeded"
+  ],
+  "observer_coverage_warnings": [
+    "Observer detach deadline exceeded"
+  ],
+  "deployed_health": [
+    {
+      "stack": "native",
+      "formats": {
+        "APK": [
+          "metadata",
+          "antivirus",
+          "android",
+          "strings",
+          "indicators",
+          "yara",
+          "heuristics",
+          "score"
+        ]
+      },
+      "engines": {
+        "yara-x": {
+          "installed": true,
+          "version": "1.21.0"
+        },
+        "android": {
+          "installed": true,
+          "version": "4.1.4"
+        },
+        "behavior": {
+          "installed": true,
+          "version": "26.10.1"
+        },
+        "protection": {
+          "installed": true,
+          "version": "3.1.0"
+        },
+        "dex_flow": {
+          "installed": true,
+          "version": "26.9.1"
+        },
+        "learned_classifier": {
+          "installed": true,
+          "version": "4.7.0"
+        }
+      },
+      "sandbox": {
+        "available": true,
+        "blockers": [],
+        "automatic": true
+      },
+      "reputation": {
+        "available": true,
+        "blockers": [],
+        "providers": {
+          "CIRCL known-file lookup": true,
+          "MalwareBazaar recent feed": true,
+          "VirusTotal": false,
+          "MalwareBazaar API": false
+        }
+      },
+      "guest": "Android API 28 and 36 / x86_64",
+      "ai_model": "qwen3:4b"
+    },
+    {
+      "stack": "compose",
+      "formats": {
+        "APK": [
+          "metadata",
+          "antivirus",
+          "android",
+          "strings",
+          "indicators",
+          "yara",
+          "heuristics",
+          "score"
+        ]
+      },
+      "engines": {
+        "yara-x": {
+          "installed": true,
+          "version": "1.21.0"
+        },
+        "android": {
+          "installed": true,
+          "version": "4.1.4"
+        },
+        "behavior": {
+          "installed": true,
+          "version": "26.10.1"
+        },
+        "protection": {
+          "installed": true,
+          "version": "3.1.0"
+        },
+        "dex_flow": {
+          "installed": true,
+          "version": "26.9.1"
+        },
+        "learned_classifier": {
+          "installed": true,
+          "version": "4.7.0"
+        }
+      },
+      "sandbox": {
+        "available": true,
+        "blockers": [],
+        "automatic": true
+      },
+      "reputation": {
+        "available": true,
+        "blockers": [],
+        "providers": {
+          "CIRCL known-file lookup": true,
+          "MalwareBazaar recent feed": true,
+          "VirusTotal": false,
+          "MalwareBazaar API": false
+        }
+      },
+      "guest": "Android API 28 and 36 / x86_64",
+      "ai_model": "qwen3:4b"
+    }
+  ],
+  "backend_image": "sha256:b12c7af5c03e965fe7d162778a5d2b2f17517d19e0895f859bf8c677c54ebe3b",
+  "web_image": "sha256:b42a5f29d03da34144fefee8c60420d8373a4dc938b1283c399a2c1bdac61f8d",
+  "accuracy_claim": null,
+  "limitations": [
+    "Small reused development sample set; not independent detection validation.",
+    "AI produces hypotheses on benign as well as malicious APKs.",
+    "The runtime observer was partial; no complete behavior coverage is implied.",
+    "Only native received a fresh full browser upload/runtime/AI/PDF workflow in this change; both deployments passed readiness checks."
+  ],
+  "final_ai_elapsed_seconds": 466.34,
+  "final_ai_usage": {
+    "model": "qwen3:4b",
+    "total_duration": 466279572668,
+    "prompt_eval_count": 4691,
+    "eval_count": 501
+  },
+  "final_ai_prompt_version": "automatic-assessment-v5-android-reverse"
+}

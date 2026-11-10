@@ -1,0 +1,84 @@
+[
+  {
+    "manifest": "var/tools/flowdroid/manifest.json",
+    "data": {
+      "url": "https://repo.maven.apache.org/maven2/de/fraunhofer/sit/sse/flowdroid/soot-infoflow-cmd/2.15.1/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+      "sha256": "51dadead47a173c494c2fa4855b1e8bd3b54e702a2c4b5ed58e60153009ae218",
+      "filename": "soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar"
+    }
+  },
+  {
+    "manifest": "var/tools/ghidra/manifest.json",
+    "data": {
+      "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.4_build/ghidra_12.1.4_PUBLIC_20260921.zip",
+      "sha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db",
+      "filename": "ghidra_12.1.4_PUBLIC_20260921.zip"
+    }
+  },
+  {
+    "manifest": "var/tools/android-sdk/provenance.json",
+    "data": [
+      {
+        "name": "platform-tools",
+        "url": "https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip",
+        "sha1": "477254aa5f903c15cf51001717bdf347fb6b53e0",
+        "size": 9054187
+      },
+      {
+        "name": "emulator",
+        "url": "https://dl.google.com/android/repository/emulator-linux_x64-16428233.zip",
+        "sha1": "cd7362ea55dfb86a418958138dc396e74165dd01",
+        "size": 349654171
+      },
+      {
+        "name": "system-images;android-28;default;x86_64",
+        "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-28_r04.zip",
+        "sha1": "d47a85c8f4e9fd57df97814ad8884eeb0f3a0ef0",
+        "size": 564792723
+      },
+      {
+        "name": "system-images;android-36;default;x86_64",
+        "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-36_r02.zip",
+        "sha1": "829c076e8ff448a336097ae25a355b495ba36e2c",
+        "size": 844217077
+      }
+    ]
+  },
+  {
+    "manifest": "var/tools/android-sdk/instrumentation/provenance.json",
+    "data": {
+      "version": "17.24.3",
+      "source": "https://github.com/frida/frida/releases/download/17.24.3/frida-server-17.24.3-android-x86_64.xz",
+      "sha256_archive": "44aead87103ab9738771e5eff659640fb6bf566fe83b8629444c1be99f87ce68",
+      "sha256_binary": "1c32715d6c00fb16a80cc5578625c0c194dbed12dd9d9623018e74c7764733c4"
+    }
+  },
+  {
+    "manifest": "var/tools/quark-rules/provenance.json",
+    "data": {
+      "repository": "https://github.com/quark-engine/quark-rules",
+      "commit": "80c902f420cf0b7d70ef9e41a9095e445171d01e",
+      "archive_sha256": "d446efbcb1638c7e4e742cb47661fcd2f13d4e6d1596e9e9747840fde46a0550",
+      "rules": 280
+    }
+  },
+  {
+    "manifest": "rules/yara/community/manifest.json",
+    "data": {
+      "revision": "0f93570194a80d2f2032869055808b0ddcdfb360",
+      "scope": "Historical supplemental Android signatures, not comprehensive or current threat coverage",
+      "files": [
+        {
+          "file": "Android_SlemBunk.yar",
+          "sha256": "ff6557cc542a686d38c009019c81cfa3456eb2269340b77314ca9eafc0d9fd08",
+          "source": "https://github.com/Yara-Rules/rules/blob/0f93570194a80d2f2032869055808b0ddcdfb360/deprecated/Android/Android_SlemBunk.yar"
+        },
+        {
+          "file": "Android_HackintTeam_Implant.yar",
+          "sha256": "46a6d8d987be3cf0c2b2a2a98152520ecae40a17159d30f694611c9adead5422",
+          "source": "https://github.com/Yara-Rules/rules/blob/0f93570194a80d2f2032869055808b0ddcdfb360/deprecated/Android/Android_HackintTeam_Implant.yar"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "python": "3.14.7",
+  "libraries": {
+    "weasyprint": "69.0",
+    "python-docx": "1.2.0",
+    "matplotlib": "3.10.9+dfsg1",
+    "beautifulsoup4": "4.15.0",
+    "pypdf": "6.9.2"
+  }
+}

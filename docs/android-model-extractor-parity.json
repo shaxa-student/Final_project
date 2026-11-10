@@ -1,0 +1,18 @@
+[
+  {
+    "sha256": "1264c25d67d41f52102573d3c528bcddda42129df5052881f7e98b4a90f61f23",
+    "family": "xbot",
+    "expected_count": 31,
+    "actual_count": 31,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "sha256": "d56f569e1d056a400e3b1fc19cd5291842bdfde8bf219757ceec4c9378a60292",
+    "family": "TrojanDownloader.Agent.JI",
+    "expected_count": 55,
+    "actual_count": 55,
+    "missing": [],
+    "extra": []
+  }
+]

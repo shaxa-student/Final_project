@@ -1,0 +1,43 @@
+﻿id,number,title,url,kind,author,year,accessed
+lamda,1,LAMDA: ma’lumotlar to‘plami va kartasi,https://huggingface.co/datasets/IQSeC-Lab/LAMDA,O‘qitish ma’lumotlari,IQSeC-Lab,2025,2026-10-23
+lamdapaper,2,LAMDA: A Longitudinal Android Malware Benchmark for Concept Drift Analysis,https://arxiv.org/abs/2505.18551,Ilmiy maqola,Md Ahsanul Haque va boshq.,2025,2026-10-23
+extractor,3,LAMDA DREBIN belgi ajratgichi — mahkamlangan reviziya,https://github.com/IQSeC-Lab/LAMDA/tree/7728bfafcd5539a286b5f8c47b6f1e3b2d1f4249/code/dataset_preparation/drebin-feature-extractor,Belgi spetsifikatsiyasi,IQSeC-Lab,,2026-10-23
+drebin,4,Drebin: Effective and Explainable Detection of Android Malware in Your Pocket,https://www.ndss-symposium.org/ndss2014/ndss-2014-programme/drebin-effective-and-explainable-detection-android-malware-your-pocket/,Ilmiy asos; original DREBIN korpusi bevosita olinmagan,Daniel Arp va boshq.,2014,2026-10-23
+pscout,5,PScout: Analyzing the Android Permission Specification,https://security.csl.toronto.edu/blog/wp-publications/auccs2012/,API-ruxsat xaritasining ilmiy kelib chiqishi,"Kathy Wain Yee Au, Yi Fan Zhou, Zhen Huang, David Lie",2012,2026-10-23
+lightgbmpaper,6,LightGBM: A Highly Efficient Gradient Boosting Decision Tree,https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html,Ilmiy maqola,Guolin Ke va boshq.,2017,2026-10-23
+lightgbm,7,LightGBM rasmiy hujjatlari,https://lightgbm.readthedocs.io/en/stable/,Vosita / rasmiy hujjat,,,2026-10-23
+maleval,8,MalEval — ma’lumotlar to‘plami,https://huggingface.co/datasets/Xinzxr/MalEval,APK baholash korpusi,Xinzxr,,2026-10-23
+malevalrepo,9,MalEval: Fine-Grained Malware Behavior Auditing,https://github.com/ZhengXR930/MalEval,Baholash metodologiyasi / rasmiy kod,MalEval mualliflari,2026,2026-10-23
+ashish,10,Android malware research corpus — mahkamlangan reviziya,https://github.com/ashishb/android-malware/tree/3097faef00fb38afaf4bb90e25167907047ec607,Tarixiy APK va LLM dalil parchalari manbasi,,,2026-10-23
+fdroid,11,F-Droid ilovalar katalogi,https://f-droid.org/en/packages/,Bezarar nazoratlarning bir qismi,,,2026-10-23
+fossify,12,Fossify ochiq kodli ilovalari,https://github.com/FossifyOrg,Bezarar nazoratlar,,,2026-10-23
+secuso,13,SECUSO Privacy Friendly QR Scanner,https://github.com/SecUSo/privacy-friendly-qr-scanner,Bezarar nazorat va LLM test parchasi,,,2026-10-23
+qwen,14,Qwen3-4B: bazaviy modelning mahkamlangan reviziyasi,https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c,LLM bazaviy vaznlari,Qwen,,2026-10-23
+lora,15,LoRA: Low-Rank Adaptation of Large Language Models,https://arxiv.org/abs/2106.09685,Ilmiy maqola,Edward J. Hu va boshq.,2021,2026-10-23
+peft,16,Hugging Face PEFT: LoRA,https://huggingface.co/docs/peft/package_reference/lora,Vosita / rasmiy hujjat,,,2026-10-23
+llamacpp,17,"llama.cpp — GGUF konvertori, mahkamlangan reviziya",https://github.com/ggml-org/llama.cpp/blob/1ba568c5ad5c6c718984bd2bf4e7c71485b706f9/convert_lora_to_gguf.py,Vosita / rasmiy hujjat,,,2026-10-23
+ollama,18,Ollama v0.40.5 — model yaratish implementatsiyasi,https://github.com/ollama/ollama/blob/v0.40.5/server/create.go,Vosita / rasmiy hujjat,,,2026-10-23
+androguard,19,Androguard rasmiy repozitoriysi,https://github.com/androguard/androguard,Vosita / rasmiy hujjat,,,2026-10-23
+quark,20,Quark-Engine rasmiy hujjatlari,https://quark-engine.readthedocs.io/en/latest/,Vosita / rasmiy hujjat,,,2026-10-23
+quarkrules,21,Quark qoidalari — mahkamlangan reviziya,https://github.com/quark-engine/quark-rules/tree/80c902f420cf0b7d70ef9e41a9095e445171d01e,Vosita / rasmiy hujjat,,,2026-10-23
+flowdroid,22,FlowDroid: statik ma’lumot oqimini tahlil qilish,https://github.com/secure-software-engineering/FlowDroid,Vosita / rasmiy hujjat,,,2026-10-23
+ghidra,23,Ghidra teskari muhandislik platformasi,https://github.com/NationalSecurityAgency/ghidra,Vosita / rasmiy hujjat,,,2026-10-23
+apkid,24,"APKiD: packer, protector va obfuscator identifikatsiyasi",https://github.com/rednaga/APKiD,Vosita / rasmiy hujjat,,,2026-10-23
+frida,25,Frida: Android dinamik instrumentatsiyasi,https://frida.re/docs/android/,Vosita / rasmiy hujjat,,,2026-10-23
+android,26,Android Emulator buyruq qatori,https://developer.android.com/studio/run/emulator-commandline,Vosita / rasmiy hujjat,,,2026-10-23
+snapshot,27,Android Emulator holat nusxalari,https://developer.android.com/studio/run/emulator-snapshots,Vosita / rasmiy hujjat,,,2026-10-23
+clamav,28,ClamAV rasmiy hujjatlari,https://docs.clamav.net/,Vosita / rasmiy hujjat,,,2026-10-23
+yarax,29,YARA-X rasmiy hujjatlari,https://virustotal.github.io/yara-x/,Vosita / rasmiy hujjat,,,2026-10-23
+yararules,30,Yara-Rules tarixiy Android qoidalari — reviziya,https://github.com/Yara-Rules/rules/tree/0f93570194a80d2f2032869055808b0ddcdfb360/deprecated/Android,Vosita / rasmiy hujjat,,,2026-10-23
+vt,31,VirusTotal: fayl haqidagi ma’lumot API,https://docs.virustotal.com/reference/file-info,Vosita / rasmiy hujjat,,,2026-10-23
+bazaar,32,MalwareBazaar API va metama’lumotlar,https://bazaar.abuse.ch/api/,Vosita / rasmiy hujjat,,,2026-10-23
+circl,33,CIRCL hashlookup,https://circl.lu/services/hashlookup/,Vosita / rasmiy hujjat,,,2026-10-23
+fastapi,34,FastAPI,https://fastapi.tiangolo.com/,Vosita / rasmiy hujjat,,,2026-10-23
+next,35,Next.js,https://nextjs.org/docs,Vosita / rasmiy hujjat,,,2026-10-23
+celery,36,Celery,https://docs.celeryq.dev/en/stable/,Vosita / rasmiy hujjat,,,2026-10-23
+postgres,37,PostgreSQL,https://www.postgresql.org/docs/,Vosita / rasmiy hujjat,,,2026-10-23
+weasy,38,WeasyPrint,https://doc.courtbouillon.org/weasyprint/stable/,Vosita / rasmiy hujjat,,,2026-10-23
+docker,39,Docker konteyner xavfsizligi,https://docs.docker.com/engine/security/,Vosita / rasmiy hujjat,,,2026-10-23
+zazdi,40,Zazdi botnetining FCM orqali aloqasi — original tadqiqot,https://www.sonicwall.com/it-it/blog/the-android-zazdi-botnet-uses-fcm-to-communicate-with-its-infected-bots,Amaliy holatning tashqi tavsifi,SonicWall,2019,2026-10-23
+simplocker,41,Simplocker: new variants — original tadqiqot,https://www.welivesecurity.com/2014/06/25/simplocker-new-variants/,MalEval namunasi uchun tashqi oila tavsifi,ESET,2014,2026-10-23
+tesseract,42,TESSERACT: Eliminating Experimental Bias in Malware Classification across Space and Time,https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury,Baholash dizayni uchun qo‘shimcha ilmiy asos; dastur komponenti emas,Feargus Pendlebury va boshq.,2019,2026-10-23

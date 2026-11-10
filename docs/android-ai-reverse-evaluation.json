@@ -1,0 +1,731 @@
+{
+  "version": "android-reverse-review-v1",
+  "scope": "Four reused development samples, not an independent detection accuracy benchmark. No antivirus, hash-reputation results, classifier scores or family labels were supplied to the model. Raw real-model responses were revalidated with the final deduplication and conservative escalation policy; the prompt and selected static atoms did not change.",
+  "interpretation": "AI produced leads on malware and benign applications. This does not demonstrate improved malware detection accuracy. A benign dynamic-code loader can still require review; review is not a malware verdict. Generated explanations remain fallible.",
+  "results": [
+    {
+      "family": "xHelper",
+      "label": "malware",
+      "sha256": "9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be",
+      "review": {
+        "version": "android-reverse-review-v1",
+        "status": "completed",
+        "review_required": false,
+        "hypotheses": [
+          {
+            "category": "sensitive_data_network",
+            "title": "Sensitive access and networking need data-flow review",
+            "reasoning": "Method r2 uses TelephonyManager.getDeviceId() to extract device ID via reflection, while r8 handles HTTPS connections with URL objects. This combination suggests sensitive data (device ID) being sent over network (r8) without clear encryption or validation.",
+            "benign_alternative": "UMeng SDK's standard device ID handling for analytics, with r8 being a legitimate HTTPS request for data collection.",
+            "verification": "Check if r8's URL uses the device ID from r2 and if the connection is encrypted (TLS) without MITM risks.",
+            "evidence_ids": [
+              "android:9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be"
+            ],
+            "sources": [
+              {
+                "atom_id": "r2",
+                "evidence_id": "android:9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be",
+                "kind": "method",
+                "tags": [
+                  "reflection",
+                  "sensitive_access"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Lcom/umeng/commonsdk/statistics/common/DeviceConfig;->getDBencryptID(Landroid/content/Context;)Ljava/lang/String;",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 64,
+                  "omitted_instructions": 56,
+                  "instructions": [
+                    {
+                      "offset": 36,
+                      "opcode": "move-result",
+                      "operands": "v2"
+                    },
+                    {
+                      "offset": 38,
+                      "opcode": "if-eqz",
+                      "operands": "v2, +052h"
+                    },
+                    {
+                      "offset": 42,
+                      "opcode": "invoke-virtual",
+                      "operands": "v0, Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;"
+                    },
+                    {
+                      "offset": 48,
+                      "opcode": "move-result-object",
+                      "operands": "v1"
+                    },
+                    {
+                      "offset": 50,
+                      "opcode": "move-object",
+                      "operands": "v0, v1"
+                    },
+                    {
+                      "offset": 150,
+                      "opcode": "const/4",
+                      "operands": "v3, 0"
+                    },
+                    {
+                      "offset": 152,
+                      "opcode": "new-array",
+                      "operands": "v3, v3, [Ljava/lang/Object;"
+                    },
+                    {
+                      "offset": 156,
+                      "opcode": "invoke-virtual",
+                      "operands": "v2, v0, v3, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;"
+                    }
+                  ]
+                }
+              },
+              {
+                "atom_id": "r8",
+                "evidence_id": "android:9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be",
+                "kind": "method",
+                "tags": [
+                  "network"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Lcom/umeng/commonsdk/stateless/e;->a([B Ljava/lang/String;)Z",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 197,
+                  "omitted_instructions": 189,
+                  "instructions": [
+                    {
+                      "offset": 150,
+                      "opcode": "move-result-object",
+                      "operands": "v5"
+                    },
+                    {
+                      "offset": 152,
+                      "opcode": "invoke-direct",
+                      "operands": "v3, v5, Ljava/net/URL;-><init>(Ljava/lang/String;)V"
+                    },
+                    {
+                      "offset": 158,
+                      "opcode": "invoke-virtual",
+                      "operands": "v3, v0, Ljava/net/URL;->openConnection(Ljava/net/Proxy;)Ljava/net/URLConnection;"
+                    },
+                    {
+                      "offset": 164,
+                      "opcode": "move-result-object",
+                      "operands": "v0"
+                    },
+                    {
+                      "offset": 166,
+                      "opcode": "check-cast",
+                      "operands": "v0, Ljavax/net/ssl/HttpsURLConnection;"
+                    },
+                    {
+                      "offset": 546,
+                      "opcode": "move-result-object",
+                      "operands": "v3"
+                    },
+                    {
+                      "offset": 548,
+                      "opcode": "invoke-direct",
+                      "operands": "v0, v3, Ljava/net/URL;-><init>(Ljava/lang/String;)V"
+                    },
+                    {
+                      "offset": 554,
+                      "opcode": "invoke-virtual",
+                      "operands": "v0, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;"
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "informational",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          },
+          {
+            "category": "command_execution",
+            "title": "Command execution needs context",
+            "reasoning": "r4 uses ProcessBuilder to start external processes, which could execute shell commands or system commands without user consent.",
+            "benign_alternative": "UMeng SDK's standard process handling for debugging or analytics, with r4 being a legitimate system call.",
+            "verification": "Check if r4's command is a known safe process or if it's used for malicious actions like file access.",
+            "evidence_ids": [
+              "android:9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be"
+            ],
+            "sources": [
+              {
+                "atom_id": "r4",
+                "evidence_id": "android:9ce80c16891cc295d0742378d6b5fad00982aeb5ce7c2e34bac27b5007ea85be",
+                "kind": "method",
+                "tags": [
+                  "command_execution"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Lcom/umeng/commonsdk/internal/utils/d;->b()Ljava/lang/String;",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 38,
+                  "omitted_instructions": 33,
+                  "instructions": [
+                    {
+                      "offset": 30,
+                      "opcode": "new-instance",
+                      "operands": "v2, Ljava/lang/ProcessBuilder;"
+                    },
+                    {
+                      "offset": 34,
+                      "opcode": "invoke-direct",
+                      "operands": "v2, v1, Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V"
+                    },
+                    {
+                      "offset": 40,
+                      "opcode": "invoke-virtual",
+                      "operands": "v2, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;"
+                    },
+                    {
+                      "offset": 46,
+                      "opcode": "move-result-object",
+                      "operands": "v1"
+                    },
+                    {
+                      "offset": 48,
+                      "opcode": "invoke-virtual",
+                      "operands": "v1, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;"
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "informational",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          }
+        ],
+        "warnings": [],
+        "evidence_atoms_reviewed": 9,
+        "omitted_items": 32,
+        "interpretation": "AI hypotheses, not verified malicious behavior. Citations and minimum evidence types were checked; generated explanations can be wrong. No hypothesis is not a safety result.",
+        "score_effect": 0
+      },
+      "raw": {
+        "reverse_hypotheses": [
+          {
+            "lead_id": "sensitive_data_network@r2,r8",
+            "reasoning": "Method r2 uses TelephonyManager.getDeviceId() to extract device ID via reflection, while r8 handles HTTPS connections with URL objects. This combination suggests sensitive data (device ID) being sent over network (r8) without clear encryption or validation.",
+            "benign_alternative": "UMeng SDK's standard device ID handling for analytics, with r8 being a legitimate HTTPS request for data collection.",
+            "verification": "Check if r8's URL uses the device ID from r2 and if the connection is encrypted (TLS) without MITM risks."
+          },
+          {
+            "lead_id": "sensitive_data_network@r3,r8",
+            "reasoning": "Method r3 extracts subscriber ID via TelephonyManager.getSubscriberId(), which is sensitive, and r8 handles HTTPS connections. This indicates potential exfiltration of subscriber ID over network.",
+            "benign_alternative": "UMeng SDK's standard subscriber ID handling for analytics, with r8 being a legitimate HTTPS request for data collection.",
+            "verification": "Check if r8's URL includes subscriber ID from r3 and if the connection is encrypted (TLS) without MITM risks."
+          },
+          {
+            "lead_id": "command_execution@r4",
+            "reasoning": "r4 uses ProcessBuilder to start external processes, which could execute shell commands or system commands without user consent.",
+            "benign_alternative": "UMeng SDK's standard process handling for debugging or analytics, with r4 being a legitimate system call.",
+            "verification": "Check if r4's command is a known safe process or if it's used for malicious actions like file access."
+          }
+        ]
+      },
+      "usage": {
+        "model": "qwen3:4b",
+        "total_duration": 214461798826,
+        "prompt_eval_count": 3624,
+        "eval_count": 379
+      },
+      "seconds": 214.47,
+      "coverage_warnings": []
+    },
+    {
+      "family": "fake_bankers",
+      "label": "malware",
+      "sha256": "79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9",
+      "review": {
+        "version": "android-reverse-review-v1",
+        "status": "completed",
+        "review_required": false,
+        "hypotheses": [
+          {
+            "category": "command_execution",
+            "title": "Command execution needs context",
+            "reasoning": "Method r3 uses ProcessBuilder to execute shell commands via File parameter. This is a direct command execution risk.",
+            "benign_alternative": "Legitimate app using ProcessBuilder for debugging or system commands (e.g., Android Studio).",
+            "verification": "Check if the method is called with user-provided paths or if it's part of a normal app workflow.",
+            "evidence_ids": [
+              "android:79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9"
+            ],
+            "sources": [
+              {
+                "atom_id": "r3",
+                "evidence_id": "android:79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9",
+                "kind": "method",
+                "tags": [
+                  "command_execution"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Lcom/specgamer/arcappmb/a;->a(Ljava/io/File;)Landroid/net/Uri;",
+                    "scope": "application"
+                  },
+                  "instruction_count": 26,
+                  "omitted_instructions": 21,
+                  "instructions": [
+                    {
+                      "offset": 58,
+                      "opcode": "new-instance",
+                      "operands": "v1, Ljava/lang/ProcessBuilder;"
+                    },
+                    {
+                      "offset": 62,
+                      "opcode": "invoke-direct",
+                      "operands": "v1, v0, Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V"
+                    },
+                    {
+                      "offset": 68,
+                      "opcode": "invoke-virtual",
+                      "operands": "v1, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;"
+                    },
+                    {
+                      "offset": 74,
+                      "opcode": "invoke-static",
+                      "operands": "v3, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;"
+                    },
+                    {
+                      "offset": 80,
+                      "opcode": "move-result-object",
+                      "operands": "v3"
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "informational",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          },
+          {
+            "category": "sensitive_data_network",
+            "title": "Sensitive access and networking need data-flow review",
+            "reasoning": "r2 uses ContentResolver.query with sensitive permissions and r6 makes HTTP requests. This could indicate data exfiltration.",
+            "benign_alternative": "App using ContentResolver for local data access and HTTP for normal network operations (e.g., app updates).",
+            "verification": "Inspect network traffic for unusual domains or data patterns; check if sensitive data is passed in HTTP requests.",
+            "evidence_ids": [
+              "android:79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9"
+            ],
+            "sources": [
+              {
+                "atom_id": "r2",
+                "evidence_id": "android:79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9",
+                "kind": "method",
+                "tags": [
+                  "sensitive_access"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Landroid/support/v4/e/b;->a(Landroid/content/Context; Landroid/support/v4/e/a; Ljava/lang/String; Landroid/os/CancellationSignal;)[Landroid/support/v4/e/b$b;",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 177,
+                  "omitted_instructions": 169,
+                  "instructions": [
+                    {
+                      "offset": 224,
+                      "opcode": "move-object",
+                      "operands": "v5, v11"
+                    },
+                    {
+                      "offset": 226,
+                      "opcode": "move-object/from16",
+                      "operands": "v9, v23"
+                    },
+                    {
+                      "offset": 230,
+                      "opcode": "invoke-virtual/range",
+                      "operands": "v3 ... v9, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String; Landroid/os/CancellationSignal;)Landroid/database/Cursor;"
+                    },
+                    {
+                      "offset": 236,
+                      "opcode": "move-result-object",
+                      "operands": "v3"
+                    },
+                    {
+                      "offset": 238,
+                      "opcode": "move-object",
+                      "operands": "v10, v3"
+                    },
+                    {
+                      "offset": 332,
+                      "opcode": "move-object",
+                      "operands": "v4, v2"
+                    },
+                    {
+                      "offset": 334,
+                      "opcode": "move-object",
+                      "operands": "v5, v11"
+                    },
+                    {
+                      "offset": 336,
+                      "opcode": "invoke-virtual/range",
+                      "operands": "v3 ... v8, Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+                    }
+                  ]
+                }
+              },
+              {
+                "atom_id": "r6",
+                "evidence_id": "android:79866c174dd807159ea626f530ed610ee9330f8c44aff6c29c35febf19ec21f9",
+                "kind": "method",
+                "tags": [
+                  "network"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Lcom/specgamer/arcappmb/DownloadService;->onHandleIntent(Landroid/content/Intent;)V",
+                    "scope": "application"
+                  },
+                  "instruction_count": 111,
+                  "omitted_instructions": 103,
+                  "instructions": [
+                    {
+                      "offset": 24,
+                      "opcode": "new-instance",
+                      "operands": "v2, Ljava/net/URL;"
+                    },
+                    {
+                      "offset": 28,
+                      "opcode": "invoke-direct",
+                      "operands": "v2, v14, Ljava/net/URL;-><init>(Ljava/lang/String;)V"
+                    },
+                    {
+                      "offset": 34,
+                      "opcode": "invoke-virtual",
+                      "operands": "v2, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;"
+                    },
+                    {
+                      "offset": 40,
+                      "opcode": "move-result-object",
+                      "operands": "v2"
+                    },
+                    {
+                      "offset": 42,
+                      "opcode": "check-cast",
+                      "operands": "v2, Ljava/net/HttpURLConnection;"
+                    },
+                    {
+                      "offset": 50,
+                      "opcode": "invoke-virtual",
+                      "operands": "v2, v3, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V"
+                    },
+                    {
+                      "offset": 58,
+                      "opcode": "invoke-virtual",
+                      "operands": "v2, v3, Ljava/net/HttpURLConnection;->setDoOutput(Z)V"
+                    },
+                    {
+                      "offset": 68,
+                      "opcode": "invoke-virtual",
+                      "operands": "v2, v4, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V"
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "informational",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          }
+        ],
+        "warnings": [],
+        "evidence_atoms_reviewed": 9,
+        "omitted_items": 24,
+        "interpretation": "AI hypotheses, not verified malicious behavior. Citations and minimum evidence types were checked; generated explanations can be wrong. No hypothesis is not a safety result.",
+        "score_effect": 0
+      },
+      "raw": {
+        "reverse_hypotheses": [
+          {
+            "lead_id": "command_execution@r3",
+            "reasoning": "Method r3 uses ProcessBuilder to execute shell commands via File parameter. This is a direct command execution risk.",
+            "benign_alternative": "Legitimate app using ProcessBuilder for debugging or system commands (e.g., Android Studio).",
+            "verification": "Check if the method is called with user-provided paths or if it's part of a normal app workflow."
+          },
+          {
+            "lead_id": "sensitive_data_network@r2,r6",
+            "reasoning": "r2 uses ContentResolver.query with sensitive permissions and r6 makes HTTP requests. This could indicate data exfiltration.",
+            "benign_alternative": "App using ContentResolver for local data access and HTTP for normal network operations (e.g., app updates).",
+            "verification": "Inspect network traffic for unusual domains or data patterns; check if sensitive data is passed in HTTP requests."
+          },
+          {
+            "lead_id": "sensitive_data_network@r7,r6",
+            "reasoning": "r7 processes location data (latitude/longitude) and r6 makes HTTP requests. This combination suggests location data exfiltration.",
+            "benign_alternative": "App using location services for features like maps or geofencing.",
+            "verification": "Check if location data is sent to a known server or if the HTTP requests include location coordinates."
+          }
+        ]
+      },
+      "usage": {
+        "model": "qwen3:4b",
+        "total_duration": 208862204898,
+        "prompt_eval_count": 3931,
+        "eval_count": 313
+      },
+      "seconds": 208.87,
+      "coverage_warnings": []
+    },
+    {
+      "family": "FossifyOrg/Calculator",
+      "label": "benign",
+      "sha256": "7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed",
+      "review": {
+        "version": "android-reverse-review-v1",
+        "status": "completed",
+        "review_required": false,
+        "hypotheses": [
+          {
+            "category": "accessibility_control",
+            "title": "Accessibility control needs intent review",
+            "reasoning": "Method `LH1/a;->onClick(Landroid/view/View;)V` uses `AccessibilityNodeInfo.performAction` with `ACTION_ACCESSIBILITY_EVENT` (common in accessibility attacks). This could be a malicious accessibility control to interact with system accessibility services.",
+            "benign_alternative": "Legitimate accessibility control for UI interactions (e.g., screen readers).",
+            "verification": "Check if `v3` (the `AccessibilityNodeInfo` object) is from a trusted source or if the method is called from a legitimate UI context.",
+            "evidence_ids": [
+              "android:7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed"
+            ],
+            "sources": [
+              {
+                "atom_id": "r3",
+                "evidence_id": "android:7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed",
+                "kind": "method",
+                "tags": [
+                  "accessibility_control"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "LH1/a;->onClick(Landroid/view/View;)V",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 10,
+                  "omitted_instructions": 6,
+                  "instructions": [
+                    {
+                      "offset": 28,
+                      "opcode": "iget-object",
+                      "operands": "v1, v2, LH1/a;->e LH1/g;"
+                    },
+                    {
+                      "offset": 32,
+                      "opcode": "iget-object",
+                      "operands": "v1, v1, LH1/g;->a Landroid/view/accessibility/AccessibilityNodeInfo;"
+                    },
+                    {
+                      "offset": 36,
+                      "opcode": "invoke-virtual",
+                      "operands": "v1, v0, v3, Landroid/view/accessibility/AccessibilityNodeInfo;->performAction(I Landroid/os/Bundle;)Z"
+                    },
+                    {
+                      "offset": 42,
+                      "opcode": "return-void",
+                      "operands": ""
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "informational",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          }
+        ],
+        "warnings": [],
+        "evidence_atoms_reviewed": 9,
+        "omitted_items": 32,
+        "interpretation": "AI hypotheses, not verified malicious behavior. Citations and minimum evidence types were checked; generated explanations can be wrong. No hypothesis is not a safety result.",
+        "score_effect": 0
+      },
+      "raw": {
+        "reverse_hypotheses": [
+          {
+            "lead_id": "accessibility_control@r3",
+            "reasoning": "Method `LH1/a;->onClick(Landroid/view/View;)V` uses `AccessibilityNodeInfo.performAction` with `ACTION_ACCESSIBILITY_EVENT` (common in accessibility attacks). This could be a malicious accessibility control to interact with system accessibility services.",
+            "benign_alternative": "Legitimate accessibility control for UI interactions (e.g., screen readers).",
+            "verification": "Check if `v3` (the `AccessibilityNodeInfo` object) is from a trusted source or if the method is called from a legitimate UI context."
+          }
+        ]
+      },
+      "usage": {
+        "model": "qwen3:4b",
+        "total_duration": 154885824339,
+        "prompt_eval_count": 3817,
+        "eval_count": 148
+      },
+      "seconds": 164.89,
+      "coverage_warnings": [
+        "Embedded native strings inspected; native code is not decompiled: 4"
+      ]
+    },
+    {
+      "family": "SECUSO/privacy-friendly-qr-scanner",
+      "label": "benign",
+      "sha256": "f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d",
+      "review": {
+        "version": "android-reverse-review-v1",
+        "status": "completed",
+        "review_required": true,
+        "hypotheses": [
+          {
+            "category": "dynamic_payload",
+            "title": "Dynamically loaded code needs inspection",
+            "reasoning": "Method r5 uses MultiDex to load additional dex files from disk. This could allow dynamic code injection, a common malware technique to evade detection. The method calls `loadDex` with a file path, suggesting it might load malicious payloads from external storage.",
+            "benign_alternative": "The app uses MultiDex for normal Android app architecture to handle large codebases, which is a legitimate practice for apps with many modules.",
+            "verification": "Check if the method is called with a file path from a known malicious source or if the app has permissions to access restricted storage areas. Also, verify if the loaded dex files contain suspicious code patterns.",
+            "evidence_ids": [
+              "android:f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d"
+            ],
+            "sources": [
+              {
+                "atom_id": "r5",
+                "evidence_id": "android:f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d",
+                "kind": "method",
+                "tags": [
+                  "dynamic_loading"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Landroidx/multidex/MultiDex$V14;->makeDexElements(Ljava/util/List;)[Ljava/lang/Object;",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 22,
+                  "omitted_instructions": 17,
+                  "instructions": [
+                    {
+                      "offset": 44,
+                      "opcode": "invoke-static",
+                      "operands": "v4, Landroidx/multidex/MultiDex$V14;->optimizedPathFor(Ljava/io/File;)Ljava/lang/String;"
+                    },
+                    {
+                      "offset": 50,
+                      "opcode": "move-result-object",
+                      "operands": "v7"
+                    },
+                    {
+                      "offset": 52,
+                      "opcode": "invoke-static",
+                      "operands": "v6, v7, v2, Ldalvik/system/DexFile;->loadDex(Ljava/lang/String; Ljava/lang/String; I)Ldalvik/system/DexFile;"
+                    },
+                    {
+                      "offset": 58,
+                      "opcode": "move-result-object",
+                      "operands": "v6"
+                    },
+                    {
+                      "offset": 60,
+                      "opcode": "invoke-interface",
+                      "operands": "v5, v4, v6, Landroidx/multidex/MultiDex$V14$ElementConstructor;->newInstance(Ljava/io/File; Ldalvik/system/DexFile;)Ljava/lang/Object;"
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "review",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          },
+          {
+            "category": "accessibility_control",
+            "title": "Accessibility control needs intent review",
+            "reasoning": "Method r4 uses `AccessibilityNodeInfoCompat.performAction` to interact with accessibility services. This could be used to automate UI interactions, potentially for malicious purposes like bypassing security checks or stealing data.",
+            "benign_alternative": "The app might be using this for legitimate accessibility features, such as helping users with disabilities interact with the UI.",
+            "verification": "Check if the method is called with specific accessibility actions that are known to be malicious (e.g., actions that require user interaction or access to sensitive data). Also, verify if the app has the necessary permissions for accessibility services.",
+            "evidence_ids": [
+              "android:f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d"
+            ],
+            "sources": [
+              {
+                "atom_id": "r4",
+                "evidence_id": "android:f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d",
+                "kind": "method",
+                "tags": [
+                  "accessibility_control"
+                ],
+                "fact": {
+                  "location": {
+                    "member": "classes.dex",
+                    "method": "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->performAction(I)Z",
+                    "scope": "dependency_or_other"
+                  },
+                  "instruction_count": 4,
+                  "omitted_instructions": 0,
+                  "instructions": [
+                    {
+                      "offset": 0,
+                      "opcode": "iget-object",
+                      "operands": "v0, v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->mInfo Landroid/view/accessibility/AccessibilityNodeInfo;"
+                    },
+                    {
+                      "offset": 4,
+                      "opcode": "invoke-virtual",
+                      "operands": "v0, v2, Landroid/view/accessibility/AccessibilityNodeInfo;->performAction(I)Z"
+                    },
+                    {
+                      "offset": 10,
+                      "opcode": "move-result",
+                      "operands": "v2"
+                    },
+                    {
+                      "offset": 12,
+                      "opcode": "return",
+                      "operands": "v2"
+                    }
+                  ]
+                }
+              }
+            ],
+            "status": "hypothesis",
+            "review_priority": "informational",
+            "evidence_boundary": "Static API references; execution, data flow and malicious intent remain unproven."
+          }
+        ],
+        "warnings": [],
+        "evidence_atoms_reviewed": 9,
+        "omitted_items": 32,
+        "interpretation": "AI hypotheses, not verified malicious behavior. Citations and minimum evidence types were checked; generated explanations can be wrong. No hypothesis is not a safety result.",
+        "score_effect": 0
+      },
+      "raw": {
+        "reverse_hypotheses": [
+          {
+            "lead_id": "dynamic_payload@r5",
+            "reasoning": "Method r5 uses MultiDex to load additional dex files from disk. This could allow dynamic code injection, a common malware technique to evade detection. The method calls `loadDex` with a file path, suggesting it might load malicious payloads from external storage.",
+            "benign_alternative": "The app uses MultiDex for normal Android app architecture to handle large codebases, which is a legitimate practice for apps with many modules.",
+            "verification": "Check if the method is called with a file path from a known malicious source or if the app has permissions to access restricted storage areas. Also, verify if the loaded dex files contain suspicious code patterns."
+          },
+          {
+            "lead_id": "accessibility_control@r4",
+            "reasoning": "Method r4 uses `AccessibilityNodeInfoCompat.performAction` to interact with accessibility services. This could be used to automate UI interactions, potentially for malicious purposes like bypassing security checks or stealing data.",
+            "benign_alternative": "The app might be using this for legitimate accessibility features, such as helping users with disabilities interact with the UI.",
+            "verification": "Check if the method is called with specific accessibility actions that are known to be malicious (e.g., actions that require user interaction or access to sensitive data). Also, verify if the app has the necessary permissions for accessibility services."
+          }
+        ]
+      },
+      "usage": {
+        "model": "qwen3:4b",
+        "total_duration": 202402865363,
+        "prompt_eval_count": 3549,
+        "eval_count": 312
+      },
+      "seconds": 219.17,
+      "coverage_warnings": []
+    }
+  ]
+}

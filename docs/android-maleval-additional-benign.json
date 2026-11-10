@@ -1,0 +1,59 @@
+{
+  "scope": "Five previously used benign regression controls; not fresh accuracy evidence.",
+  "samples": [
+    {
+      "sha256": "7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed",
+      "source": "https://github.com/FossifyOrg/Calculator/releases/download/1.4.0/calculator-10-foss-release.apk",
+      "independent_score": 0,
+      "behavior_findings": [],
+      "coverage_warnings": [
+        "Bounded Android call-path budget reached",
+        "Embedded native strings inspected; native code is not decompiled: 4"
+      ],
+      "seconds": 38.6721861329861
+    },
+    {
+      "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
+      "source": "https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk",
+      "independent_score": 0,
+      "behavior_findings": [],
+      "coverage_warnings": [
+        "Bounded Android call-path budget reached",
+        "Embedded native strings inspected; native code is not decompiled: 4"
+      ],
+      "seconds": 68.45428857201478
+    },
+    {
+      "sha256": "ee8d6f2121a432181ff0108808c9813883f5065facb944343d3bfde32e770d25",
+      "source": "https://github.com/FossifyOrg/Voice-Recorder/releases/download/1.7.3/voicerecorder-20-foss-release.apk",
+      "independent_score": 0,
+      "behavior_findings": [],
+      "coverage_warnings": [
+        "Bounded Android call-path budget reached",
+        "Embedded native strings inspected; native code is not decompiled: 8"
+      ],
+      "seconds": 71.81932975398377
+    },
+    {
+      "sha256": "f0f5bc0d6aae419e8c0490c93ad6c024adc6cdc8eafd4bc8918056393bc7622d",
+      "source": "https://github.com/SecUSo/privacy-friendly-qr-scanner/releases/download/v4.6.19/pfa-qr-scanner-release-v4.6.19.apk",
+      "independent_score": 0,
+      "behavior_findings": [],
+      "coverage_warnings": [],
+      "seconds": 134.67111852497328
+    },
+    {
+      "sha256": "d5aec9fa1e02718743c216193006bfa0ba71a6ade74504d06e046a66b29ed4b8",
+      "source": "https://github.com/Arcticons-Team/Arcticons/releases/download/15.3.2/Arcticons-15.3.2-dayNight-release.apk",
+      "independent_score": 0,
+      "behavior_findings": [],
+      "coverage_warnings": [
+        "Android string/method/indicator inspection budget reached",
+        "Asset text inspection size limit: assets/appfilter.xml",
+        "Asset text inspection size limit: assets/icon_config.xml",
+        "Learned classification used incomplete DEX inspection; hidden code remains unassessed"
+      ],
+      "seconds": 51.809324266039766
+    }
+  ]
+}

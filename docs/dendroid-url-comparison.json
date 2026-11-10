@@ -1,0 +1,18 @@
+[
+  {
+    "stack": "native",
+    "source_sha256": "099a57328de9335c524f44514e225d50731c808145221affdd684d8b4dad5a1d",
+    "decoded_server_literal_in_app_and_pdf": true,
+    "dex_string_index": 1931,
+    "evidence_id": "fd35d945-fca7-5a8d-aaa4-54d82d9501c1",
+    "classification": "Static server configuration candidate; no runtime connection observed"
+  },
+  {
+    "stack": "compose",
+    "source_sha256": "099a57328de9335c524f44514e225d50731c808145221affdd684d8b4dad5a1d",
+    "decoded_server_literal_in_app_and_pdf": true,
+    "dex_string_index": 1931,
+    "evidence_id": "5c09723d-14dc-52f9-9b9f-89199fe86190",
+    "classification": "Static server configuration candidate; no runtime connection observed"
+  }
+]

@@ -1,0 +1,58 @@
+[project]
+name = "aegisre"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+ "fastapi",
+ "uvicorn[standard]",
+ "pydantic-settings",
+ "sqlalchemy>=2",
+ "alembic",
+ "psycopg[binary]",
+ "celery[redis]",
+ "python-multipart",
+ "argon2-cffi",
+ "httpx",
+ "python-magic",
+ "yara-x",
+ "jinja2",
+ "weasyprint",
+ "psutil",
+ "pyzipper",
+ "androguard>=4.1.3,<5",
+ "tldextract>=5,<6",
+ "quark-engine==26.10.1",
+ "scapy>=2.6,<3",
+ "frida==17.24.3",
+ "apkid==3.1.0",
+ "lightgbm==4.7.0",
+]
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "pypdf",
+    "playwright",
+    "pip-audit",
+    "scikit-learn>=1.9.1",
+    "pyarrow>=26.0.0",
+]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live: requires a running external service"]
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]

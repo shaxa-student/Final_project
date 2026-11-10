@@ -1,0 +1,516 @@
+{
+  "validated_at": "2026-10-19T17:31:29.594761+00:00",
+  "readiness": "NOT VALIDATED FOR 90-98% DETECTION; analyst triage only",
+  "checks": {
+    "backend_tests": 130,
+    "frontend_tests": 4,
+    "ruff": "pass",
+    "mypy": "pass",
+    "frontend_lint": "pass",
+    "typescript": "pass",
+    "production_build": "pass"
+  },
+  "catalog": {
+    "source": "https://bazaar.abuse.ch/export/csv/full/",
+    "export_sha256": "ad21488f9ce1ccc04e72e63b311b8d6a481e24c6ba2671f4de72bb7931a6ecb7",
+    "imported_at": "1792429549.7801042",
+    "schema": "android-catalog-1",
+    "unique_android_hashes": 9867
+  },
+  "encrypted_delay_control": [
+    {
+      "api": 28,
+      "status": "completed",
+      "guest": "Android API 28 / x86_64",
+      "phases": [
+        {
+          "name": "baseline_ui",
+          "duration_seconds": 45
+        },
+        {
+          "name": "instrumented_accelerated",
+          "duration_seconds": 90,
+          "status": "completed"
+        }
+      ],
+      "coverage_warnings": [],
+      "payloads": [
+        {
+          "kind": "decrypted_bytes",
+          "size": 764,
+          "sha256": "d0ec0530c53b1e43c7804da170c1336b5d91ed184f8c6a06ec35e7d7f8aa8278",
+          "url_literals": [
+            "https://probe.invalid/activated-after-decryption"
+          ],
+          "is_dex": true,
+          "parsed_dex": true,
+          "class_count": 1,
+          "truncated": false,
+          "observations": 3
+        },
+        {
+          "kind": "memory_dex",
+          "size": 764,
+          "sha256": "d0ec0530c53b1e43c7804da170c1336b5d91ed184f8c6a06ec35e7d7f8aa8278",
+          "url_literals": [
+            "https://probe.invalid/activated-after-decryption"
+          ],
+          "is_dex": true,
+          "parsed_dex": true,
+          "class_count": 1,
+          "truncated": false,
+          "observations": 6
+        }
+      ],
+      "interventions": [
+        {
+          "kind": "delay_intervention",
+          "detail": {
+            "api": "java.lang.Thread.sleep",
+            "requested_ms": 120000,
+            "effective_ms": 2000
+          },
+          "phase": "instrumented_accelerated"
+        },
+        {
+          "kind": "delay_intervention",
+          "detail": {
+            "api": "java.lang.Thread.sleep",
+            "requested_ms": 120000,
+            "effective_ms": 2000
+          },
+          "phase": "instrumented_accelerated"
+        },
+        {
+          "kind": "delay_intervention",
+          "detail": {
+            "api": "java.lang.Thread.sleep",
+            "requested_ms": 120000,
+            "effective_ms": 2000
+          },
+          "phase": "instrumented_accelerated"
+        }
+      ],
+      "guest_policy": "SELinux relaxed only for the instrumented follow-up; baseline uses the normal guest policy",
+      "raw_sha256": "8dc9c83f6604266f8ddd49a2cb76abecb791f5795dbdd6d69e7a610e3b246152"
+    },
+    {
+      "api": 36,
+      "status": "completed",
+      "guest": "Android API 36 / x86_64",
+      "phases": [
+        {
+          "name": "baseline_ui",
+          "duration_seconds": 45
+        },
+        {
+          "name": "instrumented_accelerated",
+          "duration_seconds": 90,
+          "status": "completed"
+        }
+      ],
+      "coverage_warnings": [],
+      "payloads": [
+        {
+          "kind": "decrypted_bytes",
+          "size": 764,
+          "sha256": "d0ec0530c53b1e43c7804da170c1336b5d91ed184f8c6a06ec35e7d7f8aa8278",
+          "url_literals": [
+            "https://probe.invalid/activated-after-decryption"
+          ],
+          "is_dex": true,
+          "parsed_dex": true,
+          "class_count": 1,
+          "truncated": false,
+          "observations": 1
+        },
+        {
+          "kind": "memory_dex",
+          "size": 764,
+          "sha256": "d0ec0530c53b1e43c7804da170c1336b5d91ed184f8c6a06ec35e7d7f8aa8278",
+          "url_literals": [
+            "https://probe.invalid/activated-after-decryption"
+          ],
+          "is_dex": true,
+          "parsed_dex": true,
+          "class_count": 1,
+          "truncated": false,
+          "observations": 3
+        }
+      ],
+      "interventions": [
+        {
+          "kind": "delay_intervention",
+          "detail": {
+            "api": "java.lang.Thread.sleep",
+            "requested_ms": 120000,
+            "effective_ms": 2000
+          },
+          "phase": "instrumented_accelerated"
+        },
+        {
+          "kind": "delay_intervention",
+          "detail": {
+            "api": "java.lang.Thread.sleep",
+            "requested_ms": 8000,
+            "effective_ms": 2000
+          },
+          "phase": "instrumented_accelerated"
+        },
+        {
+          "kind": "delay_intervention",
+          "detail": {
+            "api": "java.lang.Thread.sleep",
+            "requested_ms": 5997,
+            "effective_ms": 2000
+          },
+          "phase": "instrumented_accelerated"
+        }
+      ],
+      "guest_policy": "SELinux relaxed only for the instrumented follow-up; baseline uses the normal guest policy",
+      "raw_sha256": "5d81af147fccd29fc936bd53d1acb1ee0742d445e1ec5dbbd83a17bb9a79dc66"
+    }
+  ],
+  "malware_runtime_regressions": [
+    {
+      "variant": "standard",
+      "package": "com.parental.control.v4",
+      "info": {
+        "guest": "Android API 28 / x86_64",
+        "api_level": 28,
+        "duration_seconds": 150,
+        "phases": [
+          {
+            "name": "baseline_ui",
+            "duration_seconds": 45
+          },
+          {
+            "name": "instrumented_accelerated",
+            "duration_seconds": 100,
+            "status": "partial"
+          }
+        ],
+        "launch": "  bash arg: -p\n  bash arg: com.parental.control.v4\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\nEvents injected: 1\n## Network stats: elapsed time=21ms (0ms mobile, 0ms wifi, 21ms not connected)\n",
+        "launch_succeeded": true,
+        "install": "Performing Streamed Install\nSuccess\n"
+      },
+      "coverage_warnings": [
+        "Observer detach deadline exceeded"
+      ],
+      "instrumentation_status": "partial",
+      "instrumentation_warnings": [
+        "Observer detach deadline exceeded"
+      ],
+      "captured_payloads": 0,
+      "timing_interventions": 20,
+      "limitations": [
+        "Observer detach deadline exceeded",
+        "Bounded multi-phase observation in an x86_64 Android API 28 guest; incompatible or emulator-aware apps may not exercise their payload.",
+        "No internet/LAN access. Network packets are attempted guest traffic and may include Android background services; not automatically attributed C2.",
+        "Only selected Java APIs in the instrumented primary process are hooked; this is not complete behavior coverage."
+      ],
+      "raw_sha256": "ef2f6ad288f3dcaaa8140a859da5c1567715796df002eab8eedd105f393cc448"
+    },
+    {
+      "variant": "protected",
+      "package": "com.parental.control.v4",
+      "info": {
+        "guest": "Android API 28 / x86_64",
+        "api_level": 28,
+        "duration_seconds": 145,
+        "phases": [
+          {
+            "name": "baseline_ui",
+            "duration_seconds": 45
+          },
+          {
+            "name": "instrumented_accelerated",
+            "duration_seconds": 90,
+            "status": "completed"
+          }
+        ],
+        "launch": "  bash arg: -p\n  bash arg: com.parental.control.v4\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\nEvents injected: 1\n## Network stats: elapsed time=164ms (0ms mobile, 0ms wifi, 164ms not connected)\n",
+        "launch_succeeded": true,
+        "install": "Performing Streamed Install\nSuccess\n"
+      },
+      "coverage_warnings": [
+        "Android reported a service startup failure; background behavior may not have run.",
+        "Android reported a runtime DEX checksum mismatch; protected code may not have loaded fully."
+      ],
+      "instrumentation_status": "completed",
+      "instrumentation_warnings": [],
+      "captured_payloads": 2,
+      "timing_interventions": 3,
+      "limitations": [
+        "Android reported a service startup failure; background behavior may not have run.",
+        "Android reported a runtime DEX checksum mismatch; protected code may not have loaded fully.",
+        "Bounded multi-phase observation in an x86_64 Android API 28 guest; incompatible or emulator-aware apps may not exercise their payload.",
+        "No internet/LAN access. Network packets are attempted guest traffic and may include Android background services; not automatically attributed C2.",
+        "Only selected Java APIs in the instrumented primary process are hooked; this is not complete behavior coverage."
+      ],
+      "raw_sha256": "fb31694cb53389a42b9f26e2f49abb9d26cdd9340b80a29b42b9ecddf65d8027"
+    }
+  ],
+  "workflows": [
+    {
+      "stack": "native",
+      "sample_id": "b60b96f4-8b20-45b4-9e1b-d3712354f0b2",
+      "analysis_id": "698836d9-01c0-4f74-89c5-0ecb0736cb64",
+      "runtime_id": "2f6630a6-1763-52e4-b503-3fa05200f0c5",
+      "runtime_status": "completed",
+      "instrumentation_status": "completed",
+      "coverage_warnings": [],
+      "risk_score": 35,
+      "assurance": {
+        "version": "assurance-1",
+        "decision": "review",
+        "title": "Suspicious evidence \u2014 analyst review required",
+        "safe_to_install": false,
+        "coverage_gaps": [
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "Dynamically loaded code may be absent from static analysis"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App code checks for a debugger; runtime observations may differ"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "Decryption and indirect execution occur in the same method"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "Scheduling/delay and sensitive execution share a method"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App protection/analysis resistance: Debug.isDebuggerConnected() check"
+          }
+        ],
+        "recommendation": "Keep this APK isolated; do not install it on a personal or production device based on this scan alone.",
+        "reliability": {
+          "validated": false,
+          "percentage": null,
+          "reason": "No representative independent benchmark establishes a 90\u201398% detection or safety guarantee."
+        }
+      },
+      "ai_status": "completed",
+      "ai_runtime_id": "2f6630a6-1763-52e4-b503-3fa05200f0c5",
+      "report_id": "262e5b13-6c2a-4367-a8a3-3099293a580c",
+      "download": "/home/arcanum/Downloads/AegisRE-Android-assurance-native.pdf",
+      "observed_phases": [
+        "Complete"
+      ],
+      "browser_errors": [],
+      "mobile_overflow": false,
+      "automatic_report_id": "ff2a231c-c4ac-5a1c-add2-20cc57aabeb0",
+      "report_layout_refresh": true
+    },
+    {
+      "stack": "compose",
+      "sample_id": "39e9e48d-610b-41ae-be64-11e6ebef6ad5",
+      "analysis_id": "2f5fbca9-1a52-4cc5-a247-e74504e7ad86",
+      "runtime_id": "58527725-684d-5440-a831-62f5f8021925",
+      "runtime_status": "completed",
+      "instrumentation_status": "completed",
+      "coverage_warnings": [
+        "Android reported a service startup failure; background behavior may not have run.",
+        "Android reported a runtime DEX checksum mismatch; protected code may not have loaded fully."
+      ],
+      "risk_score": 100,
+      "assurance": {
+        "version": "assurance-1",
+        "decision": "quarantine",
+        "title": "Keep quarantined \u2014 high-risk evidence",
+        "safe_to_install": false,
+        "coverage_gaps": [
+          {
+            "name": "android",
+            "status": "limited",
+            "reason": "Non-namespaced manifest attributes recovered; Android runtime interpretation requires verification: enabled, exported, minSdkVersion, name, permission, targetSdkVersion"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "Device-property reads and emulator markers share a method; guest behavior may differ"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App protection/analysis resistance: illegal class name"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App protection/analysis resistance: Build.MODEL check, Build.PRODUCT check, Build.HARDWARE check"
+          },
+          {
+            "name": "concealment",
+            "status": "review",
+            "reason": "App protection/analysis resistance: DexGuard"
+          },
+          {
+            "name": "runtime",
+            "status": "limited",
+            "reason": "Android reported a service startup failure; background behavior may not have run."
+          },
+          {
+            "name": "runtime",
+            "status": "limited",
+            "reason": "Android reported a runtime DEX checksum mismatch; protected code may not have loaded fully."
+          }
+        ],
+        "recommendation": "Keep this APK isolated; do not install it on a personal or production device based on this scan alone.",
+        "reliability": {
+          "validated": false,
+          "percentage": null,
+          "reason": "No representative independent benchmark establishes a 90\u201398% detection or safety guarantee."
+        }
+      },
+      "ai_status": "completed",
+      "ai_runtime_id": "58527725-684d-5440-a831-62f5f8021925",
+      "report_id": "ad1c1b1d-c8fd-4ebb-81c7-dcd1c96f6867",
+      "download": "/home/arcanum/Downloads/AegisRE-Android-assurance-compose.pdf",
+      "observed_phases": [
+        "AI analysis",
+        "Android VM analysis",
+        "Checking for malware",
+        "Checking suspicious patterns",
+        "Complete",
+        "Identifying file",
+        "Inspecting Android code",
+        "Matching threat rules",
+        "Preparing report"
+      ],
+      "browser_errors": [],
+      "mobile_overflow": false,
+      "automatic_report_id": "d1304805-537c-554b-bbcb-e8042880f2ed",
+      "report_layout_refresh": true
+    },
+    {
+      "sample_id": "47d249c6-1b5d-40ae-8518-2d7ff74f97e9",
+      "runtime": {
+        "id": "bf7aabc5-a42b-5655-8550-5eee52bb568a",
+        "status": "failed"
+      },
+      "assurance": {
+        "version": "assurance-1",
+        "decision": "inconclusive",
+        "title": "Inconclusive \u2014 important coverage is missing",
+        "safe_to_install": false,
+        "coverage_gaps": [
+          {
+            "name": "android",
+            "status": "missing",
+            "reason": "No completed evidence"
+          },
+          {
+            "name": "heuristics",
+            "status": "missing",
+            "reason": "No completed evidence"
+          },
+          {
+            "name": "runtime",
+            "status": "failed",
+            "reason": "Sandbox exit 1: Traceback (most recent call last):\n  File \"/opt/android_guest.py\", line 265, in <module>\n    print(json.dumps(run()))\n                     ^^^^^\n  File \"/opt/android_guest.py\", line 41, in run\n    raise ValueError(\"Invalid APK package identifier\")\nValueError: Invalid APK package identifier\n"
+          }
+        ],
+        "recommendation": "Keep this APK isolated; do not install it on a personal or production device based on this scan alone.",
+        "reliability": {
+          "validated": false,
+          "percentage": null,
+          "reason": "No representative independent benchmark establishes a 90\u201398% detection or safety guarantee."
+        }
+      },
+      "ai_status": "completed",
+      "ai_runtime_id": "bf7aabc5-a42b-5655-8550-5eee52bb568a",
+      "report_id": "0da3840f-aa40-410b-8213-e0a57fa013ac",
+      "download": "/home/arcanum/Downloads/AegisRE-Android-failed-runtime-control.pdf",
+      "automatic_report_id": "d2f3435b-6139-5e45-83c8-98642f27542b",
+      "report_layout_refresh": true
+    }
+  ],
+  "static_benchmark": {
+    "combined": {
+      "samples": 16,
+      "invalid_inputs_rejected": 1,
+      "malware": 11,
+      "benign": 5,
+      "true_positives": 5,
+      "false_positives": 0,
+      "true_negatives": 1,
+      "missed_or_abstained_malware": 6,
+      "abstentions": 6,
+      "recall": 0.45454545454545453,
+      "false_positive_rate": 0.0,
+      "specificity_including_abstentions": 0.2,
+      "recall_95ci": [
+        0.21271271622459764,
+        0.719908462590678
+      ],
+      "specificity_95ci": [
+        0.03622410863243014,
+        0.6244653702374747
+      ],
+      "target_90_percent_validated": false,
+      "gate_blockers": [
+        "Fewer than 100 independently labelled samples in either class",
+        "Reference labels are not independently verified",
+        "Corpus does not establish representative recent deployment coverage",
+        "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+      ],
+      "threshold": 70,
+      "score_key": "score"
+    },
+    "independent": {
+      "samples": 16,
+      "invalid_inputs_rejected": 1,
+      "malware": 11,
+      "benign": 5,
+      "true_positives": 0,
+      "false_positives": 0,
+      "true_negatives": 1,
+      "missed_or_abstained_malware": 11,
+      "abstentions": 8,
+      "recall": 0.0,
+      "false_positive_rate": 0.0,
+      "specificity_including_abstentions": 0.2,
+      "recall_95ci": [
+        0.0,
+        0.2588329669680317
+      ],
+      "specificity_95ci": [
+        0.03622410863243014,
+        0.6244653702374747
+      ],
+      "target_90_percent_validated": false,
+      "gate_blockers": [
+        "Fewer than 100 independently labelled samples in either class",
+        "Reference labels are not independently verified",
+        "Corpus does not establish representative recent deployment coverage",
+        "95% confidence lower bound is below 90% for detection sensitivity or specificity"
+      ],
+      "threshold": 70,
+      "score_key": "independent_score"
+    },
+    "detector_source_sha256": "2c20435663721957cdc81dc2b5b6614cdacbbcbcfe2f23aa361f74b6ef0a62cf",
+    "scope": "Static pipeline on a small historical malware / current open-source convenience corpus. No population-wide accuracy, safety or bypass-resistance claim."
+  },
+  "limitations": [
+    "Small historical corpus with provisional malware labels; not representative independent validation.",
+    "Primary Java process instrumentation only; unexecuted/native/child-process/server-triggered behavior can evade observation.",
+    "No live internet or confirmed C2; local analysis does not enforce device installation policy.",
+    "LLM ranks validated observations and cannot certify safety."
+  ],
+  "deployment_images": [
+    "[\"aegisre-api:android\",\"aegisre-api:latest\",\"aegisre-beat:latest\",\"aegisre-integrations:latest\",\"aegisre-migrate:latest\",\"aegisre-worker:latest\"] sha256:e0247634f1aabb021dc7fe33932390268959962103a5b2a3aa42d878ead09cb1",
+    "[\"aegisre-android-sandbox:candidate\",\"aegisre-android-sandbox:local\"] sha256:ebd1a2400748a74169686268092f15d88329ddf90d8343bb296ee9091d499b87"
+  ],
+  "runtime_regression_note": "The initial standard-malware observer hung during detach and the test container was terminated. The final bounded rerun finished in 150 seconds with its observations retained and an explicit detach-deadline coverage warning."
+}

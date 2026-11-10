@@ -1,0 +1,886 @@
+{
+  "source": {
+    "dataset": "https://huggingface.co/datasets/Xinzxr/MalEval",
+    "revision": "a5bd8d81116d2936a3edcd7eae5b26403aabdbd4",
+    "repository": "https://github.com/ZhengXR930/MalEval",
+    "repository_revision": "c906fa1e83d89c5f2473f9ef4f93320382cae3df",
+    "archive_sha256": "17cd6100ef55dcd8cf5d48b204508ccfbef0f82de8b8ae833fefa395ca10c343"
+  },
+  "selection": "All new and benign split samples, no detector-dependent selection",
+  "prior_record_hashes_count": 656,
+  "lamda_hashes_count": 1008381,
+  "samples": [
+    {
+      "sha256": "0329be10a5be4350e0d2c15ed265f0f32557d869ce32566a248d4ed3f9a20c16",
+      "path": "var/ui-benchmark-20261021/quarantine/0329be10a5be4350e0d2c15ed265f0f32557d869ce32566a248d4ed3f9a20c16.apk",
+      "label": "malware",
+      "family": "kospy",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "78b386bbc75a80279970b85127ba1c7a635386a7e71fb11c496f876e6ef3aa31"
+      }
+    },
+    {
+      "sha256": "0a8570bcc1c6414854477c2ac0acfeb10ea6a613e610da3c6c9b2f7af0614fe6",
+      "path": "var/ui-benchmark-20261021/quarantine/0a8570bcc1c6414854477c2ac0acfeb10ea6a613e610da3c6c9b2f7af0614fe6.apk",
+      "label": "malware",
+      "family": "coper",
+      "type": "banker",
+      "reference_url": "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "b0724fae802f1b7fcbac0c934dbfd498abb330109a6094d46337e70c5ceb16a2"
+      }
+    },
+    {
+      "sha256": "0e8569ec252caf58f72c43358472f22786cd32685d23c882b4b2e38409cf2e47",
+      "path": "var/ui-benchmark-20261021/quarantine/0e8569ec252caf58f72c43358472f22786cd32685d23c882b4b2e38409cf2e47.apk",
+      "label": "malware",
+      "family": "Tsarbot",
+      "type": "banker",
+      "reference_url": "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864"
+      }
+    },
+    {
+      "sha256": "28fef58c7817926cf7dc0f44e92c1e6716d125b2675e753d415dafe8e7094b37",
+      "path": "var/ui-benchmark-20261021/quarantine/28fef58c7817926cf7dc0f44e92c1e6716d125b2675e753d415dafe8e7094b37.apk",
+      "label": "malware",
+      "family": "SpyMax",
+      "type": "spyware",
+      "reference_url": "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "bb320314d5503e64489dcd33d95d32237b17509701ebc1e13fa737e92898a24f"
+      }
+    },
+    {
+      "sha256": "2cc727c4249235f36bbc5024d5a5cb708c0f6d3659151afc5ae5d42d55212cb5",
+      "path": "var/ui-benchmark-20261021/quarantine/2cc727c4249235f36bbc5024d5a5cb708c0f6d3659151afc5ae5d42d55212cb5.apk",
+      "label": "malware",
+      "family": "Ermac",
+      "type": "banker",
+      "reference_url": "https://cyble.com/blog/ermac-back-in-action/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864"
+      }
+    },
+    {
+      "sha256": "332d7af6913e3527547f92e3a36a2f34033a673e41427d3d55c1957d5c9b0fd3",
+      "path": "var/ui-benchmark-20261021/quarantine/332d7af6913e3527547f92e3a36a2f34033a673e41427d3d55c1957d5c9b0fd3.apk",
+      "label": "malware",
+      "family": "Vo1d1",
+      "type": "rootkit",
+      "reference_url": "https://news.drweb.com/show/?i=14900",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "94c4152ea352a1114d930799ca37261fc5a6aceaaa1d4fbb04cb864b5cec592a"
+      }
+    },
+    {
+      "sha256": "39cb17cb03a794e69eb4f0694e90e41a8cfb8480b82da82fcbd4a88dfe49930d",
+      "path": "var/ui-benchmark-20261021/quarantine/39cb17cb03a794e69eb4f0694e90e41a8cfb8480b82da82fcbd4a88dfe49930d.apk",
+      "label": "malware",
+      "family": "PlainGnome",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "17fd2e1ef6487ee86d386a0058fa4dcf6c9f60c10522180df4f641f5b27ca057"
+      }
+    },
+    {
+      "sha256": "3fb083a248e44dce1aa67926d0fe42542822c57e19921cb566e1e85a5284dde2",
+      "path": "var/ui-benchmark-20261021/quarantine/3fb083a248e44dce1aa67926d0fe42542822c57e19921cb566e1e85a5284dde2.apk",
+      "label": "malware",
+      "family": "spynote",
+      "type": "spyware",
+      "reference_url": "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "da871b2cf40fdd75e77f830432ee0f6e26e870f8fb44b1a0d022f820baef8255"
+      }
+    },
+    {
+      "sha256": "60ca970a774c5ff1ada52170857989721158064b932e999714bff7f4bd8b570c",
+      "path": "var/ui-benchmark-20261021/quarantine/60ca970a774c5ff1ada52170857989721158064b932e999714bff7f4bd8b570c.apk",
+      "label": "malware",
+      "family": "SpyMax",
+      "type": "spyware",
+      "reference_url": "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "bb320314d5503e64489dcd33d95d32237b17509701ebc1e13fa737e92898a24f"
+      }
+    },
+    {
+      "sha256": "6b36db89f73ed1965b7cd40f5aadd0b02c4e14cc19fa2c5b480209f8754791f8",
+      "path": "var/ui-benchmark-20261021/quarantine/6b36db89f73ed1965b7cd40f5aadd0b02c4e14cc19fa2c5b480209f8754791f8.apk",
+      "label": "malware",
+      "family": "Vo1d1",
+      "type": "rootkit",
+      "reference_url": "https://news.drweb.com/show/?i=14900",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "5754c5ed83bda99c8fd5b5768fd36e30eed39c0653a225f055851b8540ecb309"
+      }
+    },
+    {
+      "sha256": "6fc672288e68146930b86c7a3d490f551c8d7a7e8ba3229d64a6280118095bea",
+      "path": "var/ui-benchmark-20261021/quarantine/6fc672288e68146930b86c7a3d490f551c8d7a7e8ba3229d64a6280118095bea.apk",
+      "label": "malware",
+      "family": "BlankBot",
+      "type": "banker",
+      "reference_url": "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "982994b2e40d12d22c646c05d1fc776f77a8a41251ad8e935b7b7887765a5a8d"
+      }
+    },
+    {
+      "sha256": "73a6ae8331cd01dd59b8c526df2a90771dcf9d74048dc7ea51d75a3beacbd95b",
+      "path": "var/ui-benchmark-20261021/quarantine/73a6ae8331cd01dd59b8c526df2a90771dcf9d74048dc7ea51d75a3beacbd95b.apk",
+      "label": "malware",
+      "family": "Tsarbot",
+      "type": "banker",
+      "reference_url": "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864"
+      }
+    },
+    {
+      "sha256": "7d5b6bcc9b93aedc540e76059ee27841a96acb9ea74a51545dfef18b0fcf5b57",
+      "path": "var/ui-benchmark-20261021/quarantine/7d5b6bcc9b93aedc540e76059ee27841a96acb9ea74a51545dfef18b0fcf5b57.apk",
+      "label": "malware",
+      "family": "BlankBot",
+      "type": "banker",
+      "reference_url": "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "982994b2e40d12d22c646c05d1fc776f77a8a41251ad8e935b7b7887765a5a8d"
+      }
+    },
+    {
+      "sha256": "83eea636c3f04ff1b46963680eb4bac7177e77bbc40b0d3426f5cf66a0c647ae",
+      "path": "var/ui-benchmark-20261021/quarantine/83eea636c3f04ff1b46963680eb4bac7177e77bbc40b0d3426f5cf66a0c647ae.apk",
+      "label": "malware",
+      "family": "Octo",
+      "type": "banker",
+      "reference_url": "https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "e4eea02d383a5ca2f7d5f2b3b371fe6da46cc58045c23d30a999766f032dc58e"
+      }
+    },
+    {
+      "sha256": "8407fed605805f0e7ef9628767d0aff1014e7231549b09f3c0d0cb723f07c48a",
+      "path": "var/ui-benchmark-20261021/quarantine/8407fed605805f0e7ef9628767d0aff1014e7231549b09f3c0d0cb723f07c48a.apk",
+      "label": "malware",
+      "family": "PlainGnome",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "9fa30f6456ba65f2a5d1a205edda4268c97fdc034f2b25bcf1282f932a17dd71"
+      }
+    },
+    {
+      "sha256": "893b2adb8f17b36d0e451fef96818e499eeab5b4f7c4a4aa93b6dede1e308352",
+      "path": "var/ui-benchmark-20261021/quarantine/893b2adb8f17b36d0e451fef96818e499eeab5b4f7c4a4aa93b6dede1e308352.apk",
+      "label": "malware",
+      "family": "Vo1d1",
+      "type": "rootkit",
+      "reference_url": "https://news.drweb.com/show/?i=14900",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "60deafd4582e115cc48ddd492f0e33419cf301652ae5f1b8a982c8fe53a54670"
+      }
+    },
+    {
+      "sha256": "8d2e3f46c71ba5f3dcb4e7a0359693765bf4d8e0152ad82906c42d9f7573c88f",
+      "path": "var/ui-benchmark-20261021/quarantine/8d2e3f46c71ba5f3dcb4e7a0359693765bf4d8e0152ad82906c42d9f7573c88f.apk",
+      "label": "malware",
+      "family": "Tsarbot",
+      "type": "banker",
+      "reference_url": "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864"
+      }
+    },
+    {
+      "sha256": "8d6ca64e4c3c19587405e19d53d0e2f4d52b77f927621d4178a3f7c2bf50c2ea",
+      "path": "var/ui-benchmark-20261021/quarantine/8d6ca64e4c3c19587405e19d53d0e2f4d52b77f927621d4178a3f7c2bf50c2ea.apk",
+      "label": "malware",
+      "family": "BlankBot",
+      "type": "banker",
+      "reference_url": "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "982994b2e40d12d22c646c05d1fc776f77a8a41251ad8e935b7b7887765a5a8d"
+      }
+    },
+    {
+      "sha256": "930ed5d82b1b4968cc903c8615603eaaf7f356c862d706b8ce223a8b71979071",
+      "path": "var/ui-benchmark-20261021/quarantine/930ed5d82b1b4968cc903c8615603eaaf7f356c862d706b8ce223a8b71979071.apk",
+      "label": "malware",
+      "family": "Vo1d1",
+      "type": "rootkit",
+      "reference_url": "https://news.drweb.com/show/?i=14900",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "b023ce7a9d5483b8833bc04e1def2320cfaa431d45be5a86b5bfcb249e7fc0dc"
+      }
+    },
+    {
+      "sha256": "957df5b8998780c50ee630ad70926bdd4ee83748ee89c3a7916e8eace9b95d88",
+      "path": "var/ui-benchmark-20261021/quarantine/957df5b8998780c50ee630ad70926bdd4ee83748ee89c3a7916e8eace9b95d88.apk",
+      "label": "malware",
+      "family": "Tsarbot",
+      "type": "banker",
+      "reference_url": "https://cyble.com/blog/tsarbot-using-overlay-attacks-targeting-bfsi-sector/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864"
+      }
+    },
+    {
+      "sha256": "b0c0f38551a119d0b633c1b65e61b493574ed7083e3e003c83aa19dff7a0524b",
+      "path": "var/ui-benchmark-20261021/quarantine/b0c0f38551a119d0b633c1b65e61b493574ed7083e3e003c83aa19dff7a0524b.apk",
+      "label": "malware",
+      "family": "kospy",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "b5d5814f1c4fd1ac25d857dfa9e35ed456dc073b0a8bb0f65c044dde63e2b0d9"
+      }
+    },
+    {
+      "sha256": "bf0150e1e31f655978a74e126b973f2cbd6555e970130f8fafef25b884cfb442",
+      "path": "var/ui-benchmark-20261021/quarantine/bf0150e1e31f655978a74e126b973f2cbd6555e970130f8fafef25b884cfb442.apk",
+      "label": "malware",
+      "family": "kospy",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "afb5d7aeabf557b15b4bdb89d1fcb6994e448a3e9f82e86b4c41bc62aecf1096"
+      }
+    },
+    {
+      "sha256": "c55ce2239e6c528dac9f0e2337d778e384e8bfb8af8467fe75f65e79e6bce1fe",
+      "path": "var/ui-benchmark-20261021/quarantine/c55ce2239e6c528dac9f0e2337d778e384e8bfb8af8467fe75f65e79e6bce1fe.apk",
+      "label": "malware",
+      "family": "spynote",
+      "type": "spyware",
+      "reference_url": "https://dti.domaintools.com/newly-registered-domains-distributing-spynote-malware/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "da871b2cf40fdd75e77f830432ee0f6e26e870f8fb44b1a0d022f820baef8255"
+      }
+    },
+    {
+      "sha256": "c5e3edafdfda1ca0f0554802bbe32a8b09e8cc48161ed275b8fec6d74208171f",
+      "path": "var/ui-benchmark-20261021/quarantine/c5e3edafdfda1ca0f0554802bbe32a8b09e8cc48161ed275b8fec6d74208171f.apk",
+      "label": "malware",
+      "family": "Crocodilus",
+      "type": "banker",
+      "reference_url": "https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "cf81a16cb7bd37d2aec1786160097cf6b3e451434e1ed8fdd090cf16d47f6629"
+      }
+    },
+    {
+      "sha256": "c82aa80d45022ae7f009e82586e34f990288625c1c876c85e07df74ab3136450",
+      "path": "var/ui-benchmark-20261021/quarantine/c82aa80d45022ae7f009e82586e34f990288625c1c876c85e07df74ab3136450.apk",
+      "label": "malware",
+      "family": "SpyMax",
+      "type": "spyware",
+      "reference_url": "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "bb320314d5503e64489dcd33d95d32237b17509701ebc1e13fa737e92898a24f"
+      }
+    },
+    {
+      "sha256": "ce6e5838f3ada452b64ffc6261e9bf74479bd31e83f77c7409c89564846db6a3",
+      "path": "var/ui-benchmark-20261021/quarantine/ce6e5838f3ada452b64ffc6261e9bf74479bd31e83f77c7409c89564846db6a3.apk",
+      "label": "malware",
+      "family": "PlainGnome",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/gamaredon-russian-android-surveillanceware",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "c03246eac8a7b56e1f15729313432d1fa0c96bb9d720f4670cf1080f1a48511d"
+      }
+    },
+    {
+      "sha256": "d83204a01d3c6f14096f6fe1b59e3f11e8f2c6fb2736792febffb1701fe9a5bc",
+      "path": "var/ui-benchmark-20261021/quarantine/d83204a01d3c6f14096f6fe1b59e3f11e8f2c6fb2736792febffb1701fe9a5bc.apk",
+      "label": "malware",
+      "family": "SpyMax",
+      "type": "spyware",
+      "reference_url": "https://www.mobile-hacker.com/2025/06/05/analysis-of-spyware-that-helped-to-compromise-a-syrian-army-from-within/#google_vignette",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "bb320314d5503e64489dcd33d95d32237b17509701ebc1e13fa737e92898a24f"
+      }
+    },
+    {
+      "sha256": "f35635ab05a8f0ff2e45a561e9aef6cb766fe62cd3216dc4ab5ca2425c58e1d7",
+      "path": "var/ui-benchmark-20261021/quarantine/f35635ab05a8f0ff2e45a561e9aef6cb766fe62cd3216dc4ab5ca2425c58e1d7.apk",
+      "label": "malware",
+      "family": "octo",
+      "type": "banker",
+      "reference_url": "https://labs.k7computing.com/index.php/android-banking-trojan-octov2-masquerading-as-deepseek-ai/",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": false,
+        "content_sha256": "5d62591647ba91b6db4e86f34aa62d41e760aada6e86ca258fb1d198e7e81463"
+      }
+    },
+    {
+      "sha256": "f3e004f888becd03881cc3685aaf0963ea3cd9872af285849843cba7da732ca7",
+      "path": "var/ui-benchmark-20261021/quarantine/f3e004f888becd03881cc3685aaf0963ea3cd9872af285849843cba7da732ca7.apk",
+      "label": "malware",
+      "family": "kospy",
+      "type": "spyware",
+      "reference_url": "https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 403,
+        "sha256_in_report": false,
+        "content_sha256": "db87456faea903a0029d9872c8bf0e074d5b189724e45ea32fcff32436da0592"
+      }
+    },
+    {
+      "sha256": "fc5099e5be818f8268327aaf190cd07b4b4ebb04e9d63eefa5a04ea504f93d62",
+      "path": "var/ui-benchmark-20261021/quarantine/fc5099e5be818f8268327aaf190cd07b4b4ebb04e9d63eefa5a04ea504f93d62.apk",
+      "label": "malware",
+      "family": "BlankBot",
+      "type": "banker",
+      "reference_url": "https://intel471.com/blog/blankbot-a-new-android-banking-trojan-with-screen-recording-keylogging-and-remote-control-capabilities",
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": true,
+      "representative_recent_sample": false,
+      "source_split": "new",
+      "reference_check": {
+        "status_code": 200,
+        "sha256_in_report": true,
+        "content_sha256": "982994b2e40d12d22c646c05d1fc776f77a8a41251ad8e935b7b7887765a5a8d"
+      }
+    },
+    {
+      "sha256": "15cc0cbff54e6c3bf28757169822f5b8644cd2014d487d8a041656591a8e31cf",
+      "path": "var/ui-benchmark-20261021/quarantine/15cc0cbff54e6c3bf28757169822f5b8644cd2014d487d8a041656591a8e31cf.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "29d5ae51c5cabe51968e6262dcdb3e6818e1caf09a2f48834f711d591150b704",
+      "path": "var/ui-benchmark-20261021/quarantine/29d5ae51c5cabe51968e6262dcdb3e6818e1caf09a2f48834f711d591150b704.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [
+        "var/ml-research/Baseline/2025/2025_train.parquet"
+      ],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "2cc778ce3ce04522355723134f76c45a817809a8dd7a24ab4799e9e66a15fe47",
+      "path": "var/ui-benchmark-20261021/quarantine/2cc778ce3ce04522355723134f76c45a817809a8dd7a24ab4799e9e66a15fe47.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "385c81d1af846554afa39a0b75758f65040c8c354591652a76778ecc12bca9b8",
+      "path": "var/ui-benchmark-20261021/quarantine/385c81d1af846554afa39a0b75758f65040c8c354591652a76778ecc12bca9b8.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "3cd08f6f3ad851fe18e6ea21adcb56fcece94eadc1a0824621008cd0f9a247a3",
+      "path": "var/ui-benchmark-20261021/quarantine/3cd08f6f3ad851fe18e6ea21adcb56fcece94eadc1a0824621008cd0f9a247a3.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "4567aa98c94a1610e9cf4f771f26218b58e3e79a4717e1939683dbb22ea05567",
+      "path": "var/ui-benchmark-20261021/quarantine/4567aa98c94a1610e9cf4f771f26218b58e3e79a4717e1939683dbb22ea05567.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [
+        "var/ml-research/Baseline/2025/2025_train.parquet"
+      ],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "5145d1b937477ff41adffa14b501e612462a88e52572959b4d08f776e2ffcb0f",
+      "path": "var/ui-benchmark-20261021/quarantine/5145d1b937477ff41adffa14b501e612462a88e52572959b4d08f776e2ffcb0f.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [
+        "var/ml-research/Baseline/2025/2025_train.parquet"
+      ],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "54f189d22a37ee01b13117ddd89e4d0966a405f11dd1b92ba7e735e1f8295012",
+      "path": "var/ui-benchmark-20261021/quarantine/54f189d22a37ee01b13117ddd89e4d0966a405f11dd1b92ba7e735e1f8295012.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "6a93678c545a9aecb5d63dbd621e7d27ce257ea8be3af038d0532f142b86b41d",
+      "path": "var/ui-benchmark-20261021/quarantine/6a93678c545a9aecb5d63dbd621e7d27ce257ea8be3af038d0532f142b86b41d.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "6e26ded3048a9621a3b3a782685702726c0ee374526ba70862cc551ff2a8c98e",
+      "path": "var/ui-benchmark-20261021/quarantine/6e26ded3048a9621a3b3a782685702726c0ee374526ba70862cc551ff2a8c98e.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "749e943ad7442daed061c744dd6eba1b48ac61c6db4307a28795d3005f46c3de",
+      "path": "var/ui-benchmark-20261021/quarantine/749e943ad7442daed061c744dd6eba1b48ac61c6db4307a28795d3005f46c3de.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "81c398d1f469c4f2df4bf8c05ebbdeeb65baedfb7d0efa64056ff07f8d7ac3b9",
+      "path": "var/ui-benchmark-20261021/quarantine/81c398d1f469c4f2df4bf8c05ebbdeeb65baedfb7d0efa64056ff07f8d7ac3b9.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "8247331aa848804a041f9d9689f385b001e223d748de6c7d9fcf497263e61322",
+      "path": "var/ui-benchmark-20261021/quarantine/8247331aa848804a041f9d9689f385b001e223d748de6c7d9fcf497263e61322.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "982450618a63144f35a788e21449028df9d897ac175e4749d8865631fb2c6a1b",
+      "path": "var/ui-benchmark-20261021/quarantine/982450618a63144f35a788e21449028df9d897ac175e4749d8865631fb2c6a1b.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "a5c70d323e7352038a7061becefc152d08d0da03e3ac90dc1868c22749d64238",
+      "path": "var/ui-benchmark-20261021/quarantine/a5c70d323e7352038a7061becefc152d08d0da03e3ac90dc1868c22749d64238.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "aa0714b56e793aa45c2d568d231dcaddeb6b3131c381ac936fbb2730d940a297",
+      "path": "var/ui-benchmark-20261021/quarantine/aa0714b56e793aa45c2d568d231dcaddeb6b3131c381ac936fbb2730d940a297.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "c0a9c178365717c64655cbe55dc050c0bd16f9cabd60689b1862524e850a97c0",
+      "path": "var/ui-benchmark-20261021/quarantine/c0a9c178365717c64655cbe55dc050c0bd16f9cabd60689b1862524e850a97c0.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "cb0fa9cca44b0d28397bd86776fa76665d63a530bf0dbee1ff476a5c82104add",
+      "path": "var/ui-benchmark-20261021/quarantine/cb0fa9cca44b0d28397bd86776fa76665d63a530bf0dbee1ff476a5c82104add.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "d12facddd49b92ffddba52ef9773f6af7bceadafbc499fce165d492bd42c1bd6",
+      "path": "var/ui-benchmark-20261021/quarantine/d12facddd49b92ffddba52ef9773f6af7bceadafbc499fce165d492bd42c1bd6.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "d3d6c82b5bd099d727d0444e8e4d02095526010362d0f79953d4686e0804e889",
+      "path": "var/ui-benchmark-20261021/quarantine/d3d6c82b5bd099d727d0444e8e4d02095526010362d0f79953d4686e0804e889.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "d49a12f63ddfa2ed1d9a0af2f679ffd545476d2f9ef678d1de5929c39ebc0aa9",
+      "path": "var/ui-benchmark-20261021/quarantine/d49a12f63ddfa2ed1d9a0af2f679ffd545476d2f9ef678d1de5929c39ebc0aa9.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "d88db6926a79adbc00722168aceaceeb2043b071e2ca1566254d3d77da98205d",
+      "path": "var/ui-benchmark-20261021/quarantine/d88db6926a79adbc00722168aceaceeb2043b071e2ca1566254d3d77da98205d.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "db8727272e6532fd77053ce1f0ef1ed390ec950dce150a20b9da6c19aa78d804",
+      "path": "var/ui-benchmark-20261021/quarantine/db8727272e6532fd77053ce1f0ef1ed390ec950dce150a20b9da6c19aa78d804.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "e7eafe7a8babee51e1663bb8e401aea981aa0838287bd84cb0d39d082027112f",
+      "path": "var/ui-benchmark-20261021/quarantine/e7eafe7a8babee51e1663bb8e401aea981aa0838287bd84cb0d39d082027112f.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    },
+    {
+      "sha256": "f8d1d172bb56f77bc32db1ffc61229246c5391c2a82438bd63957b1b0a3081a0",
+      "path": "var/ui-benchmark-20261021/quarantine/f8d1d172bb56f77bc32db1ffc61229246c5391c2a82438bd63957b1b0a3081a0.apk",
+      "label": "benign",
+      "family": "benign",
+      "type": "benign",
+      "reference_url": null,
+      "split": "regression",
+      "prior_overlap": [],
+      "independent_label_verified": false,
+      "representative_recent_sample": false,
+      "source_split": "benign"
+    }
+  ],
+  "evaluation_status": "Previously inspected and used for fixes. Regression only; not an independent reliability estimate."
+}
