@@ -135,9 +135,20 @@ def flowdroid(path, folder, tools, timeout):
     if not output.is_file() and any(
         text in log for text in ["No sources found, aborting analysis", "No sinks found, aborting analysis"]
     ):
-        result["coverage_warnings"] = [
-            "FlowDroid found no reachable configured source/sink roots and skipped propagation; behavior coverage remains inconclusive"
-        ]
+        # FlowDroid built the call graph and searched it for every configured source and
+        # sink; with none on one side, no modeled source-to-sink flow can exist. That is a
+        # completed negative for the modeled configuration, not missing coverage. Code that
+        # FlowDroid cannot see (reflection, dynamic loading, native) is reported by separate
+        # warnings, and missing library summaries below still mark the result partial.
+        result = {
+            "status": "completed",
+            "flows": [],
+            "flow_count": 0,
+            "coverage_warnings": [],
+            "notes": [
+                "FlowDroid found no reachable configured sources or sinks, so no modeled source-to-sink flow exists; this is not proof that the app has no data flows."
+            ],
+        }
     missing = folder / "missing-summaries.txt"
     if missing.exists():
         try:

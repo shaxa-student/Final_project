@@ -34,6 +34,14 @@ PACKAGES = [
         "829c076e8ff448a336097ae25a355b495ba36e2c",
         844217077,
     ),
+    # Android 11 Google APIs image: includes ARM-to-x86 native translation, so APKs whose
+    # native code is ARM-only can install and run. Used only for those APKs.
+    (
+        "system-images/android-30/google_apis",
+        "sys-img/google_apis/x86_64-30_r16.zip",
+        "6ae21030eaadc041078444d3798e4b399f3e787d",
+        1438186618,
+    ),
 ]
 RULE_COMMIT = "80c902f420cf0b7d70ef9e41a9095e445171d01e"
 RULE_ARCHIVE_SHA256 = "d446efbcb1638c7e4e742cb47661fcd2f13d4e6d1596e9e9747840fde46a0550"
@@ -47,14 +55,31 @@ def safe(name):
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--only", help="install only this package target, e.g. system-images/android-30/google_apis"
+    )
+    parser.add_argument(
+        "--archive", type=Path, help="pre-downloaded archive for --only (still checksum-verified)"
+    )
+    options = parser.parse_args()
+    only = options.only
     SDK.mkdir(parents=True, exist_ok=True)
     records = []
     for target, filename, checksum, size in PACKAGES:
+        if only and target != only:
+            continue
         url = "https://dl.google.com/android/repository/" + filename
         print("Verifying", filename, flush=True)
         with tempfile.TemporaryFile() as download:
-            with urllib.request.urlopen(url, timeout=120) as response:
-                shutil.copyfileobj(response, download)
+            if only and options.archive:
+                with options.archive.open("rb") as local:
+                    shutil.copyfileobj(local, download)
+            else:
+                with urllib.request.urlopen(url, timeout=120) as response:
+                    shutil.copyfileobj(response, download)
             download.seek(0)
             if hashlib.file_digest(download, "sha1").hexdigest() != checksum or download.tell() != size:
                 raise ValueError("Android archive checksum/size mismatch")
@@ -70,7 +95,20 @@ def main():
                         with archive.open(item) as source, path.open("wb") as output:
                             shutil.copyfileobj(source, output)
                         path.chmod(0o755 if (item.external_attr >> 16) & 0o111 else 0o644)
-        records.append({"url": url, "sha1": checksum, "size": size})
+        records.append({"name": target, "url": url, "sha1": checksum, "size": size})
+    if only:
+        if not records:
+            raise SystemExit("Unknown package target: " + only)
+        # Merge into the existing provenance instead of replacing other packages' records.
+        existing = (
+            json.loads((SDK / "provenance.json").read_text()) if (SDK / "provenance.json").exists() else []
+        )
+        urls = {r["url"] for r in records}
+        (SDK / "provenance.json").write_text(
+            json.dumps([r for r in existing if r.get("url") not in urls] + records, indent=2)
+        )
+        print("Installed", only, "with verified checksum")
+        return
     (SDK / "provenance.json").write_text(json.dumps(records, indent=2))
     url = "https://api.github.com/repos/quark-engine/quark-rules/tarball/" + RULE_COMMIT
     with urllib.request.urlopen(url, timeout=120) as response:

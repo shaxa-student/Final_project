@@ -37,3 +37,11 @@ test('analysis progress exposes the actual phase and percentage',async()=>{
  assert.match(html,/Writing your assessment/);
  assert.doesNotMatch(html,/Not assessed risk/);
 });
+
+test('learned assessment shows each model and the decision rule', async()=>{
+ const {LearnedAssessment}=await import('../components/learned');
+ const html=renderToStaticMarkup(<LearnedAssessment result={{status:'completed',detected:true,raw_score:0.62,threshold:0.522,coverage_warnings:[],interpretation:'x',decision_rule:'alert if any model alerts',models:[{model_version:'lamda-semantic-2023-v1',raw_score:0.44,threshold:0.506,detected:false,status:'completed',training_end_year:2023},{model_version:'lamda-semantic-2024-08-v1',raw_score:0.62,threshold:0.522,detected:true,status:'completed',training_end_year:2024}]}}/>);
+ assert.match(html,/lamda-semantic-2024-08-v1/);
+ assert.match(html,/alert if any model alerts/);
+ assert.match(html,/0\.440/);
+});

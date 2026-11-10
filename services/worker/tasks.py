@@ -600,6 +600,8 @@ def apply_runtime_score(db, task):
     if not runtime["findings"]:
         return
     sample = db.get(Sample, task.sample_id)
+    if sample.human_reviewed:
+        return  # an analyst's recorded review is never overwritten by machine scoring
     stage = db.scalar(
         select(Stage)
         .join(Analysis, Analysis.id == Stage.analysis_id)
@@ -608,9 +610,10 @@ def apply_runtime_score(db, task):
         .limit(1)
     )
     static = (stage.output or {}).get("score", 0) if stage else 0
+    from services.analysis.extract import machine_verdict
+
     sample.score = min(100, static + runtime["score"])
-    if sample.score >= 20:
-        sample.verdict = "suspicious"
+    sample.verdict = machine_verdict(sample.score)
 
 
 @celery.task(name="aegis.sandbox", bind=True, max_retries=120)

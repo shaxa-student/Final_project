@@ -1,3 +1,4 @@
+from pathlib import Path
 from types import SimpleNamespace
 from xml.etree.ElementTree import fromstring
 
@@ -129,3 +130,87 @@ def test_model_never_clears_positive_av_and_unavailable_cannot_add_points():
     )
     assert result["score"] == 85
     assert score({}, {}, learned_result={"status": "unavailable", "detected": True})["score"] == 0
+
+
+def _ensemble(monkeypatch, tmp_path, scores):
+    """Two fake models with different thresholds; scores = {folder_name: raw score or None}."""
+    from apps.api.aegis.config import settings
+
+    row = features()
+    row.invocations = 3
+    roots = []
+    for name in scores:
+        (tmp_path / name).mkdir()
+        roots.append(tmp_path / name)
+
+    def bundle(folder):
+        value = scores[Path(folder).name]
+        manifest = {
+            "features": sorted(row.features),
+            "threshold": 0.5 if Path(folder).name == "primary" else 0.6,
+            "version": Path(folder).name,
+            "model_sha256": "b" * 64,
+            "training_end_year": 2023 if Path(folder).name == "primary" else 2024,
+            "limitations": [],
+        }
+        if value is None:
+            raise ValueError("missing model")
+        model = SimpleNamespace(
+            predict=lambda *a, **k: (
+                np.array([[0.1, 0.1, 0.1, 0.1]]) if k.get("pred_contrib") else np.array([value])
+            )
+        )
+        return manifest, {}, model
+
+    monkeypatch.setattr(learned, "load_bundle", bundle)
+    monkeypatch.setattr(settings(), "android_model_root", roots[0])
+    monkeypatch.setattr(settings(), "android_model_extra_roots", roots[1:])
+    return learned.classify(row, 1)
+
+
+def test_any_model_alert_raises_signal_and_reports_decider(monkeypatch, tmp_path):
+    result = _ensemble(monkeypatch, tmp_path, {"primary": 0.2, "recent": 0.9})
+    assert result["detected"] and result["verdict"] == "elevated"
+    assert result["model_version"] == "recent" and result["raw_score"] >= result["threshold"]
+    assert [m["detected"] for m in result["models"]] == [False, True]
+    assert result["decision_rule"] == "alert if any model alerts"
+    assert result["training_end_year"] == 2024
+    assert score({}, {}, learned_result=result)["score"] == 75  # counted once
+
+
+def test_no_alert_keeps_primary_view(monkeypatch, tmp_path):
+    result = _ensemble(monkeypatch, tmp_path, {"primary": 0.2, "recent": 0.3})
+    assert not result["detected"] and result["model_version"] == "primary"
+    assert score({}, {}, learned_result=result)["score"] == 0
+
+
+def test_unavailable_extra_model_does_not_block_or_clear(monkeypatch, tmp_path):
+    result = _ensemble(monkeypatch, tmp_path, {"primary": 0.7, "recent": None})
+    assert result["detected"] and result["model_version"] == "primary"
+    assert any("unavailable" in w for w in result["coverage_warnings"])
+
+
+def test_missing_extra_model_folder_falls_back_to_single_model(monkeypatch, tmp_path):
+    from apps.api.aegis.config import settings
+
+    real = settings().android_model_extra_roots
+    monkeypatch.setattr(settings(), "android_model_extra_roots", real)
+    (tmp_path / "primary").mkdir()
+    row = features()
+    row.invocations = 3
+    manifest = {
+        "features": sorted(row.features),
+        "threshold": 0.5,
+        "version": "primary",
+        "model_sha256": "c" * 64,
+        "training_end_year": 2023,
+        "limitations": [],
+    }
+    model = SimpleNamespace(
+        predict=lambda *a, **k: np.array([[0.1, 0.1, 0.1, 0.1]]) if k.get("pred_contrib") else np.array([0.7])
+    )
+    monkeypatch.setattr(learned, "load_bundle", lambda _: (manifest, {}, model))
+    monkeypatch.setattr(settings(), "android_model_root", tmp_path / "primary")
+    monkeypatch.setattr(settings(), "android_model_extra_roots", [tmp_path / "absent"])
+    result = learned.classify(row, 1)
+    assert result["detected"] and "models" not in result

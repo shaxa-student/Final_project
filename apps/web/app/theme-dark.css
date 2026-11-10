@@ -66,7 +66,7 @@
 :root[data-theme=dark] .badge.completed,:root[data-theme=dark] .badge.local,:root[data-theme=dark] .badge.no_detection{color:#a7d7c8;background:#183728;border-color:#28563f}
 :root[data-theme=dark] .badge.running,:root[data-theme=dark] .badge.queued,:root[data-theme=dark] .badge.opt_in{color:#7895d5;background:#161f33;border-color:#233252}
 :root[data-theme=dark] .badge.suspicious,:root[data-theme=dark] .badge.partial,:root[data-theme=dark] .badge.unavailable,:root[data-theme=dark] .badge.extracted_candidate{color:#dfc290;background:#342c16;border-color:#66572c}
-:root[data-theme=dark] .badge.failed,:root[data-theme=dark] .badge.malicious{color:#d17a8b;background:#191f2e;border-color:#572532}
+:root[data-theme=dark] .badge.failed,:root[data-theme=dark] .badge.malicious,:root[data-theme=dark] .badge.high_risk{color:#d17a8b;background:#191f2e;border-color:#572532}
 :root[data-theme=dark] .library-tools .panel{box-shadow:none;border-radius:12px}
 :root[data-theme=dark] summary{color:#a2adbf}
 :root[data-theme=dark] .toolbar{border-bottom:1px solid var(--line)}

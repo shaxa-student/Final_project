@@ -33,6 +33,20 @@ def select_guest_api(minimum, target, override=None):
     return selected
 
 
+def native_abis(names):
+    """ABIs with packaged native libraries (lib/<abi>/*.so)."""
+    return {
+        n.split("/")[1] for n in names if n.startswith("lib/") and n.count("/") >= 2 and n.endswith(".so")
+    }
+
+
+def select_guest_profile(minimum, target, abis, override=None):
+    """(api_level, image_tag). ARM-only native code needs the image with ARM translation."""
+    if not override and abis and not abis & {"x86", "x86_64"} and int(minimum or 1) <= 30:
+        return 30, "google_apis"
+    return select_guest_api(minimum, target, override), "default"
+
+
 def adb(*args, timeout=30, required=True):
     result = subprocess.run([ADB, *args], capture_output=True, timeout=timeout)
     if required and result.returncode:
@@ -117,8 +131,8 @@ class Guest:
             "AvdId=analysis\navd.ini.encoding=UTF-8\nabi.type=x86_64\nhw.cpu.arch=x86_64\n"
             "hw.cpu.ncore=2\nhw.ramSize=2048\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\n"
             "hw.lcd.width=480\nhw.lcd.height=800\nhw.lcd.density=160\nhw.keyboard=yes\n"
-            f"disk.dataPartition.size={2048 if api_level == 36 else 512}M\nimage.sysdir.1={image}/\n"
-            "tag.id=default\ntag.display=Default\nPlayStore.enabled=false\n"
+            f"disk.dataPartition.size={512 if api_level == 28 else 2048}M\nimage.sysdir.1={image}/\n"
+            f"tag.id={image.parent.name}\ntag.display={image.parent.name}\nPlayStore.enabled=false\n"
         )
         if (image / "userdata.img").is_file():
             shutil.copy2(image / "userdata.img", self.avd / "userdata-qemu.img")
@@ -312,15 +326,18 @@ def context():
     if not package or not all(c.isalnum() or c in "._" for c in package):
         raise ValueError("Invalid APK package identifier")
     os.environ.update({"HOME": "/work", "ANDROID_SDK_ROOT": "/sdk", "ANDROID_AVD_HOME": "/work/avd"})
-    api_level = select_guest_api(
-        apk.get_min_sdk_version(), apk.get_target_sdk_version(), os.environ.get("AEGIS_ANDROID_API")
+    abis = native_abis(apk.get_files())
+    api_level, tag = select_guest_profile(
+        apk.get_min_sdk_version(), apk.get_target_sdk_version(), abis, os.environ.get("AEGIS_ANDROID_API")
     )
-    image = SDK / f"system-images/android-{api_level}/default/x86_64"
+    image = SDK / f"system-images/android-{api_level}/{tag}/x86_64"
     if not image.is_dir():
-        raise RuntimeError(f"Required Android API {api_level} guest is not installed")
+        raise RuntimeError(f"Required Android API {api_level} {tag} guest is not installed")
     return {
         "package": package,
         "api_level": api_level,
+        "image_tag": tag,
+        "native_abis": sorted(abis),
         "image": image,
         "permissions": apk.get_permissions(),
         "sha256": hashlib.sha256(Path("/input/sample.apk").read_bytes()).hexdigest(),
@@ -344,7 +361,7 @@ def run_phases(phases):
                     raise ValueError("Unknown sandbox phase")
         finally:
             guest.stop()
-    meta = {k: ctx[k] for k in ("package", "api_level", "sha256")}
+    meta = {k: ctx[k] for k in ("package", "api_level", "image_tag", "native_abis", "sha256")}
     for part in parts.values():
         part["context"] = meta
     return parts
@@ -406,8 +423,11 @@ def merge(parts, parallel=False):
         "package": package,
         "sha256": ctx["sha256"],
         "info": {
-            "guest": f"Android API {api_level} / x86_64",
+            "guest": f"Android API {api_level} / x86_64"
+            + (" / ARM translation" if ctx.get("image_tag") == "google_apis" else ""),
             "api_level": api_level,
+            "image_tag": ctx.get("image_tag", "default"),
+            "native_abis": ctx.get("native_abis", []),
             "duration_seconds": round(ended - started),
             "execution": "parallel_containers" if parallel else "sequential",
             "phases": [{"name": "baseline_ui", "duration_seconds": baseline["duration_seconds"]}]

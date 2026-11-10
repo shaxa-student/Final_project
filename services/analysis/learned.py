@@ -183,6 +183,50 @@ def status():
 
 
 def classify(features, dex_count, inspection_incomplete=False, folder=None):
+    """Learned signal. With an explicit folder: that single model. Otherwise every configured
+    model scores the same features and an alert from any of them raises the signal; the result
+    reports the deciding model's score/threshold/explanations plus a per-model breakdown."""
+    if folder is not None:
+        return classify_one(features, dex_count, inspection_incomplete, folder)
+    roots = [settings().android_model_root] + [
+        root for root in settings().android_model_extra_roots if Path(root).is_dir()
+    ]
+    results = [classify_one(features, dex_count, inspection_incomplete, root) for root in roots]
+    if len(results) == 1:
+        return results[0]
+    usable = [r for r in results if r["status"] in {"completed", "limited"}]
+    if not usable:
+        return results[0]
+    alerting = [r for r in usable if r["detected"]]
+    # Deciding model: the alerting one furthest above its threshold, else the primary/first usable.
+    decider = max(alerting, key=lambda r: r["raw_score"] / r["threshold"]) if alerting else usable[0]
+    combined = dict(decider)
+    combined["detected"] = bool(alerting)
+    combined["verdict"] = "elevated" if alerting else decider["verdict"]
+    combined["decision_rule"] = "alert if any model alerts"
+    combined["models"] = [
+        {
+            key: r.get(key)
+            for key in (
+                "model_version",
+                "model_sha256",
+                "training_end_year",
+                "raw_score",
+                "threshold",
+                "detected",
+                "status",
+            )
+        }
+        for r in results
+    ]
+    combined["training_end_year"] = max(r.get("training_end_year") or 0 for r in usable)
+    combined["coverage_warnings"] = list(
+        dict.fromkeys(w for r in results for w in r.get("coverage_warnings", []))
+    )
+    return combined
+
+
+def classify_one(features, dex_count, inspection_incomplete=False, folder=None):
     try:
         import numpy as np
 

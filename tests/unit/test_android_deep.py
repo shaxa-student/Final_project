@@ -22,7 +22,7 @@ def test_invalid_summary_document_is_not_treated_as_complete(data):
         parse_missing_summaries(data)
 
 
-def test_missing_flow_output_stays_inconclusive_even_with_empty_summary_report(tmp_path, monkeypatch):
+def test_no_source_sink_roots_is_a_completed_negative_with_a_note(tmp_path, monkeypatch):
     import hashlib
 
     from services.analysis import android_deep as module
@@ -42,10 +42,12 @@ def test_missing_flow_output_stays_inconclusive_even_with_empty_summary_report(t
 
     monkeypatch.setattr(module, "run_tool", run)
     result = module.flowdroid(apk, work, tmp_path, 120)
-    assert result["status"] == "inconclusive"
+    # No configured source/sink roots is a completed negative for the modeled configuration,
+    # recorded as a note rather than a coverage gap (other gaps are reported separately).
+    assert result["status"] == "completed"
     assert result["missing_summary_classes"] == 0
-    assert len(result["coverage_warnings"]) == 1
-    assert "skipped propagation" in result["coverage_warnings"][0]
+    assert result["coverage_warnings"] == []
+    assert "not proof" in result["notes"][0]
     assert result["log_tail"]
 
 
@@ -192,3 +194,28 @@ def test_ai_flow_budget_retains_distinct_source_apis():
     rendered = json.dumps(result)
     assert "getNotification" in rendered
     assert "r2 = invoke r3" not in rendered
+
+
+def test_no_roots_with_missing_summaries_remains_partial(tmp_path, monkeypatch):
+    import hashlib
+
+    from services.analysis import android_deep as module
+
+    jar = tmp_path / module.FLOW_JAR
+    jar.parent.mkdir()
+    jar.write_bytes(b"test artifact")
+    monkeypatch.setattr(module, "FLOW_HASH", hashlib.sha256(jar.read_bytes()).hexdigest())
+    apk, work = tmp_path / "a.apk", tmp_path / "work"
+    apk.write_bytes(b"inert")
+    work.mkdir()
+
+    def run(*args, **kwargs):
+        (work / "missing-summaries.txt").write_text(
+            "<MissingSummaries><Classes><Class Name='com.example.Lib'/></Classes></MissingSummaries>"
+        )
+        return "No sinks found, aborting analysis"
+
+    monkeypatch.setattr(module, "run_tool", run)
+    result = module.flowdroid(apk, work, tmp_path, 120)
+    assert result["status"] == "partial"
+    assert any("Unmodeled library summaries" in w for w in result["coverage_warnings"])

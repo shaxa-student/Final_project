@@ -1,0 +1,166 @@
+{
+  "schema": "android-learned-recent-experiment-1",
+  "split": {
+    "train": "2013..2024-08",
+    "validation": "2024-09..2024-12",
+    "test": "2025"
+  },
+  "counts": {
+    "train": {
+      "malware": 369746,
+      "benign": 576668
+    },
+    "validation": {
+      "malware": 134,
+      "benign": 17167
+    },
+    "test": {
+      "malware": 23,
+      "benign": 44640
+    }
+  },
+  "train_unique_vectors": 541571,
+  "selection_rule": "validation FPR <= 0.5% and specificity 95% lower bound >= 99%; max recall",
+  "variants": [
+    {
+      "recent_weight": 1.0,
+      "iterations": 1487,
+      "validation": {
+        "samples": 17301,
+        "malware": 134,
+        "benign": 17167,
+        "true_positives": 16,
+        "false_positives": 37,
+        "recall": 0.11940298507462686,
+        "specificity": 0.9978447020446205,
+        "recall_95ci": [
+          0.0748483193690542,
+          0.18517111982824233
+        ],
+        "specificity_95ci": [
+          0.9970307940061879,
+          0.9984358545557143
+        ],
+        "threshold": 0.501
+      }
+    },
+    {
+      "recent_weight": 3.0,
+      "iterations": 1499,
+      "validation": {
+        "samples": 17301,
+        "malware": 134,
+        "benign": 17167,
+        "true_positives": 28,
+        "false_positives": 26,
+        "recall": 0.208955223880597,
+        "specificity": 0.9984854663016252,
+        "recall_95ci": [
+          0.14871214856400372,
+          0.2854203637633407
+        ],
+        "specificity_95ci": [
+          0.9977816993713391,
+          0.9989661910011498
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "recent_weight": 10.0,
+      "iterations": 1495,
+      "validation": {
+        "samples": 17301,
+        "malware": 134,
+        "benign": 17167,
+        "true_positives": 35,
+        "false_positives": 21,
+        "recall": 0.26119402985074625,
+        "specificity": 0.9987767227820818,
+        "recall_95ci": [
+          0.19421393448989094,
+          0.3414845371633148
+        ],
+        "specificity_95ci": [
+          0.9981305449154634,
+          0.9991997280982015
+        ],
+        "threshold": 0.522
+      }
+    }
+  ],
+  "deployed_on_validation": {
+    "samples": 17301,
+    "malware": 134,
+    "benign": 17167,
+    "true_positives": 14,
+    "false_positives": 58,
+    "recall": 0.1044776119402985,
+    "specificity": 0.9966214248267024,
+    "recall_95ci": [
+      0.06326094687218671,
+      0.16773964680343512
+    ],
+    "specificity_95ci": [
+      0.9956353093712769,
+      0.9973853320976864
+    ],
+    "threshold": 0.506
+  },
+  "deployed_reselected_on_validation": {
+    "samples": 17301,
+    "malware": 134,
+    "benign": 17167,
+    "true_positives": 14,
+    "false_positives": 52,
+    "recall": 0.1044776119402985,
+    "specificity": 0.9969709326032504,
+    "recall_95ci": [
+      0.06326094687218671,
+      0.16773964680343512
+    ],
+    "specificity_95ci": [
+      0.9960303098755224,
+      0.9976891907628521
+    ],
+    "threshold": 0.562
+  },
+  "selected_variant": 10.0,
+  "test_2025_selected": {
+    "samples": 44663,
+    "malware": 23,
+    "benign": 44640,
+    "true_positives": 4,
+    "false_positives": 50,
+    "recall": 0.17391304347826086,
+    "specificity": 0.9988799283154122,
+    "recall_95ci": [
+      0.06978653563062565,
+      0.3713764764022614
+    ],
+    "specificity_95ci": [
+      0.9985237708141105,
+      0.9991502317934725
+    ],
+    "threshold": 0.522
+  },
+  "test_2025_deployed": {
+    "samples": 44663,
+    "malware": 23,
+    "benign": 44640,
+    "true_positives": 1,
+    "false_positives": 120,
+    "recall": 0.043478260869565216,
+    "specificity": 0.9973118279569892,
+    "recall_95ci": [
+      0.007716666143453149,
+      0.20991155070258877
+    ],
+    "specificity_95ci": [
+      0.9967868347612495,
+      0.997751236989462
+    ],
+    "threshold": 0.506
+  },
+  "model_sha256": "64ff9cee6c5d0a0ea0a7c253dba9e7c88cf0a46f163fae1dbfb80bb415f5cccc"
+}

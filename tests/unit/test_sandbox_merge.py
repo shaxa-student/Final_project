@@ -130,7 +130,7 @@ SCENARIOS = {
 def test_merge_keeps_the_stored_record_schema():
     out = merge(parts(), parallel=True)
     assert set(out) == TOP
-    assert set(out["info"]) - {"execution"} == INFO
+    assert set(out["info"]) - {"execution", "image_tag", "native_abis"} == INFO  # documented additions
     assert set(out["scenarios"]) == SCENARIOS
     assert out["provenance"] == "sandbox_observed"
     assert out["info"]["execution"] == "parallel_containers"
@@ -208,3 +208,20 @@ def test_merge_does_not_mutate_inputs():
     before = copy.deepcopy(p)
     merge(p)
     assert p == before
+
+
+def test_arm_only_native_code_uses_translation_image():
+    from services.sandbox.android_guest import native_abis, select_guest_profile
+
+    assert native_abis(["lib/armeabi-v7a/libx.so", "lib/arm64-v8a/libx.so", "classes.dex"]) == {
+        "armeabi-v7a",
+        "arm64-v8a",
+    }
+    assert select_guest_profile(16, 22, {"armeabi"}) == (30, "google_apis")
+    assert select_guest_profile(21, 34, {"arm64-v8a"}) == (30, "google_apis")
+    # x86 builds present, or no native code: unchanged profiles
+    assert select_guest_profile(21, 34, {"arm64-v8a", "x86_64"}) == (36, "default")
+    assert select_guest_profile(21, 27, set()) == (28, "default")
+    # requires a newer Android than the translation image: falls back honestly
+    assert select_guest_profile(31, 34, {"arm64-v8a"}) == (36, "default")
+    assert select_guest_profile(16, 22, {"armeabi"}, override="28") == (28, "default")

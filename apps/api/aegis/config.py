@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     local_sandbox_token: str = ""
     android_reputation_db: Path = ROOT / "var/tools/reputation/android-malware.sqlite"
     android_model_root: Path = ROOT / "rules/android-model"
+    # Additional models combined with the primary one: an alert from any model raises the
+    # learned signal. The 2024 model adds recent-malware coverage (see docs/IMPROVEMENTS_2026-11-10.md).
+    android_model_extra_roots: list[Path] = [ROOT / "rules/android-model-recent"]
     quark_rules: Path = ROOT / "var/tools/quark-rules/rules"
     retention_days: int = 90
     eager_tasks: bool = False

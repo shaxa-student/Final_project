@@ -146,3 +146,13 @@ def test_apk_metadata_and_desktop_rejected(tmp_path):
     desktop.write_bytes(b"MZ" + b"\0" * 100)
     with pytest.raises(ValueError, match="Only Android"):
         metadata(desktop)
+
+
+def test_machine_verdict_labels_high_scores_without_claiming_malicious():
+    from services.analysis.extract import machine_verdict, score
+
+    assert machine_verdict(100) == machine_verdict(70) == "high_risk"
+    assert machine_verdict(69) == machine_verdict(20) == "suspicious"
+    assert machine_verdict(19) == "no_detection"
+    assert score({}, {"matches": []}, {"detections": ["X"]})["verdict"] == "high_risk"
+    assert "malicious" not in {machine_verdict(v) for v in range(0, 101)}

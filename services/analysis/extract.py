@@ -273,6 +273,11 @@ def yara_scan(path: Path) -> dict:
     }
 
 
+def machine_verdict(total):
+    """Library label for a machine triage score; never 'malicious' (no attribution claim)."""
+    return "high_risk" if total >= 70 else "suspicious" if total >= 20 else "no_detection"
+
+
 def score(
     metadata_result,
     yara_result,
@@ -325,7 +330,7 @@ def score(
     total = min(100, sum(c["points"] for c in contributions))
     return {
         "score": total,
-        "verdict": "suspicious" if total >= 20 else "no_detection",
+        "verdict": machine_verdict(total),
         "contributions": contributions,
         "heuristic_score": min(
             100,
