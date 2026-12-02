@@ -23,6 +23,9 @@ from services.analysis.reverse import retain_window
 logger.disable("androguard")
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 MAX_MEMBER = 32 * 1024 * 1024
+# Malware pads AndroidManifest.xml (tens of MB of junk) to break parsers; the real XML is small
+# and parses quickly, so the manifest alone gets a larger bound (still within the total budget).
+MAX_MANIFEST = 128 * 1024 * 1024
 MAX_STRINGS = 300000
 MAX_METHODS = 150000
 MAX_INDICATORS = 5000
@@ -41,10 +44,20 @@ def asset_patterns(data, member):
 
 
 def is_apk(path):
-    if not zipfile.is_zipfile(path):
-        return False
-    with zipfile.ZipFile(path) as archive:
-        return "AndroidManifest.xml" in archive.namelist()
+    """An installable Android app: an APK, or a split-APK bundle (.apks/.apkm/.xapk)."""
+    try:
+        if zipfile.is_zipfile(path):
+            with zipfile.ZipFile(path) as archive:
+                if "AndroidManifest.xml" in archive.namelist():
+                    return True
+            from services.analysis.apk_bundle import is_bundle
+
+            return is_bundle(path)
+    except (zipfile.BadZipFile, ValueError, NotImplementedError, OSError):
+        pass  # deliberately malformed archives: read names from the central directory instead
+    from services.analysis.apk_repair import central_names
+
+    return "AndroidManifest.xml" in central_names(path)
 
 
 def network_layers(value):
@@ -343,7 +356,8 @@ def analyze(path: Path, *, _depth=0, _budget=None):
         if len({m.filename for m in members}) != len(members):
             raise ValueError("Ambiguous duplicate APK members")
         for info in members:
-            if info.file_size > MAX_MEMBER or info.file_size / max(1, info.compress_size) > 100:
+            cap = MAX_MANIFEST if info.filename == "AndroidManifest.xml" else MAX_MEMBER
+            if info.file_size > cap or info.file_size / max(1, info.compress_size) > 100:
                 raise ValueError("APK member encryption/size/expansion budget exceeded: " + info.filename)
         false_encryption_members = []
         for info in members:
@@ -363,6 +377,10 @@ def analyze(path: Path, *, _depth=0, _budget=None):
         except Exception as exc:
             warnings.append("Resource table inspection failed: " + type(exc).__name__)
         manifest, manifest_findings, manifest_warnings = manifest_details(root, resources)
+        from services.analysis.android_capabilities import findings as capability_findings
+
+        stack_findings, capability_profile = capability_findings(root)
+        behavior_findings.extend(stack_findings)
         from services.analysis.learned import SemanticFeatures, classify, load_bundle
 
         try:
@@ -696,6 +714,7 @@ def analyze(path: Path, *, _depth=0, _budget=None):
         "security_findings": findings,
         "security_score": security_score,
         "behavior_findings": behavior_findings,
+        "capability_profile": capability_profile,
         "behavior_coverage_warnings": sorted(set(behavior_warnings)),
         "text_assets_inspected": asset_count,
         "capabilities": [

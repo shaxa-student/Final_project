@@ -121,6 +121,39 @@ def analyze(row, output):
     return result
 
 
+def analyze_safely(row, output):
+    """A detector crash on one sample is recorded as an abstention, never a clean result."""
+    try:
+        return analyze(row, output)
+    except Exception as exc:
+        result = {
+            **row,
+            "input_valid": False,
+            "intake_policy": {"accepted": False, "reason": "Detector crashed: " + type(exc).__name__},
+            "score": None,
+            "independent_score": None,
+            "analysis_complete": False,
+            "failures": {"detector_crash": type(exc).__name__ + ": " + str(exc)[:600]},
+            "coverage_warnings": {},
+            "seconds": None,
+            "stage_seconds": {},
+            "score_evidence": {},
+            "independent_score_evidence": {},
+        }
+        (output / (row["sha256"] + ".json")).write_text(json.dumps(result, indent=2) + "\n")
+        print(
+            json.dumps(
+                {
+                    "sha256": row["sha256"],
+                    "label": row["label"],
+                    "detector_crash": result["failures"]["detector_crash"][:200],
+                }
+            ),
+            flush=True,
+        )
+        return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, required=True)
@@ -137,7 +170,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        results = list(pool.map(lambda r: analyze(r, args.output), rows))
+        results = list(pool.map(lambda r: analyze_safely(r, args.output), rows))
     verify_freeze(freeze)
     untouched = [r for r in results if not r["prior_overlap"]]
     summary = {
@@ -149,7 +182,12 @@ def main():
         "detector_freeze_sha256": hashlib.sha256(args.freeze.read_bytes()).hexdigest(),
         "detector_unchanged": True,
         "wall_seconds": round(time.monotonic() - started, 3),
-        "sample_median_seconds": statistics.median(r["seconds"] for r in results),
+        "sample_median_seconds": statistics.median(r["seconds"] for r in results if r["seconds"] is not None),
+        "detector_crashes": [
+            {"sha256": r["sha256"], "label": r["label"], "error": r["failures"]["detector_crash"][:300]}
+            for r in results
+            if "detector_crash" in r.get("failures", {})
+        ],
         "combined": evaluate(untouched),
         "signature_independent": evaluate(untouched, "independent_score"),
         "excluded_prior_overlap": [

@@ -3,6 +3,7 @@
 import argparse
 import ipaddress
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -12,6 +13,38 @@ import psutil
 from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Memory ceiling per service (cgroup, via systemd-run). A service that exceeds it is stopped by
+# the kernel on its own; the desktop and the other services keep running. Override any value
+# in .env, e.g. AEGIS_MEMORY_WORKER=10G. Sandbox VMs are limited separately by the broker.
+MEMORY_LIMITS = {
+    "api": "1G",
+    "web": "1G",
+    "worker": "8G",
+    "beat": "512M",
+    "ollama": "6G",
+    "ollama-bridge": "256M",
+}
+
+
+def limited(name, command):
+    """Wrap `command` in a memory-limited systemd scope when the host supports it."""
+    config = {**dotenv_values(ROOT / ".env"), **os.environ}
+    limit = config.get("AEGIS_MEMORY_" + name.upper().replace("-", "_"), MEMORY_LIMITS.get(name))
+    if not limit or limit == "0" or not shutil.which("systemd-run"):
+        return command
+    return [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "-p",
+        f"MemoryMax={limit}",
+        "-p",
+        "MemorySwapMax=512M",
+        *command,
+    ]
 
 
 def start(name, command, env=None):
@@ -27,7 +60,7 @@ def start(name, command, env=None):
     (ROOT / "var/log").mkdir(exist_ok=True)
     with (ROOT / f"var/log/{name}.log").open("ab") as output:
         process = subprocess.Popen(
-            command,
+            limited(name, command),
             cwd=ROOT,
             stdin=subprocess.DEVNULL,
             stdout=output,
@@ -158,8 +191,14 @@ def main():
                     "OLLAMA_MODELS": str(ROOT / "var/models"),
                     "OLLAMA_NO_CLOUD": "1",
                     "OLLAMA_NUM_PARALLEL": "1",
+                    "OLLAMA_MAX_LOADED_MODELS": "1",
+                    # Fixed context for every client: a 32k request from another tool would
+                    # otherwise grow the model to ~7.5 GB.
+                    "OLLAMA_CONTEXT_LENGTH": "8192",
                     # Integrated GPU offload (Vulkan). Measured on this host: 3.2k-token prompt
                     # 34.9 -> 81.7 tok/s, generation 5.5 -> 6.4 tok/s. Opt-in via .env.
+                    # Off by default: on this i915 iGPU, llama-server caused repeated GPU hangs
+                    # (kernel "GPU HANG ... in llama-server"), one of which froze the desktop.
                     "OLLAMA_IGPU_ENABLE": {**dotenv_values(ROOT / ".env"), **os.environ}.get(
                         "OLLAMA_IGPU_ENABLE", "0"
                     ),

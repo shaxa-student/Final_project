@@ -79,9 +79,21 @@ def authenticate(request: Request, db: Session = Depends(get_db)) -> Actor:
         if not secrets.compare_digest(request.headers.get("x-csrf-token", ""), token.csrf):
             raise HTTPException(403, "Invalid CSRF token")
         origin = request.headers.get("origin")
-        if origin and origin != settings().web_origin:
+        if origin and origin.rstrip("/") not in allowed_origins():
             raise HTTPException(403, "Origin not allowed")
     return Actor(user, token.workspace_id, member.role, token)
+
+
+def allowed_origins():
+    """The configured web origin(s) (comma-separated). A loopback origin is accepted in both
+    spellings, localhost and 127.0.0.1, because a browser treats them as different origins."""
+    configured = {o.strip().rstrip("/") for o in settings().web_origin.split(",") if o.strip()}
+    equivalent = set()
+    for origin in configured:
+        for a, b in (("://localhost", "://127.0.0.1"), ("://127.0.0.1", "://localhost")):
+            if a + ":" in origin or origin.endswith(a):
+                equivalent.add(origin.replace(a, b, 1))
+    return configured | equivalent
 
 
 def analyst(actor: Actor = Depends(authenticate)) -> Actor:

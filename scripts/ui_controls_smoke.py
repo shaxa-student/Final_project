@@ -18,7 +18,7 @@ with sync_playwright() as p:
     page.get_by_label("Email", exact=True).fill(creds["email"])
     page.get_by_label("Password", exact=True).fill(creds["password"])
     page.get_by_role("button", name="Sign in", exact=True).click()
-    expect(page.get_by_role("heading", name="Less noise. More insight.")).to_be_visible(timeout=20000)
+    expect(page.get_by_role("heading", name="Dashboard")).to_be_visible(timeout=20000)
     page.get_by_role("button", name="Settings", exact=True).click()
     expect(page.get_by_label("Profile email")).to_have_value(creds["email"])
     page.get_by_role("button", name="Library", exact=True).click()

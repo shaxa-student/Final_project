@@ -45,3 +45,12 @@ test('learned assessment shows each model and the decision rule', async()=>{
  assert.match(html,/alert if any model alerts/);
  assert.match(html,/0\.440/);
 });
+
+test('verdict codes map to plain-language titles', async()=>{
+ const {verdictTitle}=await import('../components/briefing');
+ assert.equal(verdictTitle('quarantine'),'Malicious — do not install');
+ assert.equal(verdictTitle('review'),'Suspicious — needs review');
+ assert.equal(verdictTitle('inconclusive'),'Not enough evidence');
+ assert.equal(verdictTitle('no_detection'),'No threats found (not a safety guarantee)');
+ assert.equal(verdictTitle(undefined),undefined);
+});

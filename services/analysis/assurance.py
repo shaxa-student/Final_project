@@ -57,7 +57,7 @@ def assess(outputs, stages, runtime=None):
         "title": title,
         "safe_to_install": False,
         "coverage_gaps": gaps,
-        "recommendation": "Keep this APK isolated; do not install it on a personal or production device based on this scan alone.",
+        "recommendation": "Do not install this file on the phone you use every day based on this check alone.",
         "reliability": {
             "validated": False,
             "percentage": None,

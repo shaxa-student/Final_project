@@ -23,7 +23,7 @@ with sync_playwright() as p:
         page.get_by_label("Email", exact=True).fill(c["email"])
         page.get_by_label("Password", exact=True).fill(c["password"])
         page.get_by_role("button", name="Sign in", exact=True).click()
-        expect(page.get_by_role("heading", name="Less noise. More insight.")).to_be_visible(timeout=30000)
+        expect(page.get_by_role("heading", name="Dashboard")).to_be_visible(timeout=30000)
         page.screenshot(path=str(out / f"dashboard-final-{port}.png"), full_page=True, animations="disabled")
         # Invalid files must produce a visible recoverable error, with no stalled button.
         page.get_by_label("Upload samples").set_input_files(

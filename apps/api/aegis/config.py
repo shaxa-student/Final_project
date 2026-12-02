@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
-    app_name: str = "AegisRE"
+    app_name: str = "Izquvar"
     database_url: str = "postgresql+psycopg://aegis:aegis@127.0.0.1:5432/aegis"
     redis_url: str = "redis://127.0.0.1:6379/0"
     storage_root: Path = ROOT / "var/quarantine"

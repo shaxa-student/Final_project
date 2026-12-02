@@ -66,6 +66,85 @@ def progress(stages, run, ai, report):
     }
 
 
+def pipeline(run, stages, runtime, ai, report):
+    """Steps of the whole check for the live progress view: done | active | pending | failed | skipped."""
+    terminal = {"completed", "failed", "unavailable", "skipped", "cancelled"}
+    processed = sum(s.status in terminal for s in stages)
+
+    def state(value, active=("queued", "submitted", "running"), done=("completed", "partial")):
+        if value is None:
+            return "pending"
+        if value in active:
+            return "active"
+        if value in done:
+            return "done"
+        return "failed"
+
+    static = state(run.status if run else None)
+    dynamic = state(runtime.status if runtime else None)
+    ai_state = state(ai.status if ai else None, active=("queued", "running", "waiting_for_analysis"))
+    if static == "done" and not runtime:
+        dynamic = "skipped"
+    steps = [
+        {"key": "intake", "status": "done" if run else "pending"},
+        {"key": "static", "status": static, "done": processed, "total": len(stages)},
+        {"key": "dynamic", "status": dynamic},
+        {"key": "ai", "status": ai_state},
+    ]
+    finished = all(step["status"] in {"done", "failed", "skipped"} for step in steps)
+    steps.append({"key": "result", "status": "done" if finished else "pending"})
+    return steps
+
+
+ROLE_ORDER = (
+    "data_exfiltration",
+    "attacker_server",
+    "suspicious",
+    "unreviewed",
+    "legitimate_service",
+    "library_or_documentation",
+)
+
+
+def threat_intel(db, run, runtime, ai=None):
+    """Servers and embedded secrets for the result view, with the AI's role for each.
+
+    Rules (services/analysis/intel.py) drop mechanical noise; the local model's roles
+    (services/ai/intel_review.py) decide what is attacker infrastructure. Values the model
+    calls "not_a_server" are hidden; everything else stays visible, ordered by role.
+    """
+    from services.analysis.intel import counter_intel
+
+    if not run:
+        return None
+    facts = [
+        e.fact
+        for e in db.scalars(
+            select(Evidence).where(Evidence.analysis_id == run.id, Evidence.kind == "indicator").limit(5000)
+        )
+    ]
+    data = runtime.data if runtime is not None and runtime.status == "completed" else None
+    intel = counter_intel(facts, data, limit=30)
+    review = (
+        (ai.result or {}).get("intel_review") if ai is not None and ai.status == "completed" else None
+    ) or {}
+    labels = review.get("labels", {})
+    for key in ("servers", "secrets"):
+        rows = []
+        for item in intel[key]:
+            role = labels.get(item["value"], "unreviewed")
+            if role == "not_a_server":
+                continue
+            rows.append({**item, "ai_role": role})
+        rows.sort(key=lambda r: (ROLE_ORDER.index(r["ai_role"]), not r.get("observed")))
+        intel[key] = rows
+    intel["ai_review"] = {k: review.get(k) for k in ("status", "reviewed", "candidates", "model")}
+    intel["attacker_count"] = sum(
+        r["ai_role"] in {"attacker_server", "data_exfiltration"} for r in intel["servers"] + intel["secrets"]
+    )
+    return intel
+
+
 def briefing(db, sample, run):
     stages = list(db.scalars(select(Stage).where(Stage.analysis_id == run.id))) if run else []
     outputs = {stage.name: stage.output for stage in stages if stage.status == "completed"}
@@ -243,6 +322,8 @@ def briefing(db, sample, run):
         "analysis_id": run.id if run else None,
         "android": android_summary,
         "progress": current_progress,
+        "pipeline": pipeline(run, stages, runtime, ai, report),
+        "intel": threat_intel(db, run, runtime, ai),
         "dynamic": {"id": runtime.id, "status": runtime.status} if runtime else None,
         "analyzed_at": run.created_at.isoformat() if run else None,
         "detection_label": "Ransomware-like file destruction observed at runtime"

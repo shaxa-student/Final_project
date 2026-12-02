@@ -17,11 +17,11 @@ with sync_playwright() as p:
         page.get_by_label("Email", exact=True).fill(credentials["email"])
         page.get_by_label("Password", exact=True).fill(credentials["password"])
         page.get_by_role("button", name="Sign in", exact=True).click()
-        expect(page.get_by_role("heading", name="Less noise. More insight.")).to_be_visible(timeout=20000)
+        expect(page.get_by_role("heading", name="Dashboard")).to_be_visible(timeout=20000)
         pages.append(page)
     assert {"aegis_session", "aegis_compose_session"} <= {c["name"] for c in context.cookies()}
     for page in pages:
         page.reload()
-        expect(page.get_by_role("heading", name="Less noise. More insight.")).to_be_visible(timeout=20000)
+        expect(page.get_by_role("heading", name="Dashboard")).to_be_visible(timeout=20000)
     browser.close()
 print("PASS native and Compose sessions coexist after login and reload in one browser context")

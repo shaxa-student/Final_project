@@ -30,6 +30,9 @@ IMAGE = "aegisre-android-sandbox:local"
 PHASES = ("baseline", "synthetic-http", "instrumented")
 # Phases share no guest state, so each can run in its own identical hardened container.
 PARALLEL = os.environ.get("AEGIS_SANDBOX_PARALLEL", "1") != "0"
+# Memory ceiling per Android VM container. Three run in parallel, so 5g keeps the peak at
+# ~15 GB; the guest itself has 2 GB (hw.ramSize). Raise or lower on hosts with more/less RAM.
+VM_MEMORY = os.environ.get("AEGIS_SANDBOX_MEMORY", "5g")
 DEADLINE = 900
 MAX_OUTPUT = 16 * 1024 * 1024
 
@@ -55,7 +58,7 @@ def guest_command(folder, name, phase=None):
             "--group-add",
             str(Path("/dev/kvm").stat().st_gid),
             "--memory",
-            "6g",
+            VM_MEMORY,
             "--cpus",
             "2",
             "--pids-limit",

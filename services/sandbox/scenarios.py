@@ -134,7 +134,7 @@ def explore(adb, package, seconds=15):
 
 
 def verify_fresh(adb, package, fixture_hashes):
-    if "package:" + package in adb("shell", "pm", "list", "packages").splitlines():
+    if package and "package:" + package in adb("shell", "pm", "list", "packages").splitlines():
         raise RuntimeError("Fresh guest unexpectedly contains the target package")
     if snapshot(adb) != fixture_hashes:
         raise RuntimeError("Synthetic guest fixture integrity check failed")

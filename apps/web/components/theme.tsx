@@ -3,6 +3,7 @@
 // unavailable (private windows), so every access is guarded and the system theme is the fallback.
 import {useEffect, useState} from 'react';
 import {Monitor, Moon, Sun} from 'lucide-react';
+import {tr} from './i18n';
 
 export type ThemeChoice = 'system' | 'light' | 'dark';
 const KEY = 'aegis-theme';
@@ -48,11 +49,11 @@ export function ThemeToggle() {
     }
   };
   const Icon = choice === 'dark' ? Moon : choice === 'light' ? Sun : Monitor;
-  const label = `Theme: ${choice}. Switch to ${nextChoice(choice)}`;
+  const names: Record<ThemeChoice, string> = {system: tr('System'), light: tr('Light'), dark: tr('Dark')};
+  const label = `${tr('Theme')}: ${names[choice]}. ${tr('Switch to')} ${names[nextChoice(choice)]}`;
   return (
-    <button className="theme-toggle" onClick={change} aria-label={label} title={label}>
-      <Icon size={16} />
-      <span className="theme-toggle-label">{choice[0].toUpperCase() + choice.slice(1)}</span>
+    <button className="control theme-toggle" onClick={change} aria-label={label} title={label}>
+      <Icon size={17} />
     </button>
   );
 }

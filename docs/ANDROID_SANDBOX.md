@@ -1,6 +1,6 @@
 # Android runtime analysis
 
-The sandbox has Android 9/API 28 and Android 16/API 36 x86_64 AOSP guest profiles. It selects API 36 for apps targeting or requiring API 29 or newer, otherwise API 28. Each run starts a fresh guest. APKs execute inside the guest, never as host programs. The emulator runs as UID 10001 in a disposable container with `--network none`, read-only root, all capabilities dropped, no-new-privileges, 6 GiB memory, two CPU cores and a 512-task process/thread limit, and only `/dev/kvm` plus read-only SDK/input mounts. Guest userdata and captures live in disposable tmpfs.
+The sandbox has Android 9/API 28 and Android 16/API 36 x86_64 AOSP guest profiles. It selects API 36 for apps targeting or requiring API 29 or newer, otherwise API 28. Each run starts a fresh guest. APKs execute inside the guest, never as host programs. The emulator runs as UID 10001 in a disposable container with `--network none`, read-only root, all capabilities dropped, no-new-privileges, 5 GiB memory (AEGIS_SANDBOX_MEMORY), two CPU cores and a 512-task process/thread limit, and only `/dev/kvm` plus read-only SDK/input mounts. Guest userdata and captures live in disposable tmpfs.
 
 A root-owned broker at `/opt/aegis-sandbox/broker.py` accepts authenticated APK jobs on Docker's private bridge, port 8092. It exposes fixed submit/status operations, not arbitrary commands or host paths. API/worker containers do not receive the Docker socket. `/etc/aegis-sandbox/token` is private; matching app credentials are in `.env`. The systemd service is `aegis-android-sandbox`. Jobs are serialized and bounded; broker restart discards outstanding guests. Repeated submission of one UUID reuses the same job.
 
@@ -10,7 +10,7 @@ Health becomes available only after a successful real validation run. Installati
 
 ```sh
 .venv/bin/python scripts/install_android_tools.py
-sudo docker build -f infra/docker/backend.Dockerfile -t aegisre-api:android .
+sudo docker build -f infra/docker/backend.Dockerfile -t aegisre-api:android .   # base of the sandbox image: keep this tag
 sudo docker build -f infra/docker/android.Dockerfile -t aegisre-android-sandbox:local .
 sudo /usr/bin/python3 scripts/install_android_sandbox.py
 ```

@@ -76,6 +76,7 @@ def snapshot(db, report):
         executive["ai"] = {"status": "excluded"}
     return {
         "schema_version": "1.2",
+        "language": report.data.get("language", "en"),
         "briefing": executive,
         "included_sections": sections,
         "generated_at": now().isoformat(),
@@ -126,10 +127,16 @@ def snapshot(db, report):
 
 
 def render_html(data):
+    from services.reports.i18n import Translator
+
     env = Environment(
         loader=FileSystemLoader(ROOT / "services/reports"), autoescape=select_autoescape(["html"])
     )
-    return env.get_template("report.html").render(report=data)
+    words = Translator(data.get("language", "en"))
+    env.filters["t_"] = words.t
+    return env.get_template("report.html").render(
+        report=data, lang=words.lang, t=words.t, c=words.content, parts=words.parts
+    )
 
 
 def deny_fetch(url, *args, **kwargs):

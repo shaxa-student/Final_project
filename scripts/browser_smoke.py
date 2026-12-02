@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page.get_by_label("Email", exact=True).fill(creds["email"])
     page.get_by_label("Password", exact=True).fill(creds["password"])
     page.get_by_role("button", name="Sign in", exact=True).click()
-    expect(page.get_by_role("heading", name="Less noise. More insight.")).to_be_visible(timeout=20000)
+    expect(page.get_by_role("heading", name="Dashboard")).to_be_visible(timeout=20000)
     page.screenshot(path=str(root / "docs/dashboard.png"), full_page=True)
     page.get_by_role("button", name="Library", exact=True).click()
     page.get_by_label("Upload samples").set_input_files(root / "var/apk-validation/controls/hello-world.apk")

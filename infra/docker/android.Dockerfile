@@ -13,6 +13,8 @@ COPY services/sandbox/observations.py /app/services/sandbox/observations.py
 COPY services/sandbox/instrumentation.py /app/services/sandbox/instrumentation.py
 COPY services/sandbox/scenarios.py /app/services/sandbox/scenarios.py
 COPY services/sandbox/network_simulation.py /app/services/sandbox/network_simulation.py
+COPY services/analysis/apk_repair.py /app/services/analysis/apk_repair.py
+COPY services/analysis/apk_bundle.py /app/services/analysis/apk_bundle.py
 COPY --from=observer /observer/dist/agent.js /opt/observer.js
 USER 10001:10001
 ENV HOME=/work ANDROID_SDK_ROOT=/sdk

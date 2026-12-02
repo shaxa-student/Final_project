@@ -112,6 +112,7 @@ class ReportRequest(StrictModel):
         default=["indicators", "rules", "intelligence", "dynamic", "ai", "notes"],
         max_length=6,
     )
+    language: Literal["en", "uz", "ru"] = "en"
 
 
 class ProfileRequest(Credentials):

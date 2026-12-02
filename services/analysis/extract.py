@@ -91,9 +91,12 @@ def strings(path: Path, limit: int = 10000) -> dict:
 
 
 def extract_indicators(items: list[dict]) -> list[dict]:
+    from services.analysis.intel import SECRET_PATTERNS
+
     found = []
     seen = set()
     patterns = {
+        **SECRET_PATTERNS,
         "url": r'https?://[^\s<>"\'\x00]+',
         "ip": r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])",
         "domain": r"(?<![\w@.-])(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}(?![\w.-])",
@@ -104,7 +107,8 @@ def extract_indicators(items: list[dict]) -> list[dict]:
     for item in items:
         for kind, pattern in patterns.items():
             for match in re.finditer(pattern, item["value"]):
-                value = match.group().rstrip(".,);]")
+                # credential_assignment captures only the secret value, not the variable name
+                value = (match.group(1) if match.re.groups else match.group()).rstrip(".,);]")
                 context = {}
                 if kind in {"ip", "ipv6"}:
                     try:
@@ -152,11 +156,15 @@ def extract_indicators(items: list[dict]) -> list[dict]:
                 if kind == "url":
                     try:
                         parts = urlsplit(value)
-                        if not parts.hostname or parts.username or parts.password:
+                        if parts.hostname and parts.password:
+                            # Hard-coded login inside a URL (e.g. ftp://user:pass@host): keep as a secret.
+                            kind = "url_with_credentials"
+                        elif not parts.hostname or parts.username:
                             continue
-                        value = urlunsplit(
-                            (parts.scheme.lower(), parts.netloc.lower(), parts.path, parts.query, "")
-                        )
+                        if kind == "url":
+                            value = urlunsplit(
+                                (parts.scheme.lower(), parts.netloc.lower(), parts.path, parts.query, "")
+                            )
                     except ValueError:
                         continue
                 key = (kind, value, item.get("offset"))
@@ -244,23 +252,30 @@ def yara_scan(path: Path) -> dict:
 
     scan_content(path.read_bytes(), None)
     total = 0
-    with zipfile.ZipFile(path) as archive:
-        for info in archive.infolist():
-            if info.is_dir():
-                continue
-            if (
-                info.file_size > 32 * 1024 * 1024
-                or total + info.file_size > settings().max_apk_expanded_bytes
-            ):
-                warnings.append("YARA member byte budget reached: " + info.filename)
-                continue
-            if info.flag_bits & 1:
-                warnings.append("Encrypted member not inspected: " + info.filename)
-                continue
-            with archive.open(info) as stream:
-                data = stream.read(32 * 1024 * 1024 + 1)
-            total += len(data)
-            scan_content(data, info.filename)
+    try:
+        archive = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, ValueError, NotImplementedError):
+        # Deliberately malformed archive the strict reader rejects: raw bytes were scanned above.
+        warnings.append("Archive members not scanned individually: ZIP structure is malformed")
+        archive = None
+    if archive is not None:
+        with archive:
+            for info in archive.infolist():
+                if info.is_dir():
+                    continue
+                if (
+                    info.file_size > 32 * 1024 * 1024
+                    or total + info.file_size > settings().max_apk_expanded_bytes
+                ):
+                    warnings.append("YARA member byte budget reached: " + info.filename)
+                    continue
+                if info.flag_bits & 1:
+                    warnings.append("Encrypted member not inspected: " + info.filename)
+                    continue
+                with archive.open(info) as stream:
+                    data = stream.read(32 * 1024 * 1024 + 1)
+                total += len(data)
+                scan_content(data, info.filename)
     return {
         "ruleset_sha256": manifest["sha256"],
         "rule_sources": manifest["files"],

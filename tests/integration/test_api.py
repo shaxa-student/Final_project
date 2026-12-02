@@ -235,6 +235,9 @@ def test_external_hash_lookup_without_sample(client, user, monkeypatch):
     from services.threat_intel import providers
 
     monkeypatch.setattr(s, "offline_mode", False)
+    # Keyless configuration, independent of a developer's local .env API keys.
+    monkeypatch.setattr(s, "malwarebazaar_api_key", "")
+    monkeypatch.setattr(s, "vt_api_key", "")
     with SessionLocal() as db:
         db.get(Workspace, user["workspace_id"]).external_lookups = True
         db.commit()

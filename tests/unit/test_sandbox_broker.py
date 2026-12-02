@@ -83,7 +83,7 @@ def test_parallel_phases_run_concurrently_and_merge(broker, monkeypatch):
         assert {"--network", "none"} <= set(c) and "--read-only" in c and "ALL" in c
         assert "no-new-privileges" in c
     guests = [c for c in runs if "AEGIS_PHASE=merge" not in c]
-    assert all("/dev/kvm" in c and "6g" in c for c in guests)
+    assert ns["VM_MEMORY"] == "5g" and all("/dev/kvm" in c and "5g" in c for c in guests)
     merge = next(c for c in runs if "AEGIS_PHASE=merge" in c)
     assert "/dev/kvm" not in merge and not any("dst=/input" in a for a in merge)
     assert not (job / "sample").exists()  # sample removed after the job

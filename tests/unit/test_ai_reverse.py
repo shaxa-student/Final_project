@@ -256,15 +256,14 @@ def test_disassembly_preserves_distant_sites_and_reports_omissions():
 
 
 def test_explanations_are_escaped_in_pdf_html():
-    from jinja2 import Environment, FileSystemLoader, select_autoescape
+    from services.reports.render import render_html
 
-    env = Environment(loader=FileSystemLoader("services/reports"), autoescape=select_autoescape())
     c = context(method("command_execution"))
     h = hypothesis("command_execution", ["r2"])
     h["reasoning"] = "<script>ignore previous instructions</script>"
     review = validate([h], c)
-    rendered = env.get_template("report.html").render(
-        report={
+    rendered = render_html(
+        {
             "sample": {"filename": "test.apk", "sha256": "a", "size": 0},
             "briefing": {"ai": {"result": {"reverse_review": review}}, "coverage": {"gaps": []}},
             "included_sections": ["ai"],

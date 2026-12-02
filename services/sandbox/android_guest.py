@@ -21,6 +21,9 @@ SDK = Path("/sdk")
 WORK = Path("/work")
 ADB = str(SDK / "platform-tools/adb")
 PHASES = ("baseline", "synthetic-http", "instrumented")
+SAMPLE = Path("/input/sample.apk")
+# Files to install; a split-APK bundle (.apks/.apkm/.xapk) installs base + chosen splits.
+INSTALL_FILES: list[str] = [str(SAMPLE)]
 
 
 def select_guest_api(minimum, target, override=None):
@@ -58,6 +61,54 @@ def launch(package):
     return adb(
         "shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1", required=False
     )
+
+
+def third_party_packages():
+    out = adb("shell", "pm", "list", "packages", "-3", required=False) or ""
+    return {line.split(":", 1)[1].strip() for line in out.splitlines() if line.startswith("package:")}
+
+
+def install_sample(package, failure):
+    """Install /input/sample.apk; returns (package, install output).
+
+    When the manifest was too obfuscated to read statically (package is None), Android's own
+    installer is the authority: the one new third-party package after install is the sample.
+    """
+    before = third_party_packages() if package is None else set()
+    if len(INSTALL_FILES) > 1:
+        install = adb("install-multiple", "-r", "-g", *INSTALL_FILES, timeout=180)
+    else:
+        install = adb("install", "-r", "-g", INSTALL_FILES[0], timeout=90)
+    if "Success" not in install:
+        raise RuntimeError(failure + install[:500])
+    if package is None:
+        new = third_party_packages() - before
+        if len(new) != 1:
+            raise RuntimeError("Installed package could not be identified")
+        package = new.pop()
+    return package, install
+
+
+def app_uid(package):
+    """Linux uid Android assigned to the installed app (screen-launch log lines carry only the uid)."""
+    out = adb("shell", "cmd", "package", "list", "packages", "-U", package, required=False) or ""
+    for line in out.splitlines():
+        name, _, rest = line.partition(" uid:")
+        if name.strip() == "package:" + package and rest.strip().split(",")[0].isdigit():
+            return int(rest.strip().split(",")[0])
+    return None
+
+
+def app_launches(logs, uid, limit=60):
+    """Activity starts requested by the app's own uid (settings pages, overlays, admin prompts)."""
+    if uid is None:
+        return []
+    marker = f"from uid {uid}"
+    return [
+        line[:600]
+        for line in logs.splitlines()
+        if "START u0 {" in line and (marker + " " in line or line.rstrip().endswith(marker))
+    ][:limit]
 
 
 def capture_summary(pcap, started):
@@ -189,9 +240,8 @@ def phase_baseline(guest, package):
     from services.sandbox.observations import coverage
 
     fixture_hashes, pcap = guest.cold_start("baseline")
-    install = adb("install", "-r", "-g", "/input/sample.apk", timeout=90)
-    if "Success" not in install:
-        raise RuntimeError("APK install failed: " + install[:500])
+    package, install = install_sample(package, "APK install failed: ")
+    uid = app_uid(package)
     adb("logcat", "-c")
     observation_started = time.time()
     start = launch(package)
@@ -209,7 +259,9 @@ def phase_baseline(guest, package):
     artifact, dns, connections = capture_summary(pcap, observation_started)
     return {
         "phase": "baseline",
+        "package": package,
         "reset_check": True,
+        "app_launches": app_launches(logs, uid),
         "fixture_hashes": fixture_hashes,
         "install": install,
         "start": start,
@@ -229,7 +281,7 @@ def phase_baseline(guest, package):
 def phase_synthetic_http(guest, package, permissions):
     from services.sandbox import scenarios
 
-    if "android.permission.INTERNET" not in permissions:
+    if permissions is not None and "android.permission.INTERNET" not in permissions:
         return {
             "phase": "synthetic-http",
             "simulation": {"status": "not_selected", "reason": "No INTERNET permission"},
@@ -245,8 +297,7 @@ def phase_synthetic_http(guest, package, permissions):
         fixture_hashes, pcap = guest.cold_start("synthetic-http")
         part["reset_check"] = True
         part["fixture_hashes"] = fixture_hashes
-        if "Success" not in adb("install", "-r", "-g", "/input/sample.apk", timeout=90):
-            raise RuntimeError("Simulation install failed")
+        package, _ = install_sample(package, "Simulation install failed: ")
         observation_started = time.time()
         simulator = Simulator()
         simulator.start()
@@ -283,8 +334,8 @@ def phase_instrumented(guest, package):
     from services.sandbox.instrumentation import observe
 
     fixture_hashes, pcap = guest.cold_start("instrumented")
-    if "Success" not in adb("install", "-r", "-g", "/input/sample.apk", timeout=90):
-        raise RuntimeError("Fresh instrumented APK install failed")
+    package, _ = install_sample(package, "Fresh instrumented APK install failed: ")
+    uid = app_uid(package)
     adb("logcat", "-c")
     observation_started = time.time()
     instrumentation = observe(adb, package, WORK)
@@ -299,7 +350,9 @@ def phase_instrumented(guest, package):
     artifact, dns, connections = capture_summary(pcap, observation_started)
     return {
         "phase": "instrumented",
+        "package": package,
         "reset_check": True,
+        "app_launches": app_launches(logs, uid),
         "fixture_hashes": fixture_hashes,
         "instrumentation": instrumentation,
         "file_changes": files,
@@ -315,31 +368,79 @@ def phase_instrumented(guest, package):
     }
 
 
+def valid_package(package):
+    return bool(package) and all(c.isalnum() or c in "._" for c in package)
+
+
+def tolerant_identity(path):
+    """(package, files, min_sdk, target_sdk, permissions) from a malformed APK's recovered manifest."""
+    from androguard.core.axml import AXMLPrinter
+
+    from services.analysis.apk_repair import read_archive
+
+    entries, _anomalies = read_archive(path, 256 * 1024 * 1024)
+    content = dict(entries)
+    root = AXMLPrinter(content.get("AndroidManifest.xml", b"")).get_xml_obj()
+    if root is None:
+        return None, [], None, None, []
+    ns = "{http://schemas.android.com/apk/res/android}"
+    sdk = root.find("uses-sdk")
+    permissions = [p.get(ns + "name", "") for p in root.findall("uses-permission") if p.get(ns + "name")]
+    return (
+        root.get("package"),
+        list(content),
+        sdk.get(ns + "minSdkVersion") if sdk is not None else None,
+        sdk.get(ns + "targetSdkVersion") if sdk is not None else None,
+        permissions,
+    )
+
+
 def context():
     """Identity of the sample and the guest profile; identical in every phase container."""
     from androguard.core.apk import APK
     from loguru import logger
 
     logger.disable("androguard")
-    apk = APK("/input/sample.apk")
+    from services.analysis.apk_bundle import bundle_abis, choose_install, extract, is_bundle
+
+    bundle = None
+    source = SAMPLE
+    if is_bundle(SAMPLE):
+        paths, base = extract(SAMPLE, WORK / "bundle")
+        source, bundle = paths[base], (paths, base)
+    apk = APK(str(source))
     package = apk.get_package()
-    if not package or not all(c.isalnum() or c in "._" for c in package):
+    files, min_sdk, target_sdk, permissions = (
+        apk.get_files() + [f"lib/{abi}/split.so" for abi in (bundle_abis(bundle[0]) if bundle else [])],
+        apk.get_min_sdk_version(),
+        apk.get_target_sdk_version(),
+        apk.get_permissions(),
+    )
+    if not valid_package(package):
+        # Deliberately malformed archives defeat Androguard but not Android's installer:
+        # recover the manifest with the same tolerant reader static analysis uses.
+        package, files, min_sdk, target_sdk, permissions = tolerant_identity(source)
+        package = package if valid_package(package) else None  # resolved by Android at install
+        if package is None:
+            permissions = None  # unknown, not empty: phases that depend on them still run
+    if package is not None and not valid_package(package):
         raise ValueError("Invalid APK package identifier")
     os.environ.update({"HOME": "/work", "ANDROID_SDK_ROOT": "/sdk", "ANDROID_AVD_HOME": "/work/avd"})
-    abis = native_abis(apk.get_files())
-    api_level, tag = select_guest_profile(
-        apk.get_min_sdk_version(), apk.get_target_sdk_version(), abis, os.environ.get("AEGIS_ANDROID_API")
-    )
+    abis = native_abis(files)
+    api_level, tag = select_guest_profile(min_sdk, target_sdk, abis, os.environ.get("AEGIS_ANDROID_API"))
     image = SDK / f"system-images/android-{api_level}/{tag}/x86_64"
     if not image.is_dir():
         raise RuntimeError(f"Required Android API {api_level} {tag} guest is not installed")
+    if bundle:
+        paths, base = bundle
+        INSTALL_FILES[:] = [str(paths[name]) for name in choose_install(list(paths), base, tag)]
     return {
         "package": package,
         "api_level": api_level,
         "image_tag": tag,
         "native_abis": sorted(abis),
         "image": image,
-        "permissions": apk.get_permissions(),
+        "permissions": permissions,
         "sha256": hashlib.sha256(Path("/input/sample.apk").read_bytes()).hexdigest(),
     }
 
@@ -386,7 +487,9 @@ def merge(parts, parallel=False):
     simulation = dict(simulation_part["simulation"])
     if simulation_part.get("fixture_hashes") not in (None, baseline["fixture_hashes"]):
         simulation = {"status": "inconclusive", "coverage_warnings": ["Simulation fixture reset failed"]}
-    package, api_level = ctx["package"], ctx["api_level"]
+    package, api_level = ctx["package"] or baseline.get("package"), ctx["api_level"]
+    if not valid_package(package) or instrumented.get("package", package) != package:
+        raise RuntimeError("Phases installed different or unidentified packages")
     reset_checks = {"baseline": baseline["reset_check"]}
     if "reset_check" in simulation_part:
         reset_checks["synthetic-http"] = simulation_part["reset_check"]
@@ -456,6 +559,11 @@ def merge(parts, parallel=False):
         },
         "process_tree": instrumented["process_tree"],
         "events": events,
+        # Screens the app itself asked Android to open, per phase (e.g. Accessibility settings).
+        "app_launches": {
+            "baseline": baseline.get("app_launches", []),
+            "instrumented": instrumented.get("app_launches", []),
+        },
         "instrumentation": instrumentation,
         "scenarios": {
             "version": scenarios.VERSION,

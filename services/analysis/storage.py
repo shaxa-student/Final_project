@@ -32,7 +32,41 @@ def object_path(key: str) -> Path:
 
 
 def inspect_zip(path: Path, password: bytes | None = None) -> list[dict]:
-    """Inspect bounded archive entries without writing/executing any member."""
+    """Inspect bounded archive entries without writing/executing any member.
+
+    Deliberately malformed APKs (false encryption flags, invalid methods, falsified sizes or
+    checksums) fail the strict reader; they are re-checked with the tolerant reader, which
+    enforces the same entry and expansion limits on the real decompressed sizes.
+    """
+    try:
+        return _inspect_strict(path, password)
+    except ValueError as exc:
+        if str(exc).startswith(POLICY_ERRORS):
+            raise  # safety-policy rejections never fall back to the tolerant reader
+        strict_error: Exception = exc
+    except (NotImplementedError, zipfile.BadZipFile, pyzipper.BadZipFile) as exc:
+        strict_error = exc  # RuntimeError (real encryption / wrong passphrase) never falls back
+    # Fallback for deliberately malformed APKs. Unsafe, decoy or symlink entries are skipped by
+    # the tolerant reader (never extracted, never analysed); a recoverable manifest is required.
+    from services.analysis.apk_repair import ArchiveError, read_archive
+
+    try:
+        entries, _anomalies = read_archive(path, settings().max_apk_expanded_bytes)
+    except ArchiveError as exc:
+        raise ValueError(str(exc)) from None
+    if len(entries) > settings().max_apk_entries:
+        raise ValueError("Archive entry limit exceeded")
+    if not any(n == "AndroidManifest.xml" for n, _ in entries):
+        raise strict_error  # nothing recoverable: keep the strict reader's verdict (corruption etc.)
+    return [{"filename": name, "size": len(content), "compressed_size": None} for name, content in entries]
+
+
+# Hard safety policy. Expansion limits are re-checked on real sizes by the tolerant reader,
+# because malformed APKs often declare fake sizes; real zip bombs are still rejected there.
+POLICY_ERRORS = ("Archive entry limit",)
+
+
+def _inspect_strict(path: Path, password: bytes | None = None) -> list[dict]:
     result = []
     total = 0
     with pyzipper.AESZipFile(path) as z:

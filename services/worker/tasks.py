@@ -187,10 +187,33 @@ def evidence(db, run, stage, kind, fact, location=None, index=0):
     return key
 
 
+def analysis_view(path):
+    """Path the APK parsers should read, plus the archive repair report for malformed APKs.
+
+    Clean APKs are analysed unchanged. Deliberately malformed archives are read the way
+    Android reads them (see services/analysis/apk_repair.py); hashing and antivirus still
+    use the original file.
+    """
+    from services.analysis.apk_repair import analysis_view_for
+
+    return analysis_view_for(Path(path), settings().max_apk_expanded_bytes)
+
+
 def compute(name, path, previous):
     apk = previous.get("metadata", {}).get("format") == "APK"
+    if name in {"android", "heuristics", "yara"} and apk:
+        view, repair = analysis_view(path)
+    else:
+        view, repair = path, None
     if name == "android":
-        return json_tool([sys.executable, "-m", "services.analysis.android", str(path)], ROOT)
+        if view is None:
+            raise Unavailable(repair["coverage_warning"])
+        result = json_tool([sys.executable, "-m", "services.analysis.android", str(view)], ROOT)
+        if repair:
+            result["archive_repair"] = repair
+            result["behavior_findings"] = repair["findings"] + result.get("behavior_findings", [])
+            result.setdefault("behavior_coverage_warnings", []).extend(repair["notes"])
+        return result
     if apk and name in {"strings", "indicators"}:
         android = previous.get("android")
         if not android:
@@ -203,8 +226,17 @@ def compute(name, path, previous):
         }
     if apk and name == "heuristics":
         android = previous.get("android")
+        if not android and repair and repair.get("findings"):
+            # Unrecoverable but demonstrably tampered archive: keep the tampering evidence.
+            return {
+                "engine": "Tolerant APK archive reader",
+                "findings": repair["findings"],
+                "coverage_warnings": [repair["coverage_warning"]],
+                "archive_repair": repair,
+            }
         if not android:
             raise Unavailable("Android content inspection failed; embedded scripts were not assessed")
+        path = view or path
         with tempfile.TemporaryDirectory(prefix="aegis-android-context-") as folder:
             context = Path(folder) / "context.json"
             context.write_text(
@@ -246,7 +278,8 @@ def compute(name, path, previous):
         result["coverage_warnings"].extend(result["deep_analysis"].get("coverage_warnings", []))
         return result
     if name in {"metadata", "strings", "yara"}:
-        return json_tool([sys.executable, "-m", "services.analysis.cli", name, str(path)], ROOT)
+        target = (view or path) if name == "yara" else path
+        return json_tool([sys.executable, "-m", "services.analysis.cli", name, str(target)], ROOT)
     if name == "indicators":
         return {"items": extract_indicators(previous.get("strings", {}).get("items", []))}
     if name == "antivirus":
@@ -414,6 +447,24 @@ def recover():
         dispatch(run_id)
     from services.analysis.briefing import AUTO_QUESTION
 
+    with session_scope() as db:
+        # An automatic AI review left "running" by a worker or Ollama restart never finishes on
+        # its own: requeue it (twice at most), then mark it failed so the user can retry.
+        for row in db.scalars(
+            select(Investigation).where(
+                Investigation.question == AUTO_QUESTION,
+                Investigation.status == "running",
+                Investigation.created_at < now() - timedelta(minutes=30),
+            )
+        ):
+            result = dict(row.result or {})
+            result["recovered"] = int(result.get("recovered", 0)) + 1
+            if result["recovered"] > 2:
+                row.status = "failed"
+                result["reason"] = "AI review was interrupted repeatedly; use Generate summary to retry."
+            else:
+                row.status = "queued"
+            row.result = result
     with session_scope() as db:
         pending = list(
             db.scalars(

@@ -859,7 +859,11 @@ def report_create(body: ReportRequest, actor: Actor = Depends(analyst), db: Sess
         raise HTTPException(422, "Analysis does not belong to sample")
     if run.status in {"queued", "running"}:
         raise HTTPException(409, "Wait for analysis to finish or cancel it")
-    r = Report(sample_id=body.sample_id, analysis_id=run.id, data={"sections": body.sections})
+    r = Report(
+        sample_id=body.sample_id,
+        analysis_id=run.id,
+        data={"sections": body.sections, "language": body.language},
+    )
     db.add(r)
     db.commit()
     tasks.generate_report.delay(r.id)
@@ -940,7 +944,15 @@ def submit_sandbox(
 @api.get("/samples/{sample_id}/sandbox/tasks")
 def sandbox_tasks(sample_id: str, actor: Actor = Depends(authenticate), db: Session = Depends(get_db)):
     own_sample(db, sample_id, actor)
-    return [row_dict(r) for r in db.scalars(select(SandboxTask).where(SandboxTask.sample_id == sample_id))]
+    # Newest first: the result view shows the first task, and a re-uploaded sample keeps older runs.
+    return [
+        row_dict(r)
+        for r in db.scalars(
+            select(SandboxTask)
+            .where(SandboxTask.sample_id == sample_id)
+            .order_by(SandboxTask.created_at.desc())
+        )
+    ]
 
 
 @api.get("/sandbox/tasks/{task_id}")
@@ -958,6 +970,8 @@ def indicators(
     type: str = "",
     offset: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
+    useful: bool = False,
+    ai_only: bool = False,
     actor: Actor = Depends(authenticate),
     db: Session = Depends(get_db),
 ):
@@ -966,6 +980,53 @@ def indicators(
         query = query.where(Indicator.type == type)
     if q:
         query = query.where(Indicator.value.contains(q, autoescape=True))
+    if useful:
+        # Addresses worth acting on, one row per value: platform/library hosts, file names,
+        # object identifiers and code templates are left out (services/analysis/intel.py).
+        from services.analysis.intel import useful_indicator
+
+        grouped: dict = {}
+        names: dict = {}
+        per_sample_domains: dict = {}
+        for r in db.scalars(query.order_by(Indicator.created_at.desc()).limit(20000)):
+            if not useful_indicator(r.type, r.value):
+                continue
+            if r.type == "domain":
+                per_sample_domains[r.sample_id] = per_sample_domains.get(r.sample_id, 0) + 1
+            key = (r.type, r.value)
+            if key not in grouped:
+                grouped[key] = {**row_dict(r), "samples": 0}
+            grouped[key]["samples"] += 1
+            names.setdefault(r.sample_id, None)
+        # Hundreds of bare domains from one app are an embedded list (public-suffix data, site
+        # lists), not servers it uses; URLs and IP addresses from that app stay visible.
+        bulk = {sample for sample, count in per_sample_domains.items() if count > 150}
+        rows = [row for row in grouped.values() if not (row["type"] == "domain" and row["sample_id"] in bulk)]
+        # Roles the local AI gave in automatic reviews (services/ai/intel_review.py).
+        roles: dict = {}
+        for result in db.scalars(
+            select(Investigation.result)
+            .join(Sample, Sample.id == Investigation.sample_id)
+            .where(Sample.workspace_id == actor.workspace_id, Investigation.status == "completed")
+            .order_by(Investigation.created_at.desc())
+            .limit(500)
+        ):
+            for value, role in ((result or {}).get("intel_review") or {}).get("labels", {}).items():
+                roles.setdefault(value, role)
+        order = {"data_exfiltration": 0, "attacker_server": 1, "suspicious": 2}
+        for row in rows:
+            row["ai_role"] = roles.get(row["value"])
+        rows = [row for row in rows if row["ai_role"] not in {"not_a_server"}]
+        rows.sort(key=lambda row: order.get(row["ai_role"] or "", 9))
+        if ai_only:
+            rows = [row for row in rows if row["ai_role"] in {"data_exfiltration", "attacker_server"}]
+        for sample_id, filename in db.execute(
+            select(Sample.id, Sample.filename).where(Sample.id.in_(list(names)))
+        ):
+            names[sample_id] = filename
+        for row in rows:
+            row["sample_name"] = names.get(row["sample_id"])
+        return {"items": rows[offset : offset + limit], "total": len(rows)}
     return {
         "items": [
             row_dict(r)

@@ -270,6 +270,13 @@ def test_android_summary_separates_security_from_malware(sample, monkeypatch):
     assert android_id in result["assessment"]["evidence_ids"]
     assert "not proof of malware or C2" in result["assessment"]["text"]
     assert result["assessment"]["verdict"] == "security_review"
+    # Translatable parts render to exactly the stored English text.
+    from services.ai.automatic import render
+
+    assert render(result["assessment"]["parts"]) == result["assessment"]["text"]
+    for claim in result["claims"]:
+        assert render(result["claim_parts"][claim["evidence_ids"][0]]) == claim["text"]
+    assert render(result["unknown_parts"]) == " ".join(result["unknowns"])
 
 
 def test_missing_android_stage_cannot_produce_low_risk(client, sample):
