@@ -12,6 +12,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    false,
     text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
@@ -87,6 +88,11 @@ class Sample(Identity, Base):
     score: Mapped[int] = mapped_column(Integer, default=0)
     tags: Mapped[list] = mapped_column(JSON, default=list)
     human_reviewed: Mapped[bool] = mapped_column(Boolean, default=False)
+    # The APK itself is deleted once its check is finished (services/analysis/file_cleanup.py);
+    # hashes, results and reports stay. Uploading the same file again restores it.
+    file_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Files uploaded before automatic deletion existed are kept (migration 0008).
+    keep_file: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
 
 class Submission(Identity, Base):
@@ -102,7 +108,7 @@ class Analysis(Identity, Base):
     status: Mapped[str] = mapped_column(String(30), default="queued", index=True)
     cancelled: Mapped[bool] = mapped_column(Boolean, default=False)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    version: Mapped[str] = mapped_column(String(100), default="aegisre-0.1")
+    version: Mapped[str] = mapped_column(String(100), default="droidlens-0.1")
 
 
 class Stage(Identity, Base):
@@ -233,3 +239,36 @@ class RateLimit(Base):
     key: Mapped[str] = mapped_column(String(150), primary_key=True)
     window: Mapped[int] = mapped_column(Integer)
     count: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class TelegramUser(Base):
+    """A Telegram account using the bot (services/telegram/bot.py); Telegram verifies the ID."""
+
+    __tablename__ = "telegram_users"
+    telegram_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    language: Mapped[str] = mapped_column(String(5), default="en")
+    banned: Mapped[bool] = mapped_column(Boolean, default=False)
+    blocked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class TelegramRequest(Identity, Base):
+    """One file sent to the bot; answered in the chat when its check is ready."""
+
+    __tablename__ = "telegram_requests"
+    telegram_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    chat_id: Mapped[int] = mapped_column(BigInteger)
+    sample_id: Mapped[str | None] = mapped_column(ForeignKey("samples.id"), nullable=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(20), default="waiting", index=True)
+    cached: Mapped[bool] = mapped_column(Boolean, default=False)
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class TelegramEvent(Identity, Base):
+    """Messages and rejected files per Telegram user, for flood and abuse limits."""
+
+    __tablename__ = "telegram_events"
+    telegram_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    kind: Mapped[str] = mapped_column(String(20))

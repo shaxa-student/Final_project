@@ -34,7 +34,9 @@ try:
             [sys.executable, "-m", "scripts.backup", "restore", str(backup), "--confirm"], env=env, check=True
         )
         with psycopg.connect(**{**connection, "dbname": name}) as db:
-            for digest, key in db.execute("SELECT sha256, object_key FROM samples"):
+            for digest, key in db.execute(
+                "SELECT sha256, object_key FROM samples WHERE file_deleted_at IS NULL"
+            ):
                 path = quarantine / key
                 with path.open("rb") as stream:
                     assert hashlib.file_digest(stream, "sha256").hexdigest() == digest

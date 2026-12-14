@@ -80,7 +80,8 @@ def snapshot(db, report):
         "briefing": executive,
         "included_sections": sections,
         "generated_at": now().isoformat(),
-        "sample": row_dict(sample),
+        # The Telegram bot shows each user the file name they sent, never another user's.
+        "sample": {**row_dict(sample), "filename": report.data.get("display_filename") or sample.filename},
         "analysis": row_dict(run),
         "coverage": [
             {k: v for k, v in row_dict(r).items() if k != "output"}
@@ -135,8 +136,15 @@ def render_html(data):
     words = Translator(data.get("language", "en"))
     env.filters["t_"] = words.t
     return env.get_template("report.html").render(
-        report=data, lang=words.lang, t=words.t, c=words.content, parts=words.parts
+        report=data, lang=words.lang, t=words.t, c=words.content, parts=words.parts, logo=logo()
     )
+
+
+def logo():
+    """The DroidLens logo, inlined: the renderer may not fetch files (deny_fetch)."""
+    from markupsafe import Markup
+
+    return Markup((ROOT / "services/reports/assets/logo-light.svg").read_text(encoding="utf-8"))
 
 
 def deny_fetch(url, *args, **kwargs):

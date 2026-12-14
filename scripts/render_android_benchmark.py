@@ -66,7 +66,7 @@ def render(baseline, regression, fresh, output, workflow=None):
         tables.append(
             f"<section class='appendix'><h2>{esc(title)} · sample ledger</h2><table><thead><tr><th>Original SHA-256</th><th>Reference label / family</th><th>All</th><th>Independent</th><th>Outcome</th></tr></thead><tbody>{''.join(rows)}</tbody></table></section>"
         )
-    document = """<!doctype html><html><head><meta charset="utf-8"><title>AegisRE Android detection evaluation</title><style>
+    document = """<!doctype html><html><head><meta charset="utf-8"><title>DroidLens Android detection evaluation</title><style>
 @page{size:A4;margin:18mm;@bottom-right{content:counter(page);color:#64748b;font-size:9pt}}
 body{font:10pt sans-serif;color:#17243b;line-height:1.5}header{padding:24px;background:linear-gradient(120deg,#eff6ff,#e0e7ff);border-radius:16px;border-left:6px solid #2563eb}h1{font-size:25pt;margin:5px 0}h2{font-size:14pt;color:#1e40af}section{margin:20px 0}table{width:100%;border-collapse:collapse;font-size:9pt}th{text-align:left;background:#1e3a8a;color:white}td,th{padding:9px;border-bottom:1px solid #dbe4f0}tr:nth-child(even){background:#f1f5f9}b{color:#1d4ed8;font-size:13pt}.note{padding:15px;background:#fff7ed;border-left:4px solid #ea580c}.hash{font:7pt monospace;width:38%;overflow-wrap:anywhere;word-break:break-all}.appendix{break-before:page}.appendix td{font-size:8pt;padding:6px}a{color:#1d4ed8}pre{white-space:pre-wrap;word-break:break-all;font-size:8pt}thead{display:table-header-group}tr{break-inside:avoid}
 </style></head><body><header><small>AEGISRE / ANDROID / EVALUATION RECORD</small><h1>Detection, measured.</h1><p>Original baseline, development regression, and a separate fresh-corpus check.</p></header>

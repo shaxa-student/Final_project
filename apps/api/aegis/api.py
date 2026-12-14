@@ -65,7 +65,6 @@ from .models import (
     SandboxTask,
     SessionToken,
     Stage,
-    Submission,
     User,
     Workspace,
 )
@@ -344,24 +343,18 @@ async def upload(request: Request, actor: Actor = Depends(analyst), db: Session 
             raise HTTPException(413, "Workspace storage quota exceeded")
 
     values = await ingest(request, accept)
-    sample = db.scalar(
-        select(Sample).where(Sample.workspace_id == actor.workspace_id, Sample.sha256 == values["sha256"])
+    existing = db.scalar(
+        select(Sample.id).where(Sample.workspace_id == actor.workspace_id, Sample.sha256 == values["sha256"])
     )
-    deduplicated = sample is not None
-    if not sample:
+    if not existing:
         used = db.scalar(
             select(func.coalesce(func.sum(Sample.size), 0)).where(Sample.workspace_id == actor.workspace_id)
         )
         if used + values["size"] > s.workspace_quota_bytes:
             raise HTTPException(413, "Workspace storage quota exceeded")
-        sample = Sample(workspace_id=actor.workspace_id, **values)
-        db.add(sample)
-        db.flush()
-    sample.mime = values["mime"]
-    db.add(Submission(sample_id=sample.id, user_id=actor.user.id, filename=values["filename"]))
-    run = latest(db, sample.id) if deduplicated else None
-    if not run or run.status not in {"queued", "running"}:
-        run = tasks.enqueue_analysis(db, sample, AnalysisRequest().stages)
+    from services.analysis.submit import register_upload
+
+    sample, run, deduplicated = register_upload(db, actor.workspace_id, actor.user.id, values)
     audit(db, actor, "sample.upload", sample.id)
     db.commit()
     if run.status == "queued":
@@ -525,6 +518,14 @@ def update_sample(
     return row_dict(sample)
 
 
+def require_file(sample):
+    """Actions that read the APK itself need it; it is deleted after the check."""
+    from services.analysis.file_cleanup import FILE_DELETED, file_available
+
+    if not file_available(sample):
+        raise HTTPException(410, FILE_DELETED)
+
+
 @api.post("/samples/{sample_id}/download")
 def download_sample(
     sample_id: str, body: Consent, actor: Actor = Depends(analyst), db: Session = Depends(get_db)
@@ -532,6 +533,7 @@ def download_sample(
     if not body.consent:
         raise HTTPException(422, "Explicit binary download consent required")
     sample = own_sample(db, sample_id, actor)
+    require_file(sample)
     audit(db, actor, "sample.download", sample_id)
     db.commit()
     return FileResponse(
@@ -546,6 +548,7 @@ def analyze(
     sample_id: str, body: AnalysisRequest, actor: Actor = Depends(analyst), db: Session = Depends(get_db)
 ):
     sample = own_sample(db, sample_id, actor)
+    require_file(sample)
     rate_limit(db, "analysis:" + actor.workspace_id, 10)
     pending_limit(db, actor)
     run = tasks.enqueue_analysis(db, sample, body.stages)
@@ -915,6 +918,7 @@ def submit_sandbox(
     from services.sandbox.local import LocalSandbox
 
     sample = own_sample(db, sample_id, actor)
+    require_file(sample)
     from services.analysis.android import is_apk
     from services.analysis.storage import object_path
 

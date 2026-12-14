@@ -97,7 +97,7 @@ def render(folder, output):
         "risk_threshold": 70,
         "new_sample_specific_signatures": False,
     }
-    document = """<!doctype html><html><head><meta charset="utf-8"><title>AegisRE Android recall evaluation</title><style>
+    document = """<!doctype html><html><head><meta charset="utf-8"><title>DroidLens Android recall evaluation</title><style>
 @page{size:A4;margin:17mm;@bottom-right{content:counter(page);font-size:9pt;color:#64748b}}
 body{font:10pt sans-serif;color:#17243b;line-height:1.45}header{background:linear-gradient(120deg,#eff6ff,#e0e7ff);border-left:6px solid #2563eb;padding:22px;border-radius:14px}h1{font-size:25pt;margin:6px 0}h2{color:#1d4ed8;font-size:14pt;margin-top:24px}table{border-collapse:collapse;width:100%;font-size:9pt}th{background:#1e3a8a;color:#fff;text-align:left}td,th{padding:8px;border-bottom:1px solid #dbe4f0}tr:nth-child(even){background:#f1f5f9}thead{display:table-header-group}tr{break-inside:avoid}b{color:#1d4ed8}.note{background:#fff7ed;border-left:4px solid #ea580c;padding:12px;margin:18px 0}.appendix{break-before:page}.hash{font:7pt monospace;overflow-wrap:anywhere;width:36%}.small{font-size:8pt}.bad{color:#b91c1c}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:7pt}
 </style></head><body><header><small>AEGISRE / ANDROID / RECALL EVALUATION</small><h1>More evidence. Measured gains.</h1><p>Preserved baseline, complete regression, and post-freeze checks.</p></header>"""

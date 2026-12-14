@@ -11,5 +11,7 @@ def test_loopback_origin_accepted_as_localhost_and_127(monkeypatch):
 
 
 def test_non_loopback_origin_is_not_widened(monkeypatch):
-    monkeypatch.setattr(auth, "settings", lambda: type("S", (), {"web_origin": "https://izquvar.example"})())
-    assert auth.allowed_origins() == {"https://izquvar.example"}
+    monkeypatch.setattr(
+        auth, "settings", lambda: type("S", (), {"web_origin": "https://droidlens.example"})()
+    )
+    assert auth.allowed_origins() == {"https://droidlens.example"}

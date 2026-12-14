@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
-    app_name: str = "Izquvar"
+    app_name: str = "DroidLens"
     database_url: str = "postgresql+psycopg://aegis:aegis@127.0.0.1:5432/aegis"
     redis_url: str = "redis://127.0.0.1:6379/0"
     storage_root: Path = ROOT / "var/quarantine"
@@ -59,6 +59,15 @@ class Settings(BaseSettings):
     android_model_extra_roots: list[Path] = [ROOT / "rules/android-model-recent"]
     quark_rules: Path = ROOT / "var/tools/quark-rules/rules"
     retention_days: int = 90
+    # Hours an uploaded APK is kept at most; it is deleted earlier once its check is finished.
+    # 0 keeps files until the manual retention purge (scripts/retention.py).
+    sample_file_hours: int = 24
+    # Telegram bot (services/telegram/bot.py); it runs only when the token is set.
+    telegram_bot_token: str = ""
+    telegram_admin_ids: str = ""  # comma-separated Telegram user IDs allowed to /ban and /unban
+    telegram_daily_limit: int = 5  # new files per user per 24 h; already-checked files are free
+    telegram_queue_limit: int = 20  # files being checked at once, all users together
+    telegram_max_file_mb: int = 20  # Telegram's limit for files a bot can download
     eager_tasks: bool = False
 
 

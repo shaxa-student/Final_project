@@ -12,7 +12,7 @@ function sourceKeys(): Set<string> {
     for (const m of text.matchAll(/\btr\(("(?:[^"\\]|\\.)*")\)/g)) keys.add(JSON.parse(m[1]));
     for (const m of text.matchAll(/\btr\('((?:[^'\\]|\\.)*)'\)/g)) keys.add(m[1]);
   }
-  keys.delete('Izquvar');
+  keys.delete('DroidLens');
   return keys;
 }
 

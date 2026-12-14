@@ -1,0 +1,3 @@
+/* Hand-written dark-theme adjustments that the generated theme-dark.css cannot express. */
+:root[data-theme=dark] .glow{opacity:.38}
+:root[data-theme=dark] .login-bg::before{background-image:radial-gradient(#c8f1351f 1.2px,transparent 1.2px)}

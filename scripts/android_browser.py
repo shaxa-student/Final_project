@@ -108,7 +108,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(ROOT / f"docs/android-{stack}-overview.png"), full_page=True)
     with page.expect_download() as event:
         page.get_by_role("link", name="Download PDF", exact=True).click()
-    dest = Path("/home/arcanum/Downloads") / f"AegisRE-InsecureBankv2-Android-{stack}.pdf"
+    dest = Path("/home/arcanum/Downloads") / f"DroidLens-InsecureBankv2-Android-{stack}.pdf"
     event.value.save_as(str(dest))
     pdf = PdfReader(dest)
     pdf_text = "\n".join(p.extract_text() for p in pdf.pages)

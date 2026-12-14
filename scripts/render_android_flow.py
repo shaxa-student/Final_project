@@ -109,7 +109,7 @@ def main():
     css += "\n@page{@top-left{content:'AEGISRE / DETECTION EVALUATION'}@bottom-left{content:'Frozen Android object-flow evaluation'}}.ledger td{font-size:8px}.hash{font:7px monospace;overflow-wrap:anywhere}.case{margin:14px 0;padding:12px;border-left:3px solid #9bb7f3;background:#f4f8ff}"
     target = next(iter(metrics.values()))
     doc = (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AegisRE Android flow evaluation</title><style>'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DroidLens Android flow evaluation</title><style>'
         + css
         + "</style></head><body>"
     )

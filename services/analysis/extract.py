@@ -18,7 +18,7 @@ DOMAIN_SUFFIX = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 
 
 def version(package):
-    if package == "aegisre":
+    if package == "droidlens":
         return tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
     try:
         return importlib.metadata.version(package)

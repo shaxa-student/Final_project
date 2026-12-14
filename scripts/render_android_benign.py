@@ -177,7 +177,7 @@ def main():
         + "'>SLF4J diagnostic output configuration</a>.</p></body></html>"
     )
     OUTPUT.with_suffix(".html").write_text(document)
-    destination = Path.home() / "Downloads/AegisRE-Benign-Validation-20261023.pdf"
+    destination = Path.home() / "Downloads/DroidLens-Benign-Validation-20261023.pdf"
     HTML(string=document, base_url=str(Path.cwd())).write_pdf(destination)
     print(json.dumps({"metrics": metrics, "lost_positives": lost, "pdf": str(destination)}, indent=2))
 

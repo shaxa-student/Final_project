@@ -249,7 +249,7 @@ FAMILIES = [
 UNATTRIBUTED_LIMIT = 30
 
 
-def supplement(client, out, prior, lamda):
+def supplement(client, out, prior, lamda, since="2025-01-01"):
     """Add family-diverse recent malware; unattributed samples are limited as a group."""
     headers = {"Auth-Key": settings().malwarebazaar_api_key}
     manifest = json.loads((out / "manifest.json").read_text())
@@ -274,9 +274,7 @@ def supplement(client, out, prior, lamda):
         rows = [
             x
             for x in rows
-            if isinstance(x, dict)
-            and x.get("file_type") == "apk"
-            and (x.get("first_seen") or "") >= "2025-01-01"
+            if isinstance(x, dict) and x.get("file_type") == "apk" and (x.get("first_seen") or "") >= since
         ]
         queried[family] = len(rows)
         rows.sort(key=lambda x: (x.get("first_seen") or "", x["sha256_hash"]), reverse=True)
@@ -341,7 +339,8 @@ def supplement(client, out, prior, lamda):
         + [s for s in manifest["samples"] if s["label"] == "benign"]
     )
     manifest["source"]["malware_supplement"] = {
-        "reason": "Recent listing returned 100 rows (80 unattributed); per-family signature queries added before any analysis.",
+        "reason": f"Recent listing returned {len(listing)} rows; per-family signature queries (first seen >= {since}) added before any analysis.",
+        "first_seen_since": since,
         "families_queried": queried,
         "unattributed_limit": UNATTRIBUTED_LIMIT,
         "per_family_limit": PER_FAMILY,
@@ -360,14 +359,15 @@ def main():
     parser.add_argument(
         "--supplement", action="store_true", help="add family-diverse malware to an existing output"
     )
+    parser.add_argument("--since", default="2025-01-01", help="supplement: earliest first_seen date")
     args = parser.parse_args()
     out = args.output
     if args.supplement:
         prior, lamda = prior_hashes(out)
         with httpx.Client(
-            timeout=180, follow_redirects=True, headers={"User-Agent": "aegisre-research"}
+            timeout=180, follow_redirects=True, headers={"User-Agent": "droidlens-research"}
         ) as client:
-            supplement(client, out, prior, lamda)
+            supplement(client, out, prior, lamda, args.since)
         return
     out.mkdir(parents=True, exist_ok=False)
     (out / "quarantine").mkdir(mode=0o700)
@@ -377,7 +377,7 @@ def main():
     ledger = json.loads(Path("docs/android-benign-evaluation.json").read_text())["samples"]
     used = {s.get("package") for s in ledger if s.get("package")}
     with httpx.Client(
-        timeout=180, follow_redirects=True, headers={"User-Agent": "aegisre-research"}
+        timeout=180, follow_redirects=True, headers={"User-Agent": "droidlens-research"}
     ) as client:
         mal, mal_skipped = malware(client, out, prior, lamda, args.malware)
         ben, ben_skipped = benign(client, out, prior, lamda, used, args.benign)

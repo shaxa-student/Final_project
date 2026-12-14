@@ -1,4 +1,6 @@
-# AegisRE — Android malware analysis
+<p align="center"><img src="docs/brand/DroidLens-logo-light.png" alt="DroidLens" width="360"></p>
+
+# DroidLens — Android malware analysis
 
 An Android APK workbench with private workspaces, bounded manifest/DEX/resource inspection, independent code-flow checks, a learned Android feature classifier, local antivirus, an isolated Android VM, automatic local AI assessments, and downloadable PDF/HTML/JSON reports.
 

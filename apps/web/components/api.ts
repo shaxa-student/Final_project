@@ -1,5 +1,5 @@
 export type RecordData = Record<string, unknown>;
-export type Sample = {id:string; filename:string; sha256:string; sha1:string; md5:string; size:number; mime:string; verdict:string; score:number; created_at:string; tags:string[]; human_reviewed:boolean};
+export type Sample = {id:string; filename:string; sha256:string; sha1:string; md5:string; size:number; mime:string; verdict:string; score:number; created_at:string; tags:string[]; human_reviewed:boolean; file_deleted_at?:string|null};
 export type Stage = {id:string; name:string; status:string; diagnostic:string; tool_version:string; output:RecordData};
 export type SampleDetail = Sample & {analysis:{id:string;status:string}|null;stages:Stage[]};
 export type Session = {id:string;email:string;role:string;workspace_id:string;csrf:string};

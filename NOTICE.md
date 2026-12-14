@@ -1,6 +1,6 @@
 # Third-party notices
 
-AegisRE application code uses the root MIT license. Cantarell Variable is under the SIL Open Font License 1.1; the font license is in `apps/web/app/fonts/`.
+DroidLens application code uses the root MIT license. Cantarell Variable is under the SIL Open Font License 1.1; the font license is in `apps/web/app/fonts/`.
 
 Android parsing uses Androguard 4.1.4 (Apache-2.0). Quark Engine 26.10.1 is GPL-3.0 and retains its package license; DexTrace and all transitive dependencies retain the licenses included in their distributions. Quark rules are downloaded separately at the revision recorded in `var/tools/quark-rules/provenance.json`, with upstream author attribution. Distribution must respect the dependency licenses.
 

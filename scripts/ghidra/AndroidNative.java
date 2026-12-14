@@ -1,5 +1,5 @@
 // Bounded Android native evidence export; never executes the submitted library.
-// @category AegisRE
+// @category DroidLens
 import ghidra.app.util.headless.HeadlessScript;
 import ghidra.app.decompiler.*;
 import ghidra.program.model.listing.*;

@@ -34,8 +34,12 @@ TOKEN_ROLES = {
     "--accent": "accent",
     "--line": "line",
     "--graph-line": "line",
+    "--phase-off": "text",
+    "--step-on": "text",
 }
 SLATE_HUE = 222 / 360
+INK = "#0b0f14"  # logo black: text on lime buttons, kept dark in both themes
+LIME = "#c8f135"  # logo lime: the accent on dark backgrounds
 
 
 def parse_hex(value):
@@ -57,10 +61,14 @@ def convert(value, role):
     h, light, s = colorsys.rgb_to_hls(r, g, b)
     neutral = s < 0.12 or light > 0.97
     if role == "text":
+        if value.lower()[:7] == INK:
+            return value
         if light >= 0.6:
             return value  # already light (e.g. white text on an accent button)
         return to_hex(h, 0.95 - light * 0.55, min(s, 0.75), alpha)
     if role == "accent":
+        if 60 / 360 <= h <= 100 / 360:
+            return LIME + alpha  # the logo green becomes the logo lime on dark backgrounds
         return to_hex(h, min(0.72, light + 0.1), s, alpha)
     if light < 0.6 and not neutral:
         return value  # saturated fills such as primary buttons keep their colour
@@ -69,6 +77,8 @@ def convert(value, role):
     if light < 0.3:
         return value  # dark masks/shadows stay dark
     hue, sat = (SLATE_HUE, 0.3) if neutral else (h, min(s, 0.4))
+    if 50 / 360 <= h <= 100 / 360:
+        sat = min(s, 0.14)  # lime tints darken to near-black with a hint of green, not olive
     if role == "line":
         return to_hex(hue, 0.17 + (1 - light) * 0.9, sat, alpha)
     return to_hex(hue, 0.115 + (1 - light) * 0.85, sat, alpha)  # surface: white panels -> raised dark slate
@@ -89,7 +99,7 @@ def dark_declarations(body):
     out = []
     for decl in body.split(";"):
         if decl.strip().startswith("--bg:"):
-            out.append("--bg:#0b0f17")  # page background sits below the raised panels
+            out.append("--bg:#0b0f14")  # page background sits below the raised panels
             continue
         if ":" not in decl:
             continue

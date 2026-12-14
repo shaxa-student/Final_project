@@ -105,6 +105,7 @@ def _inspect_strict(path: Path, password: bytes | None = None) -> list[dict]:
 
 
 async def ingest(request: Request, accept=None):
+    """Website upload: stream the request body to a temporary file, then store_file()."""
     config = settings()
     root = config.storage_root
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -118,7 +119,6 @@ async def ingest(request: Request, accept=None):
             raise HTTPException(422, "Invalid content length")
         if length > config.max_upload_bytes:
             raise HTTPException(413, "Sample exceeds size limit")
-    hashes = {name: hashlib.new(name) for name in ("sha256", "sha1", "md5")}
     size = 0
     fd, temp = tempfile.mkstemp(prefix="upload-", dir=root)
     try:
@@ -130,51 +130,71 @@ async def ingest(request: Request, accept=None):
                         if size > config.max_upload_bytes:
                             raise HTTPException(413, "Sample exceeds size limit")
                         output.write(chunk)
-                        for h in hashes.values():
-                            h.update(chunk)
             except TimeoutError:
                 raise HTTPException(408, "Upload time limit exceeded") from None
             output.flush()
             os.fsync(output.fileno())
-        if not size:
-            raise HTTPException(422, "Empty sample")
-        from services.analysis.android import is_apk
-
-        if not is_apk(Path(temp)):
-            raise HTTPException(
-                422,
-                "Only Android APK packages are supported; upload an APK containing AndroidManifest.xml and DEX/resources.",
-            )
-        mime = "application/vnd.android.package-archive"
-        if zipfile.is_zipfile(temp):
-            try:
-                inspect_zip(Path(temp), request.headers.get("x-archive-password", "").encode() or None)
-            except (
-                ValueError,
-                RuntimeError,
-                NotImplementedError,
-                zipfile.BadZipFile,
-                pyzipper.BadZipFile,
-            ) as exc:
-                raise HTTPException(422, str(exc)) from None
-        values = {name: h.hexdigest() for name, h in hashes.items()}
-        if accept:
-            accept({**values, "size": size})
-        key = f"{values['sha256'][:2]}/{values['sha256']}"
-        target = object_path(key)
-        target.parent.mkdir(mode=0o700, exist_ok=True)
-        try:
-            os.link(temp, target)
-        except FileExistsError:
-            if target.stat().st_size != size:
-                raise RuntimeError("Quarantine integrity mismatch")
-        os.chmod(target, 0o600)
-        return {
-            **values,
-            "size": size,
-            "mime": mime,
-            "object_key": key,
-            "filename": safe_filename(request.headers.get("x-filename", "sample.bin")),
-        }
+        return store_file(
+            Path(temp),
+            request.headers.get("x-filename", "sample.bin"),
+            request.headers.get("x-archive-password", "").encode() or None,
+            accept,
+        )
     finally:
         Path(temp).unlink(missing_ok=True)
+
+
+def store_file(temp: Path, filename: str, password: bytes | None = None, accept=None):
+    """Check an uploaded file and store it under its SHA-256 (website and Telegram bot).
+
+    `temp` must be inside the storage root (it is hard-linked into place); the caller deletes it.
+    """
+    config = settings()
+    size = temp.stat().st_size
+    if size > config.max_upload_bytes:
+        raise HTTPException(413, "Sample exceeds size limit")
+    hashes = {name: hashlib.new(name) for name in ("sha256", "sha1", "md5")}
+    with temp.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            for h in hashes.values():
+                h.update(chunk)
+    if not size:
+        raise HTTPException(422, "Empty sample")
+    from services.analysis.android import is_apk
+
+    if not is_apk(Path(temp)):
+        raise HTTPException(
+            422,
+            "Only Android APK packages are supported; upload an APK containing AndroidManifest.xml and DEX/resources.",
+        )
+    mime = "application/vnd.android.package-archive"
+    if zipfile.is_zipfile(temp):
+        try:
+            inspect_zip(Path(temp), password)
+        except (
+            ValueError,
+            RuntimeError,
+            NotImplementedError,
+            zipfile.BadZipFile,
+            pyzipper.BadZipFile,
+        ) as exc:
+            raise HTTPException(422, str(exc)) from None
+    values = {name: h.hexdigest() for name, h in hashes.items()}
+    if accept:
+        accept({**values, "size": size})
+    key = f"{values['sha256'][:2]}/{values['sha256']}"
+    target = object_path(key)
+    target.parent.mkdir(mode=0o700, exist_ok=True)
+    try:
+        os.link(temp, target)
+    except FileExistsError:
+        if target.stat().st_size != size:
+            raise RuntimeError("Quarantine integrity mismatch")
+    os.chmod(target, 0o600)
+    return {
+        **values,
+        "size": size,
+        "mime": mime,
+        "object_key": key,
+        "filename": safe_filename(filename),
+    }

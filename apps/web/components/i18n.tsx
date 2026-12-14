@@ -12,7 +12,8 @@ export const LANGS: {code: Lang; label: string; short: string}[] = [
   {code: 'ru', label: 'Русский', short: 'RU'},
 ];
 export const DICTIONARIES: Record<Exclude<Lang, 'en'>, Record<string, string>> = {uz: UZ, ru: RU};
-const KEY = 'izquvar-lang';
+const KEY = 'droidlens-lang';
+const OLD_KEY = 'izquvar-lang'; // before the rename; read once so the chosen language is kept
 let current: Lang = 'en';
 
 /** Translate an interface string; falls back to English when no translation exists. */
@@ -78,7 +79,7 @@ export function setLanguage(lang: Lang) {
 
 function stored(): Lang {
   try {
-    const value = localStorage.getItem(KEY);
+    const value = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
     return value === 'uz' || value === 'ru' ? value : 'en';
   } catch {
     return 'en';

@@ -252,9 +252,9 @@ T = {
         "Гипотезы рассуждений ИИ создаются локальной моделью и показываются на английском.",
     ),
     # PDF/HTML report (services/reports/report.html) and backend sentences it shows via c().
-    "IZQUVAR / ANDROID MALWARE ANALYSIS": (
-        "IZQUVAR / ANDROID ZARARLI DASTURLAR TAHLILI",
-        "IZQUVAR / АНАЛИЗ ВРЕДОНОСНЫХ ПРОГРАММ ANDROID",
+    "DROIDLENS / ANDROID MALWARE ANALYSIS": (
+        "DROIDLENS / ANDROID ZARARLI DASTURLAR TAHLILI",
+        "DROIDLENS / АНАЛИЗ ВРЕДОНОСНЫХ ПРОГРАММ ANDROID",
     ),
     "ANDROID MALWARE ANALYSIS": ("ANDROID ZARARLI DASTURLAR TAHLILI", "АНАЛИЗ ВРЕДОНОСНЫХ ПРОГРАММ ANDROID"),
     "Android assessment": ("Android tahlili", "Анализ Android"),
@@ -1064,6 +1064,101 @@ T = {
         "Faqat shu tekshiruvga tayanib, bu faylni har kuni ishlatadigan telefoningizga oʻrnatmang.",
         "Не устанавливайте этот файл на телефон, которым пользуетесь каждый день, опираясь только на эту проверку.",
     ),
+    "File deleted. To re-check it, upload it again.": (
+        "Fayl oʻchirilgan. Qayta tekshirish uchun uni qayta yuklang.",
+        "Файл удалён. Чтобы проверить его снова, загрузите его ещё раз.",
+    ),
+    "Mobile techniques": ("Mobil texnikalar", "Мобильные техники"),
+    "Technique": ("Texnika", "Техника"),
+    "Tactic": ("Taktika", "Тактика"),
+    "Basis": ("Asos", "Основание"),
+    "Seen in the test run": ("Sinov ishga tushirishida koʻrildi", "Замечено при тестовом запуске"),
+    "Found in the code": ("Kodda topildi", "Найдено в коде"),
+    "Permission requested": ("Ruxsat soʻralgan", "Запрошено разрешение"),
+    "No finding of this file maps to a MITRE ATT&CK technique.": (
+        "Bu faylning hech bir topilmasi MITRE ATT&CK texnikasiga mos kelmadi.",
+        "Ни одна находка по этому файлу не соответствует технике MITRE ATT&CK.",
+    ),
+    "Techniques are mapped by fixed rules from our findings, not chosen by the AI. Permission-based techniques show what the app is able to do, not what it did.": (
+        "Texnikalar topilmalarimizdan qatʼiy qoidalar asosida aniqlanadi, ularni AI tanlamaydi. Ruxsatga asoslangan texnikalar ilova nima qila olishini koʻrsatadi, nima qilganini emas.",
+        "Техники сопоставляются с нашими находками по фиксированным правилам, ИИ их не выбирает. Техники на основе разрешений показывают, что приложение может сделать, а не что оно сделало.",
+    ),
+    "File name disguised as a document or picture": (
+        "Fayl nomi hujjat yoki rasm sifatida niqoblangan",
+        "Имя файла замаскировано под документ или картинку",
+    ),
+    "Embedded secret": ("Ichiga joylangan maxfiy kalit", "Встроенный секрет"),
+    "Please send an Android app file (.apk, .apks, .xapk or .apkm).": (
+        "Iltimos, Android ilova faylini yuboring (.apk, .apks, .xapk yoki .apkm).",
+        "Пожалуйста, отправьте файл Android-приложения (.apk, .apks, .xapk или .apkm).",
+    ),
+    "The file is larger than {n} MB. Telegram does not let bots download bigger files.": (
+        "Fayl {n} MB dan katta. Telegram botlarga bundan katta fayllarni yuklab olishga ruxsat bermaydi.",
+        "Файл больше {n} МБ. Telegram не позволяет ботам скачивать файлы большего размера.",
+    ),
+    "This file was already checked. Here is the result.": (
+        "Bu fayl avval tekshirilgan. Mana natija.",
+        "Этот файл уже проверялся. Вот результат.",
+    ),
+    "Your previous file is still being checked. Please send the next one after you get its result.": (
+        "Oldingi faylingiz hali tekshirilmoqda. Keyingisini uning natijasini olganingizdan soʻng yuboring.",
+        "Ваш предыдущий файл ещё проверяется. Отправьте следующий, когда получите его результат.",
+    ),
+    "You have reached today's limit of {n} new files. Please try again tomorrow. Files that were already checked are answered without limit.": (
+        "Siz bugungi {n} ta yangi fayl chegarasiga yetdingiz. Iltimos, ertaga qayta urinib koʻring. Avval tekshirilgan fayllarga cheklovsiz javob beriladi.",
+        "Вы достигли сегодняшнего лимита в {n} новых файлов. Попробуйте снова завтра. На уже проверенные файлы ответ даётся без ограничений.",
+    ),
+    "The service is busy right now. Please try again in a few minutes.": (
+        "Hozir xizmat band. Iltimos, bir necha daqiqadan soʻng qayta urinib koʻring.",
+        "Сейчас сервис занят. Попробуйте снова через несколько минут.",
+    ),
+    "I could not download this file from Telegram. Please send it again.": (
+        "Bu faylni Telegramdan yuklab ololmadim. Iltimos, uni qayta yuboring.",
+        "Не удалось скачать этот файл из Telegram. Пожалуйста, отправьте его ещё раз.",
+    ),
+    "This file is not an Android app, so I cannot check it.": (
+        "Bu fayl Android ilova emas, shuning uchun uni tekshira olmayman.",
+        "Этот файл не является Android-приложением, поэтому я не могу его проверить.",
+    ),
+    "File received: <b>{name}</b>. I am checking it now; this usually takes 5–10 minutes. I will send the result here.": (
+        "Fayl qabul qilindi: <b>{name}</b>. Hozir tekshiryapman, bu odatda 5–10 daqiqa davom etadi. Natijani shu yerga yuboraman.",
+        "Файл получен: <b>{name}</b>. Проверяю его сейчас, обычно это занимает 5–10 минут. Результат пришлю сюда.",
+    ),
+    "Files ahead of yours: {n}.": (
+        "Sizdan oldingi navbatda: {n} ta fayl.",
+        "Файлов в очереди перед вашим: {n}.",
+    ),
+    "Sorry, the check of <b>{name}</b> could not be completed. Please send the file again later.": (
+        "Kechirasiz, <b>{name}</b> tekshiruvini yakunlab boʻlmadi. Iltimos, faylni keyinroq qayta yuboring.",
+        "К сожалению, проверку <b>{name}</b> не удалось завершить. Пожалуйста, отправьте файл позже ещё раз.",
+    ),
+    "Full report (for specialists)": (
+        "Toʻliq hisobot (mutaxassislar uchun)",
+        "Полный отчёт (для специалистов)",
+    ),
+    "Risk score": ("Xavf balli", "Оценка риска"),
+    "Done.": ("Bajarildi.", "Готово."),
+    "Send me an Android app file (.apk) and I will check whether it is dangerous. I answer in simple words and attach a full PDF report. A check usually takes 5–10 minutes. You can also forward a file from another chat.": (
+        "Menga Android ilova faylini (.apk) yuboring, men uning xavfli yoki xavfsizligini tekshiraman. Javobni oddiy tilda beraman va toʻliq PDF hisobotni ilova qilaman. Tekshiruv odatda 5–10 daqiqa davom etadi. Faylni boshqa chatdan forward qilishingiz ham mumkin.",
+        "Отправьте мне файл Android-приложения (.apk), и я проверю, опасен ли он. Я отвечу простыми словами и приложу полный PDF-отчёт. Проверка обычно занимает 5–10 минут. Можно также переслать файл из другого чата.",
+    ),
+    "Change language": ("Tilni oʻzgartirish", "Сменить язык"),
+    "Too many messages. You are paused for {time}.": (
+        "Xabarlar juda koʻp. Siz {time}ga toʻxtatildingiz.",
+        "Слишком много сообщений. Вы приостановлены на {time}.",
+    ),
+    "Too many files that are not Android apps. You are paused for {time}.": (
+        "Android ilova boʻlmagan fayllar juda koʻp yuborildi. Siz {time}ga toʻxtatildingiz.",
+        "Слишком много файлов, которые не являются Android-приложениями. Вы приостановлены на {time}.",
+    ),
+    "Too many files sent while waiting. You are paused for {time}.": (
+        "Kutish vaqtida juda koʻp fayl yuborildi. Siz {time}ga toʻxtatildingiz.",
+        "Слишком много файлов отправлено во время ожидания. Вы приостановлены на {time}.",
+    ),
+    "1 hour": ("1 soat", "1 час"),
+    "6 hours": ("6 soat", "6 часов"),
+    "24 hours": ("24 soat", "24 часа"),
+    "7 days": ("7 kun", "7 дней"),
     "Why": ("Nima uchun", "Почему"),
     "What to do": ("Nima qilish kerak", "Что делать"),
     "Technical details of the AI review": (
@@ -1149,7 +1244,7 @@ T = {
     "Interface language": ("Interfeys tili", "Язык интерфейса"),
     # Authentication
     "ANDROID APK ANALYSIS": ("ANDROID APK TAHLILI", "АНАЛИЗ ANDROID APK"),
-    "Sign in to Izquvar": ("Izquvarga kirish", "Вход в Izquvar"),
+    "Sign in to DroidLens": ("DroidLens tizimiga kirish", "Вход в DroidLens"),
     "Create an account": ("Hisob yaratish", "Создать аккаунт"),
     "Static code analysis, an isolated Android VM and a local AI review for Android APK files.": (
         "Android APK fayllari uchun statik kod tahlili, izolyatsiyalangan Android VM va mahalliy AI tekshiruvi.",

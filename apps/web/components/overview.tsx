@@ -69,6 +69,40 @@ export function PipelineTracker({steps}: {steps: PipelineStep[]}) {
   );
 }
 
+/** MITRE ATT&CK (Mobile) techniques from our findings (services/analysis/attack.py). */
+export type AttackTechnique = {id: string; name: string; tactics: string[]; url: string; basis: 'observed' | 'code' | 'permission'; evidence: string[]};
+export type Attack = {version: string; source: string; techniques: AttackTechnique[]};
+const BASIS_LABEL: Record<AttackTechnique['basis'], string> = {
+  observed: 'Seen in the test run',
+  code: 'Found in the code',
+  permission: 'Permission requested',
+};
+const tactic = (name: string) => name.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+export function AttackTable({attack}: {attack?: Attack | null}) {
+  if (!attack) return null;
+  return (
+    <section className="attack-card">
+      <div className="android-summary-heading"><span className="eyebrow">MITRE ATT&amp;CK</span><strong>{tr('Mobile techniques')} · v{attack.version}</strong></div>
+      {attack.techniques.length ? (
+        <div className="table-wrap"><table className="attack-table">
+          <thead><tr><th>ID</th><th>{tr('Technique')}</th><th>{tr('Tactic')}</th><th>{tr('Basis')}</th><th>{tr('Evidence')}</th></tr></thead>
+          <tbody>{attack.techniques.map(t => (
+            <tr key={t.id}>
+              <td><a href={t.url} target="_blank" rel="noreferrer noopener"><code>{t.id}</code></a></td>
+              <td>{t.name}</td>
+              <td>{t.tactics.map(tactic).join(', ')}</td>
+              <td><span className={`basis basis-${t.basis}`}>{tr(BASIS_LABEL[t.basis])}</span></td>
+              <td className="attack-evidence">{t.evidence.map(trContent).join('; ')}</td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      ) : <p className="muted">{tr('No finding of this file maps to a MITRE ATT&CK technique.')}</p>}
+      <p className="muted">{tr('Techniques are mapped by fixed rules from our findings, not chosen by the AI. Permission-based techniques show what the app is able to do, not what it did.')}</p>
+    </section>
+  );
+}
+
 /** The AI verdict, visually separate from the other cards. */
 export function AiCard({title, text, basis, pending, running, model, evidence, onCite, explanation, children}: {
   title?: string; text?: string; basis?: string; pending: boolean; running: boolean; model?: string;

@@ -298,6 +298,9 @@ def briefing(db, sample, run):
             "phase": "Android VM analysis",
             "detail": "Preparing a fresh guest and observing runtime behavior",
         }
+    intel = threat_intel(db, run, runtime, ai)
+    from services.analysis.attack import summary as attack_summary
+
     complete = sum(stage.status == "completed" for stage in stages)
     gaps = [
         {
@@ -323,7 +326,8 @@ def briefing(db, sample, run):
         "android": android_summary,
         "progress": current_progress,
         "pipeline": pipeline(run, stages, runtime, ai, report),
-        "intel": threat_intel(db, run, runtime, ai),
+        "intel": intel,
+        "attack": attack_summary(android, outputs.get("heuristics"), sample.filename, runtime_result, intel),
         "dynamic": {"id": runtime.id, "status": runtime.status} if runtime else None,
         "analyzed_at": run.created_at.isoformat() if run else None,
         "detection_label": "Ransomware-like file destruction observed at runtime"

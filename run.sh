@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Izquvar: start, stop or check the whole local stack.
+# DroidLens: start, stop or check the whole local stack.
 #
 #   ./run.sh            start everything (same as ./run.sh up)
 #   ./run.sh down       stop the app services (database and Redis keep running)
@@ -50,7 +50,7 @@ clear_stale_pids() {
 status() {
   pg_isready -h 127.0.0.1 -p "$PG_PORT" >/dev/null 2>&1 && echo "database   running" || echo "database   stopped"
   redis-cli -p "$REDIS_PORT" ping >/dev/null 2>&1 && echo "redis      running" || echo "redis      stopped"
-  for name in api web worker beat ollama; do
+  for name in api web worker beat bot ollama; do
     if [ -e "var/run/$name.pid" ] && kill -0 "$(cat "var/run/$name.pid")" 2>/dev/null; then
       printf "%-10s running\n" "$name"
     else

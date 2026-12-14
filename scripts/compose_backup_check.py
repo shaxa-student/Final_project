@@ -63,7 +63,7 @@ from apps.api.aegis.db import SessionLocal
 from apps.api.aegis.models import Sample,Report
 s=settings();counts={'samples':0,'reports':0}
 with SessionLocal() as db:
- for row in db.scalars(select(Sample)):
+ for row in db.scalars(select(Sample).where(Sample.file_deleted_at.is_(None))):
   with (s.storage_root/row.object_key).open('rb') as stream: assert hashlib.file_digest(stream,'sha256').hexdigest()==row.sha256
   counts['samples']+=1
  for row in db.scalars(select(Report).where(Report.status=='completed')):

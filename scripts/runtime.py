@@ -24,6 +24,7 @@ MEMORY_LIMITS = {
     "beat": "512M",
     "ollama": "6G",
     "ollama-bridge": "256M",
+    "bot": "1G",
 }
 
 
@@ -127,7 +128,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["up", "down", "restart"])
     args = parser.parse_args()
-    names = ["api", "web", "worker", "beat", "ollama-bridge", "ollama"]
+    names = ["api", "web", "worker", "beat", "bot", "ollama-bridge", "ollama"]
     if args.action in ["down", "restart"]:
         for name in names:
             if args.action == "restart" and name == "ollama":
@@ -182,6 +183,9 @@ def main():
                 "--loglevel=INFO",
             ],
         )
+        # Telegram bot (services/telegram/bot.py): only when a token is configured.
+        if ({**dotenv_values(ROOT / ".env"), **os.environ}.get("TELEGRAM_BOT_TOKEN") or "").strip():
+            start("bot", [str(ROOT / ".venv/bin/python"), "-m", "services.telegram.bot"])
         if (ROOT / "var/tools/bin/ollama").exists():
             start(
                 "ollama",

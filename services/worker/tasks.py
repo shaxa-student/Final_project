@@ -334,6 +334,11 @@ def execute_stage(self, stage_id):
     except Unsupported as exc:
         state = "skipped"
         diagnostic = str(exc)
+    except FileNotFoundError:
+        from services.analysis.file_cleanup import FILE_DELETED
+
+        state = "failed"
+        diagnostic = FILE_DELETED
     except Exception as exc:
         state = "failed"
         diagnostic = f"{type(exc).__name__}: {str(exc)[:2000]}"
@@ -350,7 +355,9 @@ def execute_stage(self, stage_id):
             stage.diagnostic = diagnostic
             stage.finished_at = now()
             stage.tool_version = version(
-                {"yara": "yara-x", "heuristics": "quark-engine", "android": "androguard"}.get(name, "aegisre")
+                {"yara": "yara-x", "heuristics": "quark-engine", "android": "androguard"}.get(
+                    name, "droidlens"
+                )
             )
             if name in {"antivirus", "heuristics", "android", "yara"} and result.get("coverage_warnings"):
                 stage.diagnostic = "Limited coverage: " + "; ".join(result["coverage_warnings"])
@@ -416,6 +423,17 @@ def execute_stage(self, stage_id):
                         sample.score = result["score"]
                         sample.verdict = result["verdict"]
     dispatch(run_id)
+
+
+@celery.task(name="aegis.cleanup_files")
+def cleanup_files():
+    from services.analysis.file_cleanup import purge
+
+    with session_scope() as db:
+        deleted = purge(db)
+    if deleted:
+        logger.info("sample_files_deleted", extra={"count": deleted})
+    return deleted
 
 
 @celery.task(name="aegis.recover")
@@ -682,8 +700,15 @@ def sandbox(self, task_id):
             if not task or task.status in {"completed", "failed", "cancelled"}:
                 return
             if task.remote_id is None:
+                from services.analysis.file_cleanup import FILE_DELETED, file_available
+
+                sample = db.get(Sample, task.sample_id)
+                if not file_available(sample):
+                    task.status = "failed"
+                    task.diagnostic = FILE_DELETED
+                    return
                 # Broker job UUID is idempotent, including retries after transport uncertainty.
-                client.submit(object_path(db.get(Sample, task.sample_id).object_key), task.id)
+                client.submit(object_path(sample.object_key), task.id)
                 task.remote_id = task.id
                 task.status = "submitted"
             result = client.status(task.remote_id)

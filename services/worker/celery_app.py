@@ -3,7 +3,7 @@ from celery import Celery
 from apps.api.aegis.config import settings
 
 s = settings()
-celery = Celery("aegisre", broker=s.redis_url, backend=s.redis_url, include=["services.worker.tasks"])
+celery = Celery("droidlens", broker=s.redis_url, backend=s.redis_url, include=["services.worker.tasks"])
 celery.conf.update(
     task_serializer="json",
     accept_content=["json"],
@@ -24,5 +24,9 @@ celery.conf.update(
         "aegis.report": {"queue": "reports"},
         "aegis.sandbox": {"queue": "sandbox"},
     },
-    beat_schedule={"recover-stages": {"task": "aegis.recover", "schedule": 60.0}},
+    beat_schedule={
+        "recover-stages": {"task": "aegis.recover", "schedule": 60.0},
+        # Deletes APK files whose checks are finished (services/analysis/file_cleanup.py).
+        "delete-finished-files": {"task": "aegis.cleanup_files", "schedule": 600.0},
+    },
 )
