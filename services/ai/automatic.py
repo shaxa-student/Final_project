@@ -2,7 +2,7 @@
 
 import json
 
-from sqlalchemy import select
+from sqlalchemy import select, true
 
 from apps.api.aegis.db import session_scope
 from apps.api.aegis.models import Analysis, Evidence, Sample, SandboxTask, Stage
@@ -10,6 +10,7 @@ from services.ai.ollama import SYSTEM
 from services.ai.reverse import INSTRUCTIONS, apply_review, dossier
 from services.ai.reverse import schema as reverse_schema
 from services.ai.reverse import validate as validate_reverse
+from services.analysis.evidence import belongs_to_run
 
 
 def part(template, **params):
@@ -54,12 +55,8 @@ def summarize(client, analysis_id, cancelled, runtime_task_id=None):
         run = db.get(Analysis, analysis_id)
         runtime = db.scalar(
             select(SandboxTask)
-            .where(SandboxTask.sample_id == run.sample_id)
-            .where(
-                SandboxTask.id == runtime_task_id
-                if runtime_task_id
-                else SandboxTask.created_at >= run.created_at
-            )
+            .where(belongs_to_run(SandboxTask, SandboxTask.data, run))
+            .where(SandboxTask.id == runtime_task_id if runtime_task_id else true())
             .order_by(SandboxTask.created_at.desc())
             .limit(1)
         )
@@ -258,11 +255,6 @@ def summarize(client, analysis_id, cancelled, runtime_task_id=None):
             part(
                 "Any recorded timing interventions belong only to this follow-up; recovered content and URL literals do not prove malicious intent."
             ),
-        )
-    if runtime and runtime.status == "completed" and runtime.data.get("coverage_warnings"):
-        add_runtime(
-            "sandbox:" + runtime.id,
-            part("Coverage gaps: {gaps}", gaps=items(runtime.data["coverage_warnings"][:2], " ")),
         )
     if runtime and runtime.status != "completed":
         from services.analysis.evidence import external_evidence

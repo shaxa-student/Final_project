@@ -441,6 +441,45 @@ T = {
         "internet va lokal tarmoq bloklangan",
         "доступ в интернет и локальную сеть заблокирован",
     ),
+    "Guided UI scenario incomplete: TimeoutExpired": (
+        "Ilova oynalarini tekshirish uchun ajratilgan vaqt tugadi.",
+        "Истекло время проверки экранов приложения.",
+    ),
+    "Guided UI scenario incomplete: RuntimeError": (
+        "Ilova oynalarini tekshirish tugallanmadi.",
+        "Проверка экранов приложения не завершена.",
+    ),
+    "Observer detach deadline exceeded": (
+        "Kuzatuv vositasini uzish uchun ajratilgan vaqt tugadi.",
+        "Истекло время ожидания отключения наблюдателя.",
+    ),
+    "Runtime payload capture was truncated by the byte budget": (
+        "Hajm cheklovi sababli ishlash vaqtida yuklangan maʼlumotlarning faqat bir qismi saqlandi.",
+        "Из-за ограничения размера сохранена только часть данных, загруженных при выполнении.",
+    ),
+    "UI exercise did not complete; interactive paths may be missing": (
+        "Interfeys sinovi tugallanmadi. Ayrim amallar tekshirilmagan boʻlishi mumkin.",
+        "Тест интерфейса не завершён. Часть действий могла остаться непроверенной.",
+    ),
+    "Baseline UI exercise did not complete": (
+        "Oddiy ishga tushirishda interfeys sinovi tugallanmadi.",
+        "При обычном запуске тест интерфейса не завершён.",
+    ),
+    "Baseline run": ("Oddiy ishga tushirish", "Обычный запуск"),
+    "Process observed": ("Jarayon kuzatildi", "Процесс обнаружен"),
+    "Process start unconfirmed": ("Jarayon boshlangani tasdiqlanmadi", "Запуск процесса не подтверждён"),
+    "Android accepted the launch request but the app process start was not confirmed.": (
+        "Android soʻrovni qabul qildi, ammo ilova jarayoni boshlangani tasdiqlanmadi.",
+        "Android принял запрос, но запуск процесса приложения не подтверждён.",
+    ),
+    "The launcher activity did not start successfully; app behavior coverage is incomplete.": (
+        "Ilovaning asosiy oynasi ochilmadi. Xatti-harakatlar toʻliq tekshirilmadi.",
+        "Стартовый экран не открылся. Поведение приложения проверено не полностью.",
+    ),
+    "No matching app process remained at the end of observation.": (
+        "Kuzatuv oxirida ilova jarayoni topilmadi.",
+        "В конце наблюдения процесс приложения не обнаружен.",
+    ),
     "Instrumented follow-up": ("Frida yordamida kuzatuv", "Наблюдение с помощью Frida"),
     "Separate execution with selected Java API hooks, bounded timing changes, and a permissive guest SELinux policy. Host containment remains active. Captured plaintext is evidence from the target process, not proof of C2 or malicious intent.": (
         "Tanlangan Java API funksiyalarini kuzatish bilan alohida ishga tushirish. Asosiy tizim izolyatsiyasi saqlanadi. Olingan maʼlumotlar ilova jarayonidan olingan, lekin C2 yoki zararli niyatni isbotlamaydi.",
@@ -657,6 +696,26 @@ T = {
     "Found in the app code or observed in the isolated sandbox. Block these addresses and report the keys; an address in the code does not prove a connection.": (
         "Ilova kodida topilgan yoki izolyatsiyalangan sandboxda kuzatilgan. Bu manzillarni bloklang va kalitlar haqida xabar bering; koddagi manzil ulanish boʻlganini isbotlamaydi.",
         "Найдено в коде приложения или замечено в изолированной песочнице. Заблокируйте эти адреса и сообщите о ключах; адрес в коде не доказывает подключение.",
+    ),
+    "Downloading your file from Telegram…": (
+        "Faylingiz Telegramdan yuklab olinmoqda…",
+        "Скачиваю файл из Telegram…",
+    ),
+    "File received: <b>{name}</b>. I will send the result here. Check progress with /status.": (
+        "Fayl qabul qilindi: <b>{name}</b>. Natijani shu yerga yuboraman. Tahlil holati uchun /status buyrugʻini yuboring.",
+        "Файл получен: <b>{name}</b>. Пришлю результат сюда. Ход анализа можно узнать через /status.",
+    ),
+    "No check found. Please send an APK.": (
+        "Tahlil topilmadi. APK yuboring.",
+        "Проверка не найдена. Отправьте APK.",
+    ),
+    "Please use /status in a private chat with me.": (
+        "Menga shaxsiy chatda /status yuboring.",
+        "Отправьте /status в личном чате со мной.",
+    ),
+    "I could not confirm the check. Use /status before resending the file.": (
+        "Tahlil boshlanganini tasdiqlay olmadim. Faylni qayta yuborishdan oldin /status orqali tekshiring.",
+        "Не удалось подтвердить запуск проверки. Перед повторной отправкой файла проверьте /status.",
     ),
     "File received": ("Fayl qabul qilindi", "Файл получен"),
     "Hash and archive safety check": (
@@ -1138,11 +1197,48 @@ T = {
     ),
     "Risk score": ("Xavf balli", "Оценка риска"),
     "Done.": ("Bajarildi.", "Готово."),
-    "Send me an Android app file (.apk) and I will check whether it is dangerous. I answer in simple words and attach a full PDF report. A check usually takes 5–10 minutes. You can also forward a file from another chat.": (
-        "Menga Android ilova faylini (.apk) yuboring, men uning xavfli yoki xavfsizligini tekshiraman. Javobni oddiy tilda beraman va toʻliq PDF hisobotni ilova qilaman. Tekshiruv odatda 5–10 daqiqa davom etadi. Faylni boshqa chatdan forward qilishingiz ham mumkin.",
-        "Отправьте мне файл Android-приложения (.apk), и я проверю, опасен ли он. Я отвечу простыми словами и приложу полный PDF-отчёт. Проверка обычно занимает 5–10 минут. Можно также переслать файл из другого чата.",
+    "Send me an Android app file (.apk) and I will check whether it is dangerous. I answer in simple words; a full PDF report is one tap away. A check usually takes 5–10 minutes. You can also forward a file from another chat.": (
+        "Menga Android ilova faylini (.apk) yuboring, men uning xavfli yoki xavfsizligini tekshiraman. Javobni oddiy tilda beraman; toʻliq PDF hisobotni bitta tugma bilan olasiz. Tekshiruv odatda 5–10 daqiqa davom etadi. Faylni boshqa chatdan forward qilishingiz ham mumkin.",
+        "Отправьте мне файл Android-приложения (.apk), и я проверю, опасен ли он. Я отвечу простыми словами, а полный PDF-отчёт можно получить одной кнопкой. Проверка обычно занимает 5–10 минут. Можно также переслать файл из другого чата.",
     ),
     "Change language": ("Tilni oʻzgartirish", "Сменить язык"),
+    "More details": ("Batafsil", "Подробнее"),
+    "Hide details": ("Qisqacha", "Скрыть подробности"),
+    "Cancel check": ("Tekshiruvni bekor qilish", "Отменить проверку"),
+    "Yes, cancel": ("Ha, bekor qilish", "Да, отменить"),
+    "Keep checking": ("Davom ettirish", "Продолжить"),
+    "Check of <b>{name}</b> was cancelled.": (
+        "<b>{name}</b> tekshiruvi bekor qilindi.",
+        "Проверка <b>{name}</b> отменена.",
+    ),
+    "Details": ("Tafsilotlar", "Подробности"),
+    "Package": ("Paket", "Пакет"),
+    "No signature match": ("Imzo mosligi yoʻq", "Совпадений сигнатур нет"),
+    "Public malware catalog": ("Ochiq zararli dasturlar katalogi", "Открытый каталог вредоносных программ"),
+    "Listed": ("Roʻyxatda bor", "Есть в списке"),
+    "Not listed": ("Roʻyxatda yoʻq", "Нет в списке"),
+    "Code model": ("Kod modeli", "Модель кода"),
+    "Flagged": ("Xavfli deb belgilandi", "Отмечено как опасное"),
+    "Not flagged": ("Belgilanmadi", "Не отмечено"),
+    "Sensitive permissions": ("Muhim ruxsatlar", "Важные разрешения"),
+    "Suspicious patterns": ("Shubhali belgilar", "Подозрительные признаки"),
+    "Network addresses": ("Tarmoq manzillari", "Сетевые адреса"),
+    "and {n} more": ("va yana {n} ta", "и ещё {n}"),
+    "I will send the result here when it is ready.": (
+        "Natija tayyor boʻlgach, shu yerga yuboraman.",
+        "Пришлю результат сюда, когда он будет готов.",
+    ),
+    "{n} min": ("{n} daq", "{n} мин"),
+    "PDF report": ("PDF hisobot", "PDF-отчёт"),
+    "Preparing the PDF…": ("PDF tayyorlanmoqda…", "Готовлю PDF…"),
+    "The PDF could not be created. Please try again later.": (
+        "PDF yaratib boʻlmadi. Keyinroq qayta urinib koʻring.",
+        "Не удалось создать PDF. Попробуйте позже.",
+    ),
+    "This report is no longer available. Please send the file again.": (
+        "Bu hisobot endi mavjud emas. Faylni qayta yuboring.",
+        "Этот отчёт больше недоступен. Отправьте файл ещё раз.",
+    ),
     "Too many messages. You are paused for {time}.": (
         "Xabarlar juda koʻp. Siz {time}ga toʻxtatildingiz.",
         "Слишком много сообщений. Вы приостановлены на {time}.",
@@ -1251,6 +1347,18 @@ T = {
         "Статический анализ кода, изолированная Android VM и локальная проверка ИИ для файлов Android APK.",
     ),
     "Email": ("Elektron pochta", "Электронная почта"),
+    "Confirm password": ("Parolni tasdiqlang", "Подтвердите пароль"),
+    "Repeat the password": ("Parolni qayta kiriting", "Повторите пароль"),
+    "Passwords match": ("Parollar mos keladi", "Пароли совпадают"),
+    "Passwords do not match": ("Parollar mos kelmaydi", "Пароли не совпадают"),
+    "Show password": ("Parolni koʻrsatish", "Показать пароль"),
+    "Hide password": ("Parolni yashirish", "Скрыть пароль"),
+    "Too short": ("Juda qisqa", "Слишком короткий"),
+    "Weak": ("Zaif", "Слабый"),
+    "Fair": ("Oʻrtacha", "Средний"),
+    "Good": ("Yaxshi", "Хороший"),
+    "Strong": ("Kuchli", "Надёжный"),
+    "At least 8 characters": ("Kamida 8 ta belgi", "Не менее 8 символов"),
     "Password": ("Parol", "Пароль"),
     "At least 12 characters": ("Kamida 12 ta belgi", "Не менее 12 символов"),
     "Sign in": ("Kirish", "Войти"),
@@ -1416,6 +1524,39 @@ T = {
     "Close evidence": ("Dalilni yopish", "Закрыть доказательство"),
     "File analysis progress": ("Fayl tahlili jarayoni", "Ход анализа файла"),
     "Preparing analysis": ("Tahlilga tayyorlanmoqda", "Подготовка анализа"),
+    # Analysis progress (services/analysis/briefing.py)
+    "Identifying file": ("Fayl aniqlanmoqda", "Определение файла"),
+    "Checking for malware": ("Zararli dasturga tekshirilmoqda", "Проверка на вредоносное ПО"),
+    "Inspecting Android code": ("Android kodi tekshirilmoqda", "Проверка кода Android"),
+    "Extracting text": ("Matnlar ajratib olinmoqda", "Извлечение текста"),
+    "Checking indicators": ("Indikatorlar tekshirilmoqda", "Проверка индикаторов"),
+    "Matching threat rules": ("Tahdid qoidalari bilan solishtirilmoqda", "Сверка с правилами угроз"),
+    "Checking suspicious patterns": ("Shubhali belgilar tekshirilmoqda", "Проверка подозрительных признаков"),
+    "Assessing risk": ("Xavf baholanmoqda", "Оценка риска"),
+    "AI analysis": ("AI tahlili", "Анализ ИИ"),
+    "Reviewing Android code and preparing your assessment": (
+        "Android kodi koʻrib chiqilmoqda va baho tayyorlanmoqda",
+        "Проверка кода Android и подготовка оценки",
+    ),
+    "Preparing report": ("Hisobot tayyorlanmoqda", "Подготовка отчёта"),
+    "Building your PDF": ("PDF fayl yaratilmoqda", "Создание PDF"),
+    "Complete": ("Yakunlandi", "Завершено"),
+    "Not started": ("Boshlanmagan", "Не начато"),
+    "Review findings and coverage below": (
+        "Natijalar va qamrov quyida keltirilgan",
+        "Результаты и охват приведены ниже",
+    ),
+    "Cancelled": ("Bekor qilindi", "Отменено"),
+    "Analysis was cancelled": ("Tahlil bekor qilindi", "Анализ отменён"),
+    "Android VM analysis": ("Android VM tahlili", "Анализ в Android VM"),
+    "Preparing a fresh guest and observing runtime behavior": (
+        "Yangi virtual qurilma tayyorlanmoqda va ilovaning ishlashi kuzatilmoqda",
+        "Подготовка новой виртуальной машины и наблюдение за работой приложения",
+    ),
+    "{n} of {m} checks processed": (
+        "{m} ta tekshiruvdan {n} tasi bajarildi",
+        "Выполнено проверок: {n} из {m}",
+    ),
     "Reading file status": ("Fayl holati oʻqilmoqda", "Чтение статуса файла"),
     "Analysis pipeline": ("Tahlil bosqichlari", "Этапы анализа"),
     "Analyst review": ("Tahlilchi bahosi", "Проверка аналитиком"),
@@ -1636,6 +1777,8 @@ T = {
         "Sozlangan Android xavfsizlik qoidalaridan hech biri mos kelmadi. Bu xavfsizlikni anglatmaydi.",
         "Ни одно настроенное правило безопасности Android не сработало. Это не означает безопасность.",
     ),
+    "unspecified": ("koʻrsatilmagan", "не указано"),
+    "unresolved": ("aniqlanmagan", "не определено"),
     "Reading Android analysis…": ("Android tahlili oʻqilmoqda…", "Чтение анализа Android…"),
     # Indicators and relations
     "URLs, domains and IP addresses extracted from APKs. They are candidates, not confirmed connections.": (
@@ -1736,6 +1879,215 @@ T = {
     "APK": ("APK", "APK"),
     "Evidence": ("Dalil", "Доказательство"),
 }
+
+
+T.update(
+    {
+        "Login required": ("Tizimga kiring.", "Войдите в систему."),
+        "Invalid credentials": ("Elektron pochta yoki parol notoʻgʻri.", "Неверный адрес почты или пароль."),
+        "Enter a valid email address.": (
+            "Toʻgʻri elektron pochta manzilini kiriting.",
+            "Введите корректный адрес электронной почты.",
+        ),
+        "Use a password with 8 to 256 characters.": (
+            "Parol 8 dan 256 tagacha belgidan iborat boʻlishi kerak.",
+            "Пароль должен содержать от 8 до 256 символов.",
+        ),
+        "Check the submitted values and try again.": (
+            "Kiritilgan maʼlumotlarni tekshirib, qayta urining.",
+            "Проверьте введённые данные и повторите попытку.",
+        ),
+        "Registration disabled; contact workspace admin": (
+            "Roʻyxatdan oʻtish yopiq. Administratorga murojaat qiling.",
+            "Регистрация закрыта. Обратитесь к администратору.",
+        ),
+        "Account cannot be registered": (
+            "Hisob yaratib boʻlmadi. Elektron pochta manzilini tekshiring.",
+            "Не удалось создать аккаунт. Проверьте адрес почты.",
+        ),
+        "No workspace membership": (
+            "Ish maydoniga kirish huquqingiz yoʻq.",
+            "У вас нет доступа к рабочему пространству.",
+        ),
+        "Current password is incorrect": ("Joriy parol notoʻgʻri.", "Текущий пароль неверен."),
+        "Email is already in use": ("Bu elektron pochta band.", "Этот адрес уже используется."),
+        "Workspace not found": ("Ish maydoni topilmadi.", "Рабочее пространство не найдено."),
+        "User must register first": (
+            "Foydalanuvchi avval roʻyxatdan oʻtishi kerak.",
+            "Сначала пользователь должен зарегистрироваться.",
+        ),
+        "Cannot change your own role": ("Oʻz rolingizni oʻzgartira olmaysiz.", "Нельзя изменить свою роль."),
+        "Sample not found": ("Namuna topilmadi.", "Образец не найден."),
+        "Analysis not found": ("Tahlil topilmadi.", "Анализ не найден."),
+        "Workspace analysis queue is full": (
+            "Tahlil navbati toʻla. Keyinroq urining.",
+            "Очередь анализа заполнена. Повторите позже.",
+        ),
+        "Workspace storage quota exceeded": (
+            "Ish maydonida boʻsh joy yetarli emas.",
+            "Недостаточно места в рабочем пространстве.",
+        ),
+        "Wait for analysis to finish": ("Tahlil tugashini kuting.", "Дождитесь завершения анализа."),
+        "Wait for analysis to finish or cancel it": (
+            "Tahlil tugashini kuting yoki uni bekor qiling.",
+            "Дождитесь окончания анализа или отмените его.",
+        ),
+        "Report not ready": ("Hisobot hali tayyor emas.", "Отчёт ещё не готов."),
+        "Report not found": ("Hisobot topilmadi.", "Отчёт не найден."),
+        "Android sandbox unavailable": (
+            "Android sinov muhiti hozir ishlamayapti.",
+            "Изолированная среда Android сейчас недоступна.",
+        ),
+        "Rate limit exceeded": (
+            "Soʻrovlar juda koʻp. Birozdan keyin qayta urining.",
+            "Слишком много запросов. Повторите позже.",
+        ),
+        "Session is no longer authorized": ("Seans tugadi. Qayta kiring.", "Сеанс завершён. Войдите снова."),
+        "Invalid CSRF token": (
+            "Sahifani yangilang va qayta urining.",
+            "Обновите страницу и повторите попытку.",
+        ),
+        "Analyst role required": ("Tahlilchi huquqi kerak.", "Необходимы права аналитика."),
+        "Workspace administrator required": (
+            "Administrator huquqi kerak.",
+            "Необходимы права администратора.",
+        ),
+        "Access denied.": ("Ruxsat yoʻq.", "Доступ запрещён."),
+        "Item not found.": ("Maʼlumot topilmadi.", "Данные не найдены."),
+        "Try again": ("Qayta urinish", "Повторить"),
+        "Analysis starts after upload. The results show which checks ran.": (
+            "Tahlil fayl yuklangach boshlanadi. Natijalarda qaysi tekshiruvlar bajarilgani koʻrsatiladi.",
+            "Анализ начнётся после загрузки. В результатах будет видно, какие проверки выполнены.",
+        ),
+        "Request failed. Please try again.": (
+            "Soʻrov bajarilmadi. Qayta urining.",
+            "Не удалось выполнить запрос. Попробуйте ещё раз.",
+        ),
+        "Connection failed. Please try again.": (
+            "Ulanib boʻlmadi. Qayta urining.",
+            "Не удалось подключиться. Повторите попытку.",
+        ),
+        "Upload failed. Please try again.": (
+            "Yuklab boʻlmadi. Qayta urining.",
+            "Не удалось загрузить файл. Повторите попытку.",
+        ),
+        "Sample exceeds size limit": (
+            "Fayl hajmi ruxsat etilgan chegaradan oshdi.",
+            "Превышен допустимый размер файла.",
+        ),
+        "Empty sample": ("Fayl boʻsh.", "Файл пуст."),
+        "Only Android APK packages are supported; upload an APK containing AndroidManifest.xml and DEX/resources.": (
+            "Android ilovasining yaroqli paketini yuklang.",
+            "Загрузите корректный пакет приложения Android.",
+        ),
+        "Upload time limit exceeded": ("Yuklash vaqti tugadi.", "Время загрузки истекло."),
+        "This APK exceeds the 128 MB upload limit.": (
+            "APK hajmi 128 MB dan katta.",
+            "Размер APK превышает 128 МБ.",
+        ),
+        "Upload connection failed. Please try again.": (
+            "Yuklashda aloqa uzildi. Qayta urining.",
+            "Соединение прервано. Загрузите файл ещё раз.",
+        ),
+        "Upload timed out. Please try again.": (
+            "Yuklash vaqti tugadi. Qayta urining.",
+            "Время загрузки истекло. Повторите попытку.",
+        ),
+        "Upload cancelled.": ("Yuklash bekor qilindi.", "Загрузка отменена."),
+        "The upload response was incomplete. Check your library before retrying.": (
+            "Javob toʻliq kelmadi. Qayta urinishdan oldin kutubxonani tekshiring.",
+            "Получен неполный ответ. Проверьте библиотеку перед повторной загрузкой.",
+        ),
+        "Report generation failed. Please try again.": (
+            "Hisobot tayyorlanmadi. Qayta urining.",
+            "Не удалось создать отчёт. Повторите попытку.",
+        ),
+        "No evidence recorded for this view.": ("Bu boʻlimda dalillar yoʻq.", "В этом разделе нет данных."),
+        "Your next investigation starts with an APK.": (
+            "Tahlilni boshlash uchun APK yuklang.",
+            "Загрузите APK, чтобы начать анализ.",
+        ),
+        "Generate a report after the analysis finishes.": (
+            "Tahlil tugagach hisobot yarating.",
+            "Создайте отчёт после завершения анализа.",
+        ),
+        "Request queued. Results will update here automatically.": (
+            "Soʻrov navbatda. Natijalar avtomatik yangilanadi.",
+            "Запрос в очереди. Результаты обновятся автоматически.",
+        ),
+        "No dynamic execution has been performed.": (
+            "Dinamik tahlil oʻtkazilmagan.",
+            "Динамический анализ не проводился.",
+        ),
+        "No reputation results. Unknown does not mean clean.": (
+            "Obroʻ tekshiruvi natijasi yoʻq. Xavfsizlik tasdiqlanmadi.",
+            "Нет данных о репутации. Безопасность не подтверждена.",
+        ),
+        "Review saved": ("Koʻrik natijasi saqlandi.", "Результат проверки сохранён."),
+        "Policy saved": ("Siyosat saqlandi.", "Правила сохранены."),
+        "Membership saved": ("Aʼzolik saqlandi.", "Участие сохранено."),
+        "rules": ("qoidalar", "правила"),
+        "intelligence": ("tahdid maʼlumotlari", "данные об угрозах"),
+        "dynamic": ("dinamik tahlil", "динамический анализ"),
+        "ai": ("sunʼiy intellekt", "искусственный интеллект"),
+        "notes": ("izohlar", "заметки"),
+    }
+)
+
+
+T.update(
+    {
+        "AI review failed. Try generating the summary again.": (
+            "AI tahlili bajarilmadi. Xulosani qayta yarating.",
+            "Анализ ИИ не удался. Попробуйте создать сводку ещё раз.",
+        ),
+        "See technical details for the diagnostic.": (
+            "Sababini texnik tafsilotlarda koʻring.",
+            "Причина указана в технических сведениях.",
+        ),
+        "hours": ("soat", "ч"),
+        "current": ("dolzarb", "актуальны"),
+        "stale": ("eskirgan", "устарели"),
+        "Malware triage score; Android security review priority is shown separately. Neither score is a probability.": (
+            "Ball tekshiruv ustuvorligini bildiradi. U zararlilik ehtimolini oʻlchamaydi.",
+            "Балл показывает приоритет проверки. Он не измеряет вероятность заражения.",
+        ),
+        "Percentage of the configured risk scale, not a statistical probability of malware.": (
+            "Ball tekshiruv ustuvorligini bildiradi. U zararlilik ehtimolini oʻlchamaydi.",
+            "Балл показывает приоритет проверки. Он не измеряет вероятность заражения.",
+        ),
+        "Preliminary result; analysis is continuing. Malware triage score; Android security review priority is shown separately. Neither score is a probability.": (
+            "Tahlil davom etmoqda. Ball tekshiruv ustuvorligini bildiradi. U zararlilik ehtimolini oʻlchamaydi.",
+            "Анализ продолжается. Балл показывает приоритет проверки. Он не измеряет вероятность заражения.",
+        ),
+        "Preliminary result; analysis is continuing. Percentage of the configured risk scale, not a statistical probability of malware.": (
+            "Tahlil davom etmoqda. Ball tekshiruv ustuvorligini bildiradi. U zararlilik ehtimolini oʻlchamaydi.",
+            "Анализ продолжается. Балл показывает приоритет проверки. Он не измеряет вероятность заражения.",
+        ),
+    }
+)
+
+
+T.update(
+    {
+        "Workspace hash lookups are disabled. An administrator can enable them in Settings → Workspace policy.": (
+            "Xeshlarni tekshirish oʻchirilgan. Administrator uni sozlamalardagi ish maydoni siyosatida yoqishi mumkin.",
+            "Проверка хешей отключена. Администратор может включить её в настройках рабочего пространства.",
+        ),
+        "External connections are disabled. The operator must set OFFLINE_MODE=false and restart the services.": (
+            "Tashqi ulanishlar oʻchirilgan. Operator OFFLINE_MODE=false qiymatini oʻrnatib, xizmatlarni qayta ishga tushirishi kerak.",
+            "Внешние подключения отключены. Оператору нужно установить OFFLINE_MODE=false и перезапустить службы.",
+        ),
+        "Android VM broker is not ready": (
+            "Android sinov muhiti hali tayyor emas.",
+            "Среда Android ещё не готова.",
+        ),
+        "Android VM broker is unavailable; check the sandbox service and KVM readiness.": (
+            "Android sinov muhiti ishlamayapti. Sinov xizmati va KVM holatini tekshiring.",
+            "Среда Android недоступна. Проверьте службу изоляции и KVM.",
+        ),
+    }
+)
 
 
 def main():

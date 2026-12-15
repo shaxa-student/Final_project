@@ -1,4 +1,4 @@
-"""DroidLens Telegram bot: users send an APK, the bot answers with the plain explanation and PDF.
+"""DroidLens Telegram bot: users send an APK; one live progress message, then the plain answer with a PDF button.
 
 Run with `python -m services.telegram.bot` (scripts/runtime.py starts it when
 TELEGRAM_BOT_TOKEN is set). It uses long polling: it only connects out to Telegram, so the
@@ -9,6 +9,7 @@ computer needs no public address. All checking happens in the same system as the
 import html
 import logging
 import os
+import re
 import tempfile
 import time
 from pathlib import Path
@@ -26,11 +27,19 @@ from services.telegram import core
 logger = logging.getLogger("droidlens.bot")
 # The "/" menu, in the user's Telegram language (Telegram picks the list by language_code).
 COMMANDS = {
-    "en": [("start", "How to use the bot"), ("language", "Change language")],
-    "uz": [("start", "Botdan qanday foydalanish"), ("language", "Tilni oʻzgartirish")],
-    "ru": [("start", "Как пользоваться ботом"), ("language", "Сменить язык")],
+    "en": [
+        ("status", "Check analysis progress"),
+        ("start", "How to use the bot"),
+        ("language", "Change language"),
+    ],
+    "uz": [
+        ("status", "Tahlil holatini koʻrish"),
+        ("start", "Botdan qanday foydalanish"),
+        ("language", "Tilni oʻzgartirish"),
+    ],
+    "ru": [("status", "Ход анализа"), ("start", "Как пользоваться ботом"), ("language", "Сменить язык")],
 }
-HELP = "Send me an Android app file (.apk) and I will check whether it is dangerous. I answer in simple words and attach a full PDF report. A check usually takes 5–10 minutes. You can also forward a file from another chat."
+HELP = "Send me an Android app file (.apk) and I will check whether it is dangerous. I answer in simple words; a full PDF report is one tap away. A check usually takes 5–10 minutes. You can also forward a file from another chat."
 LANGUAGES = [("uz", "🇺🇿 Oʻzbekcha"), ("ru", "🇷🇺 Русский"), ("en", "🇬🇧 English")]
 # Shown before a language is chosen, so it is written in all three at once.
 PICKER = "🌐 <b>Tilni tanlang · Выберите язык · Choose your language</b>"
@@ -56,6 +65,47 @@ def change_button(lang):
             [{"text": "🌐 " + Translator(lang).t("Change language"), "callback_data": "lang:menu"}]
         ]
     }
+
+
+SHORT = {"uz": "🇺🇿 UZ", "ru": "🇷🇺 RU", "en": "🇬🇧 EN"}
+
+
+def result_buttons(request_id, lang, expanded=False):
+    """Under an answer: details on/off, the PDF, and the same answer in another language.
+
+    callback_data is "r:<action>:<language>:<details shown 0|1>:<request id>" (at most 64 bytes).
+    """
+    t = Translator(lang)
+    flag = "1" if expanded else "0"
+    toggle = ("hide", "▴ " + t.t("Hide details")) if expanded else ("more", "🔍 " + t.t("More details"))
+    return {
+        "inline_keyboard": [
+            [
+                {"text": toggle[1], "callback_data": f"r:{toggle[0]}:{lang}:{flag}:{request_id}"},
+                {"text": "📄 " + t.t("PDF report"), "callback_data": f"r:pdf:{lang}:{flag}:{request_id}"},
+            ],
+            [
+                {
+                    "text": label + (" ✓" if code == lang else ""),
+                    "callback_data": f"r:lang:{code}:{flag}:{request_id}",
+                }
+                for code, label in SHORT.items()
+            ],
+        ]
+    }
+
+
+def card_buttons(request_id, lang, confirming=False):
+    """Under a progress message: cancel, with a second tap to confirm."""
+    t = Translator(lang)
+    if confirming:
+        row = [
+            {"text": "✔ " + t.t("Yes, cancel"), "callback_data": "c:yes:" + request_id},
+            {"text": "↩ " + t.t("Keep checking"), "callback_data": "c:no:" + request_id},
+        ]
+    else:
+        row = [{"text": "✖ " + t.t("Cancel check"), "callback_data": "c:ask:" + request_id}]
+    return {"inline_keyboard": [row]}
 
 
 class TelegramError(Exception):
@@ -106,6 +156,9 @@ class Bot:
     def __init__(self, api, db_factory=session_scope):
         self.api = api
         self.db = db_factory
+        self.cards: dict[str, str] = {}  # request id -> text last shown in its progress message
+        self.pdfs: set[tuple[str, str]] = set()  # (request id, language) whose PDF was sent
+        self.confirming: set[str] = set()  # progress messages asking "cancel the check?"
 
     # --- sending ---------------------------------------------------------------------------
 
@@ -114,17 +167,94 @@ class Bot:
         for key, value in values.items():
             message = message.replace("{" + key + "}", html.escape(str(value)))
         extra = {"reply_markup": markup} if markup else {}
-        self.api.call("sendMessage", chat_id=chat_id, text=message, parse_mode="HTML", **extra)
+        return self.api.call("sendMessage", chat_id=chat_id, text=message, parse_mode="HTML", **extra)
 
     def help(self, chat_id, lang):
         self.say(chat_id, HELP, lang, markup=change_button(lang))
 
-    def send_result(self, chat_id, sample_id, lang, filename):
-        with self.db() as db:
-            text = core.answer_text(db, db.get(Sample, sample_id), lang, filename)
-        self.api.call("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML")
+    def drop(self, chat_id, message_id):
+        """Remove a message of the bot (a finished progress message); failures do not matter."""
+        if not message_id:
+            return
         try:
-            pdf = core.report_pdf(self.db, sample_id, lang, filename)
+            self.api.call("deleteMessage", chat_id=chat_id, message_id=message_id)
+        except TelegramError:
+            pass
+
+    def result_text(self, request_id, lang, expanded=False):
+        with self.db() as db:
+            request = db.get(TelegramRequest, request_id)
+            sample = db.get(Sample, request.sample_id)
+            text = core.answer_text(db, sample, lang, request.filename)
+            if expanded:
+                text += "\n\n" + core.details_text(db, sample, lang)
+        return text[:4000]
+
+    def send_result(self, chat_id, request_id, sample_id, lang, filename, note=None):
+        """The plain answer, with buttons for details, the PDF report and other languages."""
+        text = self.result_text(request_id, lang)
+        if note:
+            text = f"<i>{html.escape(Translator(lang).t(note))}</i>\n\n" + text
+        self.api.call(
+            "sendMessage",
+            chat_id=chat_id,
+            text=text,
+            parse_mode="HTML",
+            reply_markup=result_buttons(request_id, lang),
+        )
+
+    def owned(self, query, request_id):
+        """The request behind a button, only for the user who sent that file (groups)."""
+        sender = (query.get("from") or {}).get("id")
+        with self.db() as db:
+            request = db.get(TelegramRequest, request_id)
+            if not request or request.telegram_id != sender or not request.sample_id:
+                return None
+            return {"status": request.status, "sample_id": request.sample_id, "filename": request.filename}
+
+    def result_button(self, query, action, lang, expanded, request_id):
+        message = query.get("message") or {}
+        chat_id = (message.get("chat") or {}).get("id")
+        request = self.owned(query, request_id)
+        if not request:
+            with self.db() as db:
+                own = db.get(TelegramUser, query["from"]["id"]).language
+            self.api.call(
+                "answerCallbackQuery",
+                callback_query_id=query["id"],
+                text=Translator(own).t("This report is no longer available. Please send the file again."),
+            )
+            return
+        if action == "pdf":
+            self.send_pdf(query, chat_id, message.get("message_id"), request_id, request, lang)
+            return
+        self.api.call("answerCallbackQuery", callback_query_id=query["id"])
+        expanded = {"more": True, "hide": False}.get(action, expanded)
+        try:
+            self.api.call(
+                "editMessageText",
+                chat_id=chat_id,
+                message_id=message.get("message_id"),
+                text=self.result_text(request_id, lang, expanded),
+                parse_mode="HTML",
+                reply_markup=result_buttons(request_id, lang, expanded),
+            )
+        except TelegramError as exc:
+            if "not modified" not in str(exc):
+                raise
+
+    def send_pdf(self, query, chat_id, message_id, request_id, request, lang):
+        """Build the PDF report in this language and send it under the answer."""
+        t = Translator(lang)
+        if (request_id, lang) in self.pdfs:  # already sent (or a second tap while it was made)
+            self.api.call("answerCallbackQuery", callback_query_id=query["id"])
+            return
+        self.pdfs.add((request_id, lang))
+        self.api.call("answerCallbackQuery", callback_query_id=query["id"], text=t.t("Preparing the PDF…"))
+        filename = request["filename"]
+        try:
+            self.api.call("sendChatAction", chat_id=chat_id, action="upload_document")
+            pdf = core.report_pdf(self.db, request["sample_id"], lang, filename)
             with open(pdf, "rb") as stream:
                 self.api.call(
                     "sendDocument",
@@ -132,10 +262,119 @@ class Bot:
                         "document": (f"{Path(filename).stem[:60]}-DroidLens.pdf", stream, "application/pdf")
                     },
                     chat_id=str(chat_id),
-                    caption=Translator(lang).t("Full report (for specialists)"),
+                    reply_to_message_id=str(message_id or ""),
+                    caption=t.t("Full report (for specialists)"),
                 )
-        except Exception:  # the chat answer is already sent; a report problem must not hide it
+        except Exception:
             logger.exception("telegram_report_failed")
+            self.pdfs.discard((request_id, lang))
+            self.say(chat_id, "The PDF could not be created. Please try again later.", lang)
+
+    def card_button(self, query, action, request_id):
+        """Cancel a running check (asks once more before stopping it)."""
+        message = query.get("message") or {}
+        chat_id = (message.get("chat") or {}).get("id")
+        request = self.owned(query, request_id)
+        self.api.call("answerCallbackQuery", callback_query_id=query["id"])
+        if not request or request["status"] != "waiting":
+            return
+        if action == "yes":
+            with self.db() as db:
+                row = db.get(TelegramRequest, request_id)
+                core.cancel(db, row)
+                lang = db.get(TelegramUser, row.telegram_id).language
+            self.cards.pop(request_id, None)
+            self.confirming.discard(request_id)
+            text = Translator(lang).t("Check of <b>{name}</b> was cancelled.")
+            self.api.call(
+                "editMessageText",
+                chat_id=chat_id,
+                message_id=message.get("message_id"),
+                text="✖ " + text.replace("{name}", html.escape(request["filename"])),
+                parse_mode="HTML",
+            )
+            return
+        if action == "ask":
+            self.confirming.add(request_id)
+        else:
+            self.confirming.discard(request_id)
+        self.refresh(request_id)
+
+    # --- live progress ---------------------------------------------------------------------
+
+    def card_text(self, filename, info, lang, started):
+        """⏳ name / bar and percent / step / detail / elapsed time."""
+        t = Translator(lang)
+        filled = max(0, min(10, round(info["percent"] / 10)))
+        lines = [
+            f"⏳ <b>{html.escape(filename)}</b>",
+            "",
+            f"<code>{'▰' * filled}{'▱' * (10 - filled)}</code>  <b>{info['percent']}%</b>",
+            f"<b>{html.escape(t.t(info['phase']))}</b>",
+        ]
+        detail = info.get("detail") or ""
+        counted = re.match(r"^(\d+) of (\d+) checks processed$", detail)
+        if counted:
+            detail = t.t("{n} of {m} checks processed").replace("{n}", counted[1]).replace("{m}", counted[2])
+        elif info.get("ahead"):
+            detail = t.t("Files ahead of yours: {n}.").replace("{n}", str(info["ahead"]))
+        else:
+            detail = t.t(detail)
+        if detail:
+            lines.append(html.escape(detail))
+        minutes = int((now() - core.aware(started)).total_seconds() // 60)
+        lines += [
+            "",
+            "⏱ "
+            + t.t("{n} min").replace("{n}", str(minutes))
+            + " · "
+            + html.escape(t.t("I will send the result here when it is ready.")),
+        ]
+        return "\n".join(lines)
+
+    def refresh(self, request_id, fresh=False):
+        """Show the current progress in the file's progress message: edit it, or send it anew."""
+        with self.db() as db:
+            request = db.get(TelegramRequest, request_id)
+            info = core.progress(db, db.get(Sample, request.sample_id))
+            lang = db.get(TelegramUser, request.telegram_id).language
+            chat_id, filename, card, started = (
+                request.chat_id,
+                request.filename,
+                request.card_message_id,
+                request.created_at,
+            )
+        text = self.card_text(filename, info, lang, started)
+        confirming = request_id in self.confirming
+        buttons = card_buttons(request_id, lang, confirming)
+        shown = text + ("?" if confirming else "")
+        if card and not fresh:
+            if self.cards.get(request_id) == shown:
+                return
+            try:
+                self.api.call(
+                    "editMessageText",
+                    chat_id=chat_id,
+                    message_id=card,
+                    text=text,
+                    parse_mode="HTML",
+                    reply_markup=buttons,
+                )
+                self.cards[request_id] = shown
+                return
+            except TelegramError as exc:
+                if "not modified" in str(exc):
+                    self.cards[request_id] = shown
+                    return
+                logger.warning("telegram_progress_edit_failed")  # deleted by the user: send a new one
+        if fresh:
+            self.drop(chat_id, card)
+        message = self.api.call(
+            "sendMessage", chat_id=chat_id, text=text, parse_mode="HTML", reply_markup=buttons
+        )
+        self.cards[request_id] = shown
+        with self.db() as db:
+            db.get(TelegramRequest, request_id).card_message_id = (message or {}).get("message_id")
 
     # --- receiving -------------------------------------------------------------------------
 
@@ -163,26 +402,44 @@ class Bot:
         elif text.startswith("/"):
             self.command(chat_id, sender["id"], text, lang)
         elif message.get("document"):
-            self.document(chat_id, sender["id"], message["document"], lang)
+            try:
+                self.document(chat_id, sender["id"], message["document"], lang)
+            except Exception:
+                logger.exception("telegram_intake_failed")
+                self.say(
+                    chat_id, "I could not confirm the check. Use /status before resending the file.", lang
+                )
         else:
             self.help(chat_id, lang)
 
     def button(self, query):
-        """A tap on a language button: change the language and rewrite that same message."""
+        """A tap on an inline button: a language, or the PDF report of an answer."""
         sender = query.get("from") or {}
         data = query.get("data") or ""
         message = query.get("message") or {}
         chat_id = (message.get("chat") or {}).get("id")
-        if not sender.get("id") or not chat_id or not data.startswith("lang:"):
+        if not sender.get("id") or not chat_id or not data.startswith(("lang:", "pdf:", "r:", "c:")):
             return
         with self.db() as db:
             row = core.account(db, sender["id"], sender.get("language_code"))
             if core.blocked(row) or core.note_message(db, row):
                 return
-            choice = data[5:]
+            choice = data[5:] if data.startswith("lang:") else None
             if choice in {"uz", "ru", "en"}:
                 row.language = choice
             lang = row.language
+        if data.startswith("pdf:"):  # answers sent before the details and language buttons
+            data = f"r:pdf:{lang}:0:{data[4:]}"
+        if data.startswith("r:"):
+            parts = data.split(":", 4)
+            if len(parts) == 5 and parts[1] in {"more", "hide", "pdf", "lang"} and parts[2] in SHORT:
+                self.result_button(query, parts[1], parts[2], parts[3] == "1", parts[4])
+            return
+        if data.startswith("c:"):
+            parts = data.split(":", 2)
+            if len(parts) == 3 and parts[1] in {"ask", "yes", "no"}:
+                self.card_button(query, parts[1], parts[2])
+            return
         self.api.call(
             "answerCallbackQuery", callback_query_id=query["id"], text="✓" if choice != "menu" else ""
         )
@@ -202,7 +459,12 @@ class Bot:
     def command(self, chat_id, telegram_id, text, lang):
         name, _, argument = text[1:].partition(" ")
         name = name.split("@")[0].lower()
-        if name in {"uz", "ru", "en"}:  # still accepted as a shortcut
+        if name == "status":
+            if chat_id != telegram_id:
+                self.say(chat_id, "Please use /status in a private chat with me.", lang)
+                return
+            self.status(chat_id, telegram_id, lang)
+        elif name in {"uz", "ru", "en"}:  # still accepted as a shortcut
             with self.db() as db:
                 db.get(TelegramUser, telegram_id).language = name
             self.help(chat_id, name)
@@ -218,6 +480,64 @@ class Bot:
             self.say(chat_id, "Done.", lang)
         else:
             self.help(chat_id, lang)
+
+    def status(self, chat_id, telegram_id, lang):
+        """Not needed while the progress message updates itself; moves it to the bottom of the chat."""
+        request_id = None
+        with self.db() as db:
+            request = db.scalar(
+                select(TelegramRequest)
+                .where(
+                    TelegramRequest.telegram_id == telegram_id,
+                    TelegramRequest.chat_id == chat_id,
+                    TelegramRequest.status.in_(["waiting", "sending"]),
+                )
+                .order_by(TelegramRequest.created_at.desc())
+                .limit(1)
+            )
+            item = request or core.last_submission(db, telegram_id)
+            if not item:
+                result = "none"
+            else:
+                sample_id, filename = item.sample_id, item.filename
+                result = core.state(db, db.get(Sample, sample_id), since=item.created_at)
+                if result != "failed" and not request:
+                    # A website upload, or an interrupted one: give it a delivery address.
+                    request = db.scalar(
+                        select(TelegramRequest).where(
+                            TelegramRequest.telegram_id == telegram_id, TelegramRequest.sample_id == sample_id
+                        )
+                    )
+                    if not request:
+                        request = TelegramRequest(
+                            telegram_id=telegram_id, chat_id=chat_id, sample_id=sample_id, filename=filename
+                        )
+                        db.add(request)
+                        db.flush()
+                    request.chat_id = chat_id
+                    if result == "ready":
+                        request.status, request.answered_at = "answered", now()
+                    else:
+                        request.status = "waiting"
+                    answered = result == "ready"
+                else:
+                    answered = False
+                request_id = request.id if request else None
+        if result == "none":
+            self.say(chat_id, "No check found. Please send an APK.", lang)
+        elif result == "failed":
+            self.say(
+                chat_id,
+                "Sorry, the check of <b>{name}</b> could not be completed. Please send the file again later.",
+                lang,
+                name=filename,
+            )
+        elif answered:
+            self.send_result(chat_id, request_id, sample_id, lang, filename)
+        elif result == "ready":
+            self.say(chat_id, "Preparing report", lang)
+        else:
+            self.refresh(request_id, fresh=True)
 
     def document(self, chat_id, telegram_id, document, lang):
         config = settings()
@@ -236,11 +556,16 @@ class Bot:
                 n=config.telegram_max_file_mb,
             )
             return
+        # This message becomes the file's progress message, or is removed if no check starts.
+        card = (
+            self.say(chat_id, "📥 " + Translator(lang).t("Downloading your file from Telegram…"), lang) or {}
+        ).get("message_id")
+        handed = False
         root = config.storage_root
         root.mkdir(parents=True, exist_ok=True, mode=0o700)
-        fd, temp = tempfile.mkstemp(prefix="telegram-", dir=root)
+        fd, temp_name = tempfile.mkstemp(prefix="telegram-", dir=root)
         os.close(fd)
-        temp = Path(temp)
+        temp = Path(temp_name)
         try:
             info = self.api.call("getFile", file_id=document["file_id"])
             self.api.call("sendChatAction", chat_id=chat_id, action="typing")
@@ -249,30 +574,40 @@ class Bot:
             with self.db() as db:
                 cached = core.ready_sample(db, digest)
                 if cached:
-                    db.add(
-                        TelegramRequest(
-                            telegram_id=telegram_id,
-                            chat_id=chat_id,
-                            sample_id=cached.id,
-                            filename=filename,
-                            status="answered",
-                            cached=True,
-                            answered_at=now(),
-                        )
+                    request = TelegramRequest(
+                        telegram_id=telegram_id,
+                        chat_id=chat_id,
+                        sample_id=cached.id,
+                        filename=filename,
+                        status="answered",
+                        cached=True,
+                        answered_at=now(),
                     )
-                    cached_id = cached.id
+                    db.add(request)
+                    db.flush()
+                    cached_id, request_id = cached.id, request.id
                 else:
                     row = db.get(TelegramUser, telegram_id)
                     reason = core.refusal(db, row)
                     busy = core.busy(db)
                     cached_id = None
             if cached_id:
-                self.say(chat_id, "This file was already checked. Here is the result.", lang)
-                self.send_result(chat_id, cached_id, lang, filename)
+                self.drop(chat_id, card)
+                handed = True
+                self.send_result(
+                    chat_id,
+                    request_id,
+                    cached_id,
+                    lang,
+                    filename,
+                    note="This file was already checked. Here is the result.",
+                )
                 return
             if reason:
                 with self.db() as db:
                     paused = core.note_refused(db, db.get(TelegramUser, telegram_id))
+                self.drop(chat_id, card)
+                handed = True
                 if paused:
                     self.paused(
                         chat_id, "Too many files sent while waiting. You are paused for {time}.", paused, lang
@@ -281,16 +616,23 @@ class Bot:
                     self.say(chat_id, reason, lang, n=config.telegram_daily_limit)
                 return
             if busy:
+                self.drop(chat_id, card)
+                handed = True
                 self.say(chat_id, "The service is busy right now. Please try again in a few minutes.", lang)
                 return
-            self.check(chat_id, telegram_id, temp, filename, lang)
+            handed = self.check(chat_id, telegram_id, temp, filename, lang, card)
         except TelegramError as exc:
             logger.warning("telegram_download_failed: %s", exc)
+            self.drop(chat_id, card)
+            handed = True
             self.say(chat_id, "I could not download this file from Telegram. Please send it again.", lang)
         finally:
             temp.unlink(missing_ok=True)
+            if not handed:
+                self.drop(chat_id, card)
 
-    def check(self, chat_id, telegram_id, temp, filename, lang):
+    def check(self, chat_id, telegram_id, temp, filename, lang, card=None):
+        """Start the check; the download message becomes its progress message. True if started."""
         from services.analysis.storage import store_file
         from services.analysis.submit import register_upload
         from services.worker import tasks
@@ -298,29 +640,27 @@ class Bot:
         try:
             values = store_file(temp, filename)
         except HTTPException:
+            self.drop(chat_id, card)
             self.reject(chat_id, telegram_id, lang, "This file is not an Android app, so I cannot check it.")
-            return
+            return True
         with self.db() as db:
             row = db.get(TelegramUser, telegram_id)
-            sample, run, _ = register_upload(db, core.workspace(db).id, row.user_id, values)
-            db.add(
-                TelegramRequest(
-                    telegram_id=telegram_id, chat_id=chat_id, sample_id=sample.id, filename=filename
-                )
+            sample, run, _ = register_upload(db, core.workspace(db).id, row.user_id, values, lang)
+            request = TelegramRequest(
+                telegram_id=telegram_id,
+                chat_id=chat_id,
+                sample_id=sample.id,
+                filename=filename,
+                card_message_id=card,
             )
+            db.add(request)
             db.flush()
-            ahead = core.queue_position(db) - 1
             run_id, queued = run.id, run.status == "queued"
+            request_id = request.id
         if queued:
             tasks.dispatch(run_id)
-        self.say(
-            chat_id,
-            "File received: <b>{name}</b>. I am checking it now; this usually takes 5–10 minutes. I will send the result here.",
-            lang,
-            name=filename,
-        )
-        if ahead > 0:
-            self.say(chat_id, "Files ahead of yours: {n}.", lang, n=ahead)
+        self.refresh(request_id)
+        return True
 
     def reject(self, chat_id, telegram_id, lang, text):
         with self.db() as db:
@@ -337,23 +677,27 @@ class Bot:
     # --- answering -------------------------------------------------------------------------
 
     def deliver(self):
-        """Answer every waiting request whose check is ready."""
+        """Update every progress message; answer each request whose check is ready."""
         with self.db() as db:
             waiting = [
-                (r.id, r.chat_id, r.sample_id, r.filename, r.created_at, r.telegram_id)
+                (r.id, r.chat_id, r.sample_id, r.filename, r.created_at, r.telegram_id, r.card_message_id)
                 for r in db.scalars(select(TelegramRequest).where(TelegramRequest.status == "waiting"))
             ]
-        for request_id, chat_id, sample_id, filename, created_at, telegram_id in waiting:
+        for request_id, chat_id, sample_id, filename, created_at, telegram_id, card in waiting:
             with self.db() as db:
                 result = core.state(db, db.get(Sample, sample_id), since=created_at)
                 lang = db.get(TelegramUser, telegram_id).language
             if result == "pending":
+                try:
+                    self.refresh(request_id)
+                except TelegramError:
+                    logger.warning("telegram_progress_failed")
                 continue
             with self.db() as db:
                 db.get(TelegramRequest, request_id).status = "sending"
             try:
                 if result == "ready":
-                    self.send_result(chat_id, sample_id, lang, filename)
+                    self.send_result(chat_id, request_id, sample_id, lang, filename)
                 else:
                     self.say(
                         chat_id,
@@ -377,10 +721,16 @@ class Bot:
                     )
                 except TelegramError:
                     pass
+            if status != "waiting":
+                # The answer is a new message (so the user is notified); the progress one goes away.
+                self.drop(chat_id, card)
+                self.cards.pop(request_id, None)
             with self.db() as db:
                 row = db.get(TelegramRequest, request_id)
                 row.status = status
                 row.answered_at = now() if status != "waiting" else None
+                if status != "waiting":
+                    row.card_message_id = None
 
 
 def main():
@@ -425,7 +775,7 @@ def main():
                     bot.button(update["callback_query"])
             except Exception:
                 logger.exception("telegram_update_failed")
-        if time.monotonic() - last_delivery > 10:
+        if time.monotonic() - last_delivery > 5:
             last_delivery = time.monotonic()
             try:
                 bot.deliver()

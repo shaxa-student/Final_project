@@ -123,3 +123,21 @@ def scan(path: Path) -> dict:
         ]
         + warnings,
     }
+
+
+def rescan_without_padding(first: dict, view: Path) -> dict:
+    """Preserve all positive evidence and limits across both archive views."""
+    try:
+        second = scan(view)
+    except (Unavailable, OSError, RuntimeError, ValueError):
+        return {**first, "padding_rescan": False}
+    merged = {
+        key: list(dict.fromkeys(first[key] + second[key]))
+        for key in ("detections", "limits_hit", "uninspected", "coverage_warnings", "limitations")
+    }
+    return {
+        **first,
+        **merged,
+        "status": "detected" if merged["detections"] else "incomplete",
+        "padding_rescan": True,
+    }

@@ -1,6 +1,26 @@
 """Stable citation records for persisted provider and sandbox observations."""
 
-from apps.api.aegis.models import Observation, SandboxTask
+from sqlalchemy import and_, or_, select
+
+from apps.api.aegis.models import Analysis, Observation, SandboxTask
+
+
+def belongs_to_run(model, payload, run):
+    """Prefer explicit analysis IDs. Match legacy records by the time between analyses."""
+    bound = payload["analysis_id"].as_string()
+    newer = (
+        select(Analysis.id)
+        .where(
+            Analysis.sample_id == run.sample_id,
+            Analysis.created_at > run.created_at,
+            Analysis.created_at <= model.created_at,
+        )
+        .exists()
+    )
+    return and_(
+        model.sample_id == run.sample_id,
+        or_(bound == run.id, and_(bound.is_(None), model.created_at >= run.created_at, ~newer)),
+    )
 
 
 def external_evidence(row: Observation | SandboxTask) -> dict:

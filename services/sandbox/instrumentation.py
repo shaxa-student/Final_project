@@ -7,6 +7,22 @@ import threading
 import time
 from pathlib import Path
 
+# Only system-advertised MAIN activities in the installed package are eligible.
+# Keep phone launcher behavior unchanged for ordinary apps.
+CATEGORIES = ("LAUNCHER", "INFO", "LEANBACK_LAUNCHER")
+
+
+def launch_app(adb, package):
+    attempts = []
+    for category in CATEGORIES:
+        output = adb(
+            "shell", "monkey", "-p", package, "-c", "android.intent.category." + category, "1", required=False
+        )
+        attempts.append(f"[{category}]\n{output.strip()}")
+        if "No activities found" not in output:
+            break
+    return "\n".join(attempts)
+
 
 def exercise_ui(adb, package, seed):
     """A bounded interaction failure must not abort independent API observation."""
@@ -17,6 +33,7 @@ def exercise_ui(adb, package, seed):
             "monkey",
             "-p",
             package,
+            *(arg for category in CATEGORIES for arg in ("-c", "android.intent.category." + category)),
             "-s",
             str(seed),
             "--throttle",
@@ -102,7 +119,7 @@ def attach_target(device, adb, package, events, warnings):
             )
     # A repeatedly restarted app can still be observed after ordinary launch.
     # Report the missed startup explicitly instead of treating this as full coverage.
-    adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1", required=False)
+    launch_app(adb, package)
     deadline = time.monotonic() + 10
     while time.monotonic() < deadline:
         pids = adb("shell", "pidof", package, required=False).split()

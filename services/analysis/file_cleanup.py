@@ -37,6 +37,11 @@ def _finished(db, sample, moment):
     )
     if run is None or run.status in {"queued", "running"} or not run.finished_at:
         return False
+    # A newer check can finish while an earlier run is still using the APK.
+    if db.scalar(
+        select(Analysis.id).where(Analysis.sample_id == sample.id, Analysis.status.in_(ACTIVE)).limit(1)
+    ):
+        return False
     if _aware(run.finished_at) > moment - QUIET:
         return False
     if db.scalar(

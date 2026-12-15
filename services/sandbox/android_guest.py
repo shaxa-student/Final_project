@@ -58,9 +58,9 @@ def adb(*args, timeout=30, required=True):
 
 
 def launch(package):
-    return adb(
-        "shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1", required=False
-    )
+    from services.sandbox.instrumentation import launch_app
+
+    return launch_app(adb, package)
 
 
 def third_party_packages():
@@ -237,7 +237,7 @@ class Guest:
 def phase_baseline(guest, package):
     from services.sandbox import scenarios
     from services.sandbox.instrumentation import exercise_ui
-    from services.sandbox.observations import coverage
+    from services.sandbox.observations import coverage, process_started
 
     fixture_hashes, pcap = guest.cold_start("baseline")
     package, install = install_sample(package, "APK install failed: ")
@@ -265,6 +265,7 @@ def phase_baseline(guest, package):
         "fixture_hashes": fixture_hashes,
         "install": install,
         "start": start,
+        "process_started": process_started(logs, package),
         "guided": guided,
         "logs": logs,
         "file_changes": files,
@@ -343,13 +344,14 @@ def phase_instrumented(guest, package):
     logs = adb("logcat", "-d", "-v", "threadtime", timeout=30)
     # Relaunch after instrumentation so final process/service status is meaningful.
     adb("shell", "am", "force-stop", package, required=False)
-    launch(package)
+    relaunch = launch(package)
     processes = adb("shell", "ps", "-A")
     services = adb("shell", "dumpsys", "activity", "services", package)
     permissions = adb("shell", "dumpsys", "package", package)
     artifact, dns, connections = capture_summary(pcap, observation_started)
     return {
         "phase": "instrumented",
+        "relaunch": relaunch,
         "package": package,
         "reset_check": True,
         "app_launches": app_launches(logs, uid),
@@ -471,6 +473,7 @@ def run_phases(phases):
 def merge(parts, parallel=False):
     """Combine phase results into the stored runtime record (unchanged schema)."""
     from services.sandbox import scenarios
+    from services.sandbox.observations import launch_ok, process_started
 
     baseline, instrumented = parts.get("baseline"), parts.get("instrumented")
     if not baseline or not instrumented:
@@ -554,7 +557,10 @@ def merge(parts, parallel=False):
             ],
             "final_process_snapshot_phase": "instrumented_post_relaunch",
             "launch": baseline["start"][:2000],
-            "launch_succeeded": "Events injected: 1" in baseline["start"],
+            "launch_succeeded": launch_ok(baseline["start"]) and baseline.get("process_started", True),
+            "baseline_process_started": process_started(baseline["logs"], package),
+            "instrumented_process_started": process_started(instrumented["logs"], package),
+            "post_observation_relaunch": instrumented.get("relaunch", "")[:2000],
             "install": baseline["install"],
         },
         "process_tree": instrumented["process_tree"],

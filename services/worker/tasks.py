@@ -46,8 +46,8 @@ def queue_for(name):
     return "static"
 
 
-def enqueue_analysis(db, sample, requested):
-    run = Analysis(sample_id=sample.id)
+def enqueue_analysis(db, sample, requested, language="en"):
+    run = Analysis(sample_id=sample.id, language=language)
     db.add(run)
     db.flush()
     requested = set(requested) | {
@@ -187,6 +187,21 @@ def evidence(db, run, stage, kind, fact, location=None, index=0):
     return key
 
 
+# Expected, by-design limits of static analysis. They describe how the file was read, not a
+# check that failed, so they are kept as notes and do not mark the stage as limited coverage:
+# Unresolved runtime code remains a gap even if the VM ran successfully.
+EXPECTED_LIMITS = (
+    "Embedded native strings inspected; native code is not decompiled",
+    "Highly compressible padding entries were skipped",
+)
+
+
+def split_notes(warnings):
+    """(real coverage gaps, expected-limit notes)."""
+    notes = [w for w in warnings if w.startswith(EXPECTED_LIMITS)]
+    return [w for w in warnings if w not in notes], notes
+
+
 def analysis_view(path):
     """Path the APK parsers should read, plus the archive repair report for malformed APKs.
 
@@ -283,9 +298,17 @@ def compute(name, path, previous):
     if name == "indicators":
         return {"items": extract_indicators(previous.get("strings", {}).get("items", []))}
     if name == "antivirus":
-        from services.analysis.antivirus import scan
+        from services.analysis.antivirus import rescan_without_padding, scan
 
-        return scan(path)
+        result = scan(path)
+        if apk and result["limits_hit"]:
+            try:
+                view, _ = analysis_view(path)
+            except (OSError, ValueError, RuntimeError, Unavailable):
+                return result
+            if view and Path(view) != Path(path):
+                result = rescan_without_padding(result, Path(view))
+        return result
     if name == "score":
         return score(
             previous.get("metadata", {}),
@@ -360,7 +383,12 @@ def execute_stage(self, stage_id):
                 )
             )
             if name in {"antivirus", "heuristics", "android", "yara"} and result.get("coverage_warnings"):
-                stage.diagnostic = "Limited coverage: " + "; ".join(result["coverage_warnings"])
+                gaps, notes = split_notes(result["coverage_warnings"])
+                if notes:
+                    result = {**result, "coverage_warnings": gaps, "analysis_notes": notes}
+                    stage.output = result
+                if gaps:
+                    stage.diagnostic = "Limited coverage: " + "; ".join(gaps)
             if name == "android":
                 stage.tool_version = version("androguard")
             if name == "antivirus":
@@ -418,8 +446,14 @@ def execute_stage(self, stage_id):
                 else:
                     evidence(db, run, stage, name, result)
                 if name == "score":
-                    sample = db.get(Sample, run.sample_id)
-                    if not sample.human_reviewed:
+                    sample = db.get(Sample, run.sample_id, with_for_update=True)
+                    latest_id = db.scalar(
+                        select(Analysis.id)
+                        .where(Analysis.sample_id == run.sample_id)
+                        .order_by(Analysis.created_at.desc())
+                        .limit(1)
+                    )
+                    if not sample.human_reviewed and latest_id == run.id:
                         sample.score = result["score"]
                         sample.verdict = result["verdict"]
     dispatch(run_id)
@@ -615,7 +649,10 @@ def schedule_automatic_report(run_id, investigation_id=None):
         )
         if db.get(Report, key):
             return
-        db.add(Report(id=key, sample_id=ai.sample_id, analysis_id=run_id))
+        run = db.get(Analysis, run_id)
+        if not run:
+            return
+        db.add(Report(id=key, sample_id=ai.sample_id, analysis_id=run_id, data={"language": run.language}))
     generate_report.delay(key)
 
 
@@ -630,6 +667,8 @@ def schedule_runtime_summary(sample_id, task_id):
     from apps.api.aegis.models import SandboxTask
     from services.analysis.briefing import AUTO_QUESTION
 
+    if not settings().automatic_ai:
+        return
     key = str(uuid5(NAMESPACE_URL, "runtime-summary/" + task_id))
     with session_scope() as db:
         task = db.get(SandboxTask, task_id)
@@ -668,15 +707,30 @@ def apply_runtime_score(db, task):
     runtime = assess_runtime(task.data)
     if not runtime["findings"]:
         return
-    sample = db.get(Sample, task.sample_id)
+    from apps.api.aegis.models import SandboxTask
+    from services.analysis.evidence import belongs_to_run
+
+    sample = db.get(Sample, task.sample_id, with_for_update=True)
     if sample.human_reviewed:
-        return  # an analyst's recorded review is never overwritten by machine scoring
-    stage = db.scalar(
-        select(Stage)
-        .join(Analysis, Analysis.id == Stage.analysis_id)
-        .where(Analysis.sample_id == task.sample_id, Stage.name == "score", Stage.status == "completed")
-        .order_by(Stage.created_at.desc())
+        return
+    run = db.scalar(
+        select(Analysis)
+        .where(Analysis.sample_id == task.sample_id)
+        .order_by(Analysis.created_at.desc())
         .limit(1)
+    )
+    if not run or run.cancelled:
+        return
+    latest_task = db.scalar(
+        select(SandboxTask.id)
+        .where(belongs_to_run(SandboxTask, SandboxTask.data, run))
+        .order_by(SandboxTask.created_at.desc())
+        .limit(1)
+    )
+    if latest_task != task.id:
+        return
+    stage = db.scalar(
+        select(Stage).where(Stage.analysis_id == run.id, Stage.name == "score", Stage.status == "completed")
     )
     static = (stage.output or {}).get("score", 0) if stage else 0
     from services.analysis.extract import machine_verdict

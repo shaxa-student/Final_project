@@ -55,3 +55,11 @@ test('runtime details render file changes and do not label URLs as C2', () => {
   assert.match(html, /http:\/\/192\.0\.2\.1\/x/);
   assert.match(html, /never forwarded/);
 });
+
+test('process starts are specific to each VM phase and absent for legacy data',()=>{
+  const info={...task.data.info,baseline_process_started:false,instrumented_process_started:true};
+  const html=renderToStaticMarkup(<RuntimeDetails task={{...task,data:{...task.data,info}}}/>);
+  assert.match(html,/Baseline run · Process start unconfirmed/);
+  assert.match(html,/Instrumented follow-up · Process observed/);
+  assert.doesNotMatch(renderToStaticMarkup(<RuntimeDetails task={task}/>),/Process start unconfirmed/);
+});

@@ -22,7 +22,7 @@ from apps.api.aegis.models import (
 )
 from packages.shared_schemas.contracts import ReportRequest
 from services.analysis.briefing import briefing
-from services.analysis.evidence import lookup_external
+from services.analysis.evidence import belongs_to_run, lookup_external
 
 
 def row_dict(row):
@@ -42,7 +42,9 @@ def snapshot(db, report):
     narratives = list(
         db.scalars(
             select(Investigation)
-            .where(Investigation.sample_id == sample.id, Investigation.status == "completed")
+            .where(
+                belongs_to_run(Investigation, Investigation.result, run), Investigation.status == "completed"
+            )
             .order_by(Investigation.created_at.desc())
             .limit(20)
         )
@@ -112,7 +114,8 @@ def snapshot(db, report):
         if "intelligence" in sections
         else [],
         "dynamic_analysis": [
-            row_dict(r) for r in db.scalars(select(SandboxTask).where(SandboxTask.sample_id == sample.id))
+            row_dict(r)
+            for r in db.scalars(select(SandboxTask).where(belongs_to_run(SandboxTask, SandboxTask.data, run)))
         ]
         if "dynamic" in sections
         else [],

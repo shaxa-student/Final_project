@@ -6,6 +6,7 @@ from sqlalchemy import select, true
 
 from apps.api.aegis.models import Evidence, Investigation, Report, SandboxTask, Stage
 from services.analysis.assurance import assess
+from services.analysis.evidence import belongs_to_run
 from services.analysis.extract import score
 from services.analysis.runtime_findings import assess_runtime
 
@@ -245,7 +246,7 @@ def briefing(db, sample, run):
     runtime = db.scalar(
         select(SandboxTask)
         .where(SandboxTask.sample_id == sample.id)
-        .where(SandboxTask.created_at >= run.created_at if run else true())
+        .where(belongs_to_run(SandboxTask, SandboxTask.data, run) if run else true())
         .order_by(SandboxTask.created_at.desc())
         .limit(1)
     )

@@ -278,7 +278,7 @@ def facts(android, heuristics, antivirus, runtime, intel, filename, runtime_find
         )
     if (android.get("learned_classifier") or {}).get("detected"):
         add("ai_model", 75, "Our AI model found that the app's code is very similar to known harmful apps.")
-    behaviour = {}
+    behaviour: dict[str, tuple[int, str]] = {}
     for rule in sorted(finding_ids - OWN_SENTENCE - {None}):
         fid, severity, template = BEHAVIOUR.get(rule, GENERAL_BEHAVIOUR)
         behaviour.setdefault(fid, (severity, template))

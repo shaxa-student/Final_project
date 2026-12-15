@@ -31,6 +31,7 @@ from apps.api.aegis.models import (
     Sample,
     SandboxTask,
     Stage,
+    Submission,
     TelegramEvent,
     TelegramRequest,
     TelegramUser,
@@ -38,6 +39,7 @@ from apps.api.aegis.models import (
     Workspace,
     now,
 )
+from services.analysis.evidence import belongs_to_run
 from services.reports.i18n import Translator
 
 WORKSPACE = "Telegram bot"
@@ -226,7 +228,9 @@ def state(db, sample, since=None, moment=None):
     if since and aware(since) < moment - ANSWER_AFTER:
         return "ready"  # answer with what is finished rather than waiting forever
     if db.scalar(
-        select(SandboxTask.id).where(SandboxTask.sample_id == sample.id, SandboxTask.status.in_(ACTIVE))
+        select(SandboxTask.id).where(
+            belongs_to_run(SandboxTask, SandboxTask.data, run), SandboxTask.status.in_(ACTIVE)
+        )
     ):
         return "pending"
     config = settings()
@@ -244,16 +248,74 @@ def state(db, sample, since=None, moment=None):
         # A completed VM run gets its own, final AI summary: wait for it.
         runtime = db.scalar(
             select(SandboxTask)
-            .where(SandboxTask.sample_id == sample.id, SandboxTask.status == "completed")
+            .where(belongs_to_run(SandboxTask, SandboxTask.data, run), SandboxTask.status == "completed")
             .order_by(SandboxTask.created_at.desc())
             .limit(1)
         )
         if runtime and not any((s.result or {}).get("runtime_task_id") == runtime.id for s in summaries):
             return "pending"
     if config.automatic_android_sandbox and config.local_sandbox_url and config.local_sandbox_token:
-        if not db.scalar(select(SandboxTask.id).where(SandboxTask.sample_id == sample.id)):
+        if not db.scalar(select(SandboxTask.id).where(belongs_to_run(SandboxTask, SandboxTask.data, run))):
             return "pending"  # the VM run is created right after the static check
     return "ready"
+
+
+def progress(db, sample):
+    """Percent, step and detail of the newest check, the same steps the website shows.
+
+    Reads only stage names and statuses, never analysis outputs or diagnostics.
+    """
+    from services.analysis.briefing import progress as stage_progress
+
+    run = latest_run(db, sample)
+    if not run or run.status == "queued":
+        ahead = (
+            db.scalar(
+                select(func.count())
+                .select_from(Analysis)
+                .where(Analysis.status.in_(["queued", "running"]), Analysis.created_at < run.created_at)
+            )
+            if run
+            else 0
+        )
+        return {"percent": 0, "phase": "Preparing analysis", "detail": "", "ahead": ahead}
+    if run.status == "running":
+        stages = db.execute(select(Stage.name, Stage.status).where(Stage.analysis_id == run.id)).all()
+        return stage_progress(stages, run, None, None)
+    runtime = db.scalar(
+        select(SandboxTask.status)
+        .where(belongs_to_run(SandboxTask, SandboxTask.data, run))
+        .order_by(SandboxTask.created_at.desc())
+        .limit(1)
+    )
+    if runtime in ACTIVE:
+        return {
+            "percent": 85,
+            "phase": "Android VM analysis",
+            "detail": "Preparing a fresh guest and observing runtime behavior",
+        }
+    if settings().automatic_ai:
+        return {
+            "percent": 92,
+            "phase": "AI analysis",
+            "detail": "Reviewing Android code and preparing your assessment",
+        }
+    return {"percent": 97, "phase": "Preparing report", "detail": ""}
+
+
+def phase(db, sample):
+    """Current step, without reading full analysis outputs or exposing diagnostics."""
+    return progress(db, sample)["phase"]
+
+
+def last_submission(db, telegram_id):
+    return db.scalar(
+        select(Submission)
+        .join(TelegramUser, TelegramUser.user_id == Submission.user_id)
+        .where(TelegramUser.telegram_id == telegram_id)
+        .order_by(Submission.created_at.desc())
+        .limit(1)
+    )
 
 
 def ready_sample(db, digest):
@@ -285,7 +347,7 @@ def explanation(db, sample, run, briefing):
     }
     runtime = db.scalar(
         select(SandboxTask)
-        .where(SandboxTask.sample_id == sample.id, SandboxTask.status == "completed")
+        .where(belongs_to_run(SandboxTask, SandboxTask.data, run), SandboxTask.status == "completed")
         .order_by(SandboxTask.created_at.desc())
         .limit(1)
     )
@@ -350,3 +412,110 @@ def report_pdf(db_factory, sample_id, lang, filename):
         report_id = report.id
     generate(report_id)
     return settings().report_root / report_id / "report.pdf"
+
+
+# --- buttons on the bot's messages ----------------------------------------------------------
+
+# Permissions that matter to an ordinary user (short names), shown in "More details".
+SENSITIVE = [
+    "BIND_ACCESSIBILITY_SERVICE",
+    "BIND_DEVICE_ADMIN",
+    "REQUEST_INSTALL_PACKAGES",
+    "SYSTEM_ALERT_WINDOW",
+    "BIND_NOTIFICATION_LISTENER_SERVICE",
+    "SEND_SMS",
+    "READ_SMS",
+    "RECEIVE_SMS",
+    "READ_CALL_LOG",
+    "CALL_PHONE",
+    "READ_CONTACTS",
+    "RECORD_AUDIO",
+    "CAMERA",
+    "ACCESS_FINE_LOCATION",
+    "ACCESS_BACKGROUND_LOCATION",
+    "READ_PHONE_STATE",
+    "MANAGE_EXTERNAL_STORAGE",
+    "QUERY_ALL_PACKAGES",
+]
+
+
+def cancel(db, request):
+    """Stop the check behind a bot request. A VM run already started finishes on its own."""
+    run = latest_run(db, db.get(Sample, request.sample_id))
+    if run and run.status in {"queued", "running"}:
+        run.cancelled = True
+        run.status = "cancelled"
+        for stage in db.scalars(
+            select(Stage).where(Stage.analysis_id == run.id, Stage.status.in_(["queued", "running"]))
+        ):
+            stage.status = "cancelled"
+    for investigation in db.scalars(
+        select(Investigation).where(
+            Investigation.sample_id == request.sample_id, Investigation.status.in_(["queued", "running"])
+        )
+    ):
+        investigation.cancelled = True
+    request.status = "cancelled"
+    request.answered_at = now()
+
+
+def details_text(db, sample, lang):
+    """The technical summary behind "More details": short lists, no raw diagnostics."""
+    from services.ai.explain import _component_permissions, _permissions
+    from services.analysis.briefing import briefing as build
+
+    run = latest_run(db, sample)
+    b = build(db, sample, run)
+    outputs = {
+        s.name: s.output
+        for s in db.scalars(select(Stage).where(Stage.analysis_id == run.id, Stage.status == "completed"))
+    }
+    t = Translator(lang)
+    android = outputs.get("android") or {}
+    manifest = android.get("manifest") or {}
+    e = html.escape
+    lines = [f"🔍 <b>{e(t.t('Details'))}</b>"]
+    if manifest.get("package"):
+        version = f" · {e(str(manifest['version_name']))}" if manifest.get("version_name") else ""
+        lines.append(f"{e(t.t('Package'))}: <code>{e(manifest['package'])}</code>{version}")
+    lines.append(f"SHA-256: <code>{e(sample.sha256)}</code>")
+    detections = (outputs.get("antivirus") or {}).get("detections") or []
+    names = ", ".join(str(name) for name in detections[:3])  # ClamAV signature names
+    lines.append(f"{e(t.t('Antivirus'))}: " + (f"⚠️ {e(names)}" if names else e(t.t("No signature match"))))
+    known = android.get("known_malware") or {}
+    if known.get("status") in {"found", "not_found"} or known.get("match"):
+        family = f" ({e(known['family'])})" if known.get("family") else ""
+        lines.append(
+            f"{e(t.t('Public malware catalog'))}: "
+            + (f"⚠️ {e(t.t('Listed'))}{family}" if known.get("match") else e(t.t("Not listed")))
+        )
+    learned = android.get("learned_classifier") or {}
+    if learned.get("status") == "completed":
+        lines.append(
+            f"{e(t.t('Code model'))}: "
+            + (f"⚠️ {e(t.t('Flagged'))}" if learned.get("detected") else e(t.t("Not flagged")))
+        )
+    granted = _permissions(android) | _component_permissions(android)
+    sensitive = [p for p in SENSITIVE if p in granted]
+    if sensitive:
+        lines += ["", f"<b>{e(t.t('Sensitive permissions'))}:</b>"]
+        lines += [f"• <code>{e(p)}</code>" for p in sensitive[:8]]
+    patterns = [
+        f.get("title") for f in (outputs.get("heuristics") or {}).get("findings", []) if f.get("title")
+    ]
+    if patterns:
+        lines += ["", f"<b>{e(t.t('Suspicious patterns'))}:</b>"]
+        lines += [f"• {e(t.content(p))}" for p in dict.fromkeys(patterns).keys()][:5]
+    techniques = (b.get("attack") or {}).get("techniques") or []
+    if techniques:
+        lines += ["", "<b>MITRE ATT&amp;CK:</b>"]
+        lines += [f"• {e(x['id'])} {e(x['name'])}" for x in techniques[:5]]
+    intel = b.get("intel") or {}
+    hosts = list(dict.fromkeys(s.get("host") or s.get("value") for s in intel.get("servers") or []))
+    if hosts:
+        more = len(hosts) - 6
+        lines += ["", f"<b>{e(t.t('Network addresses'))}:</b> {intel.get('server_count', len(hosts))}"]
+        lines += [f"• <code>{e(str(h))}</code>" for h in hosts[:6]]
+        if more > 0:
+            lines.append("• " + e(t.t("and {n} more").replace("{n}", str(more))))
+    return "\n".join(lines)

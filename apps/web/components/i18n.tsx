@@ -16,6 +16,8 @@ const KEY = 'droidlens-lang';
 const OLD_KEY = 'izquvar-lang'; // before the rename; read once so the chosen language is kept
 let current: Lang = 'en';
 
+for (const dictionary of Object.values(DICTIONARIES)) Object.setPrototypeOf(dictionary, null);
+
 /** Translate an interface string; falls back to English when no translation exists. */
 export function tr(text: string): string {
   return current === 'en' ? text : DICTIONARIES[current][text] ?? text;
@@ -29,6 +31,7 @@ const TEMPLATES: {re: RegExp; key: string}[] = [
     key: 'Accessibility control combined with {n} device-control capabilities (banking-trojan/RAT pattern)',
   },
   {re: /^App protection\/analysis resistance: (.+)$/, key: 'App protection/analysis resistance: {x}'},
+  {re: /^(\d+) of (\d+) checks processed$/, key: '{n} of {m} checks processed'},
 ];
 
 /** Translate backend analysis text (finding titles, "Evidence type: title" lines); unknown text stays English. */
@@ -38,8 +41,11 @@ export function trContent(text: string): string {
   if (dict[text]) return dict[text];
   for (const t of TEMPLATES) {
     const m = text.match(t.re);
-    if (m && dict[t.key]) return dict[t.key].replace(/\{[nx]\}/, m[1]);
+    // {n}/{x} = first number or text in the English sentence, {m} = second (word order differs by language).
+    if (m && dict[t.key]) return dict[t.key].replace(/\{([nmx])\}/g, (_, k: string) => m[k === 'm' ? 2 : 1] ?? '');
   }
+  const upload = /^Upload failed \(HTTP (\d+)\)\./.exec(text);
+  if (upload) return tr('Upload failed. Please try again.') + ' (HTTP ' + upload[1] + ')';
   const split = text.indexOf(': ');
   if (split > 0) {
     const head = text.slice(0, split);
@@ -110,8 +116,8 @@ export function LanguageProvider({children}: {children: React.ReactNode}) {
   const set = (next: Lang) => {
     chosen = next;
     try {
-      if (next === 'en') localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, next);
+      localStorage.setItem(KEY, next);
+      localStorage.removeItem(OLD_KEY);
     } catch {
       /* storage unavailable: the choice applies to this page view */
     }

@@ -113,6 +113,9 @@ INFO = {
     "install",
     "launch",
     "launch_succeeded",
+    "baseline_process_started",
+    "instrumented_process_started",
+    "post_observation_relaunch",
     "phases",
 }
 SCENARIOS = {
@@ -263,3 +266,13 @@ def test_obfuscated_manifest_package_is_taken_from_androids_installer(monkeypatc
     monkeypatch.setattr(android_guest, "adb", fake_adb)
     assert android_guest.install_sample(None, "x") == ("com.evil.app", "Success")
     assert android_guest.install_sample("com.known", "x") == ("com.known", "Success")
+
+
+def test_instrumented_start_cannot_hide_failed_baseline_launch():
+    data = parts()
+    data["baseline"]["start"] = "[LAUNCHER]\nNo activities found"
+    data["instrumented"]["logs"] = "I ActivityManager: Start proc 1234:org.example.app/u0a123"
+    info = merge(data)["info"]
+    assert not info["launch_succeeded"]
+    assert not info["baseline_process_started"]
+    assert info["instrumented_process_started"]

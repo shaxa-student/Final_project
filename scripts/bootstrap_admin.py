@@ -7,7 +7,7 @@ from apps.api.aegis.db import session_scope
 from apps.api.aegis.models import Membership, User, Workspace
 from packages.shared_schemas.contracts import Credentials
 
-body = Credentials(email=input("Admin email: "), password=getpass.getpass("Password (12+ characters): "))
+body = Credentials(email=input("Admin email: "), password=getpass.getpass("Password (8+ characters): "))
 with session_scope() as db:
     if db.scalar(select(User).where(User.email == body.email)):
         raise SystemExit("Account already exists")

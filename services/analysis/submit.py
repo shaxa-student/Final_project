@@ -6,7 +6,7 @@ from apps.api.aegis.models import Analysis, Sample, Submission
 from packages.shared_schemas.contracts import AnalysisRequest
 
 
-def register_upload(db, workspace_id, user_id, values):
+def register_upload(db, workspace_id, user_id, values, language="en"):
     """values: store_file() result. Returns (sample, run, deduplicated); the caller commits and
     dispatches the run when it is queued."""
     from services.worker import tasks
@@ -30,5 +30,5 @@ def register_upload(db, workspace_id, user_id, values):
         else None
     )
     if not run or run.status not in {"queued", "running"}:
-        run = tasks.enqueue_analysis(db, sample, AnalysisRequest().stages)
+        run = tasks.enqueue_analysis(db, sample, AnalysisRequest().stages, language)
     return sample, run, deduplicated

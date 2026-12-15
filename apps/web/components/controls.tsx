@@ -7,7 +7,7 @@ import {api, type Session} from './api';
 export const reportSections = ['indicators', 'rules', 'intelligence', 'dynamic', 'ai', 'notes'];
 export function ReportOptions({value,onChange}:{value:string[];onChange:(value:string[])=>void}) {
   return <fieldset className="report-options"><legend>{tr("Report sections (identity and coverage are always included)")}</legend>
-    {reportSections.map(section=><label className="checkbox" key={section}><input type="checkbox" checked={value.includes(section)} onChange={e=>onChange(e.target.checked?[...value,section]:value.filter(s=>s!==section))}/>{section}</label>)}
+    {reportSections.map(section=><label className="checkbox" key={section}><input type="checkbox" checked={value.includes(section)} onChange={e=>onChange(e.target.checked?[...value,section]:value.filter(s=>s!==section))}/>{tr(section)}</label>)}
   </fieldset>;
 }
 
@@ -20,9 +20,9 @@ export function ProfilePanel() {
     } catch(e){setError((e as Error).message);}}}>
       <label>{tr("Profile email")}<input key={me.data?.email} name="email" type="email" defaultValue={me.data?.email} required autoComplete="username"/></label>
       <label>{tr("Current password")}<input name="current" type="password" required autoComplete="current-password"/></label>
-      <label>{tr("New password")}<input name="password" type="password" minLength={12} maxLength={256} required autoComplete="new-password"/></label>
+      <label>{tr("New password")}<input name="password" type="password" minLength={8} maxLength={256} required autoComplete="new-password"/></label>
       <button>{tr("Update profile and sign out")}</button>
-    </form>{error&&<p role="alert" className="error">{error}</p>}
+    </form>{error&&<p role="alert" className="error">{tr(error)}</p>}
   </section>;
 }
 

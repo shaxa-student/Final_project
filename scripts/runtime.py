@@ -129,6 +129,9 @@ def main():
     parser.add_argument("action", choices=["up", "down", "restart"])
     args = parser.parse_args()
     names = ["api", "web", "worker", "beat", "bot", "ollama-bridge", "ollama"]
+    if args.action in ["up", "restart"]:
+        # Fail before stopping active services if the database cannot be upgraded.
+        subprocess.run([str(ROOT / ".venv/bin/alembic"), "upgrade", "head"], cwd=ROOT, check=True)
     if args.action in ["down", "restart"]:
         for name in names:
             if args.action == "restart" and name == "ollama":

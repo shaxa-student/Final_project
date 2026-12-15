@@ -2,7 +2,16 @@
 .venv
 .venv-train
 .bootstrap
-.env
+.env*
+**/.env*
+**/*.apk
+**/*.apks
+**/*.apkm
+**/*.xapk
+**/*.tsbuildinfo
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
 **/node_modules
 **/.next
 **/__pycache__

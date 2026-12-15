@@ -1,5 +1,5 @@
 'use client';
-import {tr} from './i18n';
+import {tr, trContent} from './i18n';
 // Readable presentation of isolated Android VM results.
 // Everything shown here is derived from the stored sandbox task; nothing is inferred or scored.
 import {useQuery} from '@tanstack/react-query';
@@ -15,6 +15,8 @@ export type RuntimeSummary = {
   diagnostic: string;
   packageName: string;
   guest: string;
+  baselineStarted?: boolean;
+  instrumentedStarted?: boolean;
   seconds: number | null;
   phases: {name: string; seconds: number}[];
   instrumentation: string;
@@ -73,6 +75,8 @@ export function summarizeRuntime(task: RecordData): RuntimeSummary {
     status: String(task.status || 'unknown'),
     diagnostic: String(task.diagnostic || ''),
     packageName: String(data.package || 'Android package'),
+    baselineStarted: typeof info.baseline_process_started === "boolean" ? info.baseline_process_started : undefined,
+    instrumentedStarted: typeof info.instrumented_process_started === "boolean" ? info.instrumented_process_started : undefined,
     guest: String(info.guest || 'Android VM'),
     seconds: typeof info.duration_seconds === 'number' ? info.duration_seconds : null,
     phases: list(info.phases).map(rec).map(p => ({name: String(p.name || 'phase').replaceAll('_', ' '), seconds: Number(p.duration_seconds || 0)})),
@@ -139,6 +143,15 @@ export function useRuntimeTasks(id: string) {
   return useQuery({queryKey: ['remote', id, 'sandbox/tasks'], queryFn: () => api<RecordData[]>('/samples/' + id + '/sandbox/tasks'), refetchInterval: 4000});
 }
 
+function Starts({s}: {s: RuntimeSummary}) {
+  if (s.baselineStarted === undefined && s.instrumentedStarted === undefined) return null;
+  const label = (started: boolean) => started ? tr("Process observed") : tr("Process start unconfirmed");
+  return <div className="chips">
+    {s.baselineStarted !== undefined && <span className="chip">{tr("Baseline run")} · {label(s.baselineStarted)}</span>}
+    {s.instrumentedStarted !== undefined && <span className="chip">{tr("Instrumented follow-up")} · {label(s.instrumentedStarted)}</span>}
+  </div>;
+}
+
 /** Compact card for the Overview: the most important runtime facts at a glance. */
 export function RuntimeHighlights({id, open}: {id: string; open: () => void}) {
   const q = useRuntimeTasks(id);
@@ -158,18 +171,19 @@ export function RuntimeHighlights({id, open}: {id: string; open: () => void}) {
       {running ? (
         <p role="status" className="runtime-running"><span className="spin-dot" /> {tr("Running in a fresh")} {s.guest} {tr("guest with network disabled. Results appear here automatically.")}</p>
       ) : s.status !== 'completed' ? (
-        <p className="coverage-warning">{tr("Runtime did not complete:")} {s.diagnostic || tr("no diagnostic recorded")}{tr(". This is missing coverage, not a clean result.")}</p>
+        <p className="coverage-warning">{tr("Runtime did not complete:")} {tr("See technical details for the diagnostic.")}{tr(". This is missing coverage, not a clean result.")}</p>
       ) : (
         <>
           <p className="runtime-meta">
-            <strong>{s.packageName}</strong> · {s.guest}{s.seconds !== null && <> · {s.seconds} {tr("s observed")}</>} {tr("· instrumentation")} {s.instrumentation}
+            <strong>{s.packageName}</strong> · {s.guest}{s.seconds !== null && <> · {s.seconds} {tr("s observed")}</>} {tr("· instrumentation")} {tr(s.instrumentation)}
           </p>
+          <Starts s={s} />
+          {s.warnings.length > 0 && <div className="coverage-warning"><strong>{tr("Coverage gaps:")}</strong><ul>{s.warnings.map(w=><li key={w}>{trContent(w)}</li>)}</ul></div>}
           <Signals s={s} />
           <div className="runtime-footer">
             <div className="chips">{s.containment.map(c => <span key={c} className="chip"><Lock size={11} />{tr(c)}</span>)}</div>
             <button className="link" onClick={open}>{tr("Full runtime evidence ›")}</button>
           </div>
-          {s.warnings.length > 0 && <p className="coverage-warning">{tr("Runtime coverage limits:")} {s.warnings.join(' · ')}</p>}
         </>
       )}
     </section>
@@ -196,8 +210,9 @@ export function RuntimeDetails({task}: {task: RecordData}) {
             </ol>
           )}
           <div className="chips">{s.containment.map(c => <span key={c} className="chip"><Lock size={11} />{tr(c)}</span>)}</div>
+          <Starts s={s} />
+          {s.warnings.length > 0 && <div className="coverage-warning"><strong>{tr("Coverage gaps:")}</strong><ul>{s.warnings.map(w=><li key={w}>{trContent(w)}</li>)}</ul></div>}
           <Signals s={s} />
-          {s.warnings.map((w, i) => <p className="coverage-warning" key={i}>{w}</p>)}
 
           {s.payloads.length > 0 && (
             <section className="runtime-block">
@@ -256,7 +271,7 @@ export function RuntimeDetails({task}: {task: RecordData}) {
           </section>
           <details className="runtime-block">
             <summary>{tr("Limitations of this run (")}{s.limitations.length})</summary>
-            <ul className="plain-list">{s.limitations.map((l, i) => <li key={i}>{l}</li>)}</ul>
+            <ul className="plain-list">{s.limitations.map((l, i) => <li key={i}>{trContent(l)}</li>)}</ul>
           </details>
           <details className="runtime-block">
             <summary>{tr("Android log timeline (")}{list(data.events).length} {tr("events)")}</summary>

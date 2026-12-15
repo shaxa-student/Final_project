@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {upload} from '../components/api';
+import {requestError,RequestError,upload} from '../components/api';
 
 class FakeXHR {
  static latest:FakeXHR;
@@ -23,4 +23,15 @@ test('upload errors settle the promise even when the proxy returns plain text',a
   FakeXHR.latest.status=200;FakeXHR.latest.responseText='{}';FakeXHR.latest.onload?.();
   await assert.rejects(malformed,/incomplete/);
  }finally{globalThis.XMLHttpRequest=previous;}
+});
+
+test('request errors preserve status and hide raw server responses',()=>{
+ const auth=requestError(401,'Login required');
+ assert.ok(auth instanceof RequestError);
+ assert.equal(auth.status,401);
+ assert.equal(auth.message,'Login required');
+ assert.equal(requestError(422,[{input:'secret'}]).message,'Check the submitted values and try again.');
+ for(const raw of ['<html>proxy</html>','constructor','__proto__']){
+  assert.equal(requestError(500,raw).message,'Request failed. Please try again.');
+ }
 });

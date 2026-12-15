@@ -23,6 +23,8 @@ class FakeTelegram:
 
     def call(self, method, files=None, **params):
         self.sent.append((method, params))
+        if method == "sendMessage":
+            return {"message_id": len(self.sent)}
         if method == "getFile":
             return {"file_path": params["file_id"]}
         return {}
@@ -74,21 +76,97 @@ def test_file_is_checked_through_the_same_pipeline_and_answered(bot, monkeypatch
     monkeypatch.setattr(settings(), "automatic_ai", False)
     b, api = bot
     b.handle(message(document=apk(api), lang="uz"))
-    assert "Fayl qabul qilindi" in api.texts()[-1]
+    # One message: "downloading", then edited in place into the live progress message.
+    assert len(api.texts()) == 1 and "yuklab olinmoqda" in api.texts()[0]
+    method, params = api.sent[-1]
+    assert method == "editMessageText" and params["message_id"] == 1
+    assert "Tahlilga tayyorlanmoqda" in params["text"] and "0%" in params["text"]
+    assert "/status" not in params["text"]
     with session_scope() as db:
         request = db.query(TelegramRequest).one()
-        assert request.status == "waiting" and not request.cached
-        sample_id = request.sample_id
+        assert request.status == "waiting" and not request.cached and request.card_message_id == 1
+        sample_id, request_id = request.sample_id, request.id
         # The bot's account can never sign in to the website.
         assert db.get(User, db.get(TelegramUser, 1001).user_id).active is False
+    count = len(api.sent)
     b.deliver()
-    assert len(api.texts()) == 1  # still checking: nothing sent yet
+    assert len(api.sent) == count  # nothing changed: no edit
+    with session_scope() as db:
+        run = db.query(Analysis).one()
+        run.status = "running"
+        stage = db.query(Stage).filter(Stage.name == "metadata").one()
+        stage.status = "completed"
+    b.deliver()
+    method, params = api.sent[-1]
+    assert method == "editMessageText" and params["message_id"] == 1
+    assert "8 ta tekshiruvdan 1 tasi bajarildi" in params["text"] and "▰" in params["text"]
     finish_check(sample_id)
     b.deliver()
+    assert len(api.texts()) == 2
     assert "Nima qilish kerak" in api.texts()[-1]  # the plain explanation, in Uzbek
-    assert any(m == "sendDocument" for m, _ in api.sent)  # and the PDF
+    answer = next(p for m, p in reversed(api.sent) if m == "sendMessage")
+    buttons = [b["callback_data"] for row in answer["reply_markup"]["inline_keyboard"] for b in row]
+    assert buttons == [
+        f"r:more:uz:0:{request_id}",
+        f"r:pdf:uz:0:{request_id}",
+        f"r:lang:uz:0:{request_id}",
+        f"r:lang:ru:0:{request_id}",
+        f"r:lang:en:0:{request_id}",
+    ]
+    assert all(len(b.encode()) <= 64 for b in buttons)  # Telegram's limit
+    assert ("deleteMessage", {"chat_id": 1001, "message_id": 1}) in api.sent  # progress removed
+    assert not any(m == "sendDocument" for m, _ in api.sent)  # the PDF only when asked for
     with session_scope() as db:
         assert db.query(TelegramRequest).one().status == "answered"
+    tap = {"id": "q", "data": f"r:pdf:uz:0:{request_id}", "message": {"message_id": 9, "chat": {"id": 1001}}}
+    b.button({**tap, "from": {"id": 2002}})  # someone else's answer: nothing is sent
+    assert not any(m == "sendDocument" for m, _ in api.sent)
+    b.button({**tap, "from": {"id": 1001}})
+    assert api.sent[-1][0] == "sendDocument" and api.sent[-1][1]["reply_to_message_id"] == "9"
+    count = len(api.sent)
+    b.button({**tap, "from": {"id": 1001}})  # a repeated tap does not send it twice
+    assert not any(m == "sendDocument" for m, _ in api.sent[count:])
+    # "More details" expands the same message; the language buttons rewrite it in another language.
+    b.button({**tap, "from": {"id": 1001}, "data": f"r:more:uz:0:{request_id}"})
+    method, params = api.sent[-1]
+    assert method == "editMessageText" and params["message_id"] == 9
+    assert "Tafsilotlar" in params["text"] and "SHA-256" in params["text"]
+    assert params["reply_markup"]["inline_keyboard"][0][0]["callback_data"] == f"r:hide:uz:1:{request_id}"
+    b.button({**tap, "from": {"id": 1001}, "data": f"r:lang:ru:1:{request_id}"})
+    params = api.sent[-1][1]
+    assert "Подробности" in params["text"] and "Что делать" in params["text"]
+    b.button({**tap, "from": {"id": 1001}, "data": f"r:hide:ru:1:{request_id}"})
+    assert "Подробности" not in api.sent[-1][1]["text"]
+    with session_scope() as db:
+        assert db.get(TelegramUser, 1001).language == "uz"  # the user's own setting is unchanged
+
+
+def test_cancel_button_stops_the_check(bot):
+    b, api = bot
+    b.handle(message(document=apk(api)))
+    card = api.sent[-1][1]
+    assert card["reply_markup"]["inline_keyboard"][0][0]["text"] == "✖ Cancel check"
+    with session_scope() as db:
+        request_id = db.query(TelegramRequest).one().id
+    tap = {"id": "q", "from": {"id": 1001}, "message": {"message_id": 1, "chat": {"id": 1001}}}
+    b.button({**tap, "from": {"id": 2002}, "data": "c:yes:" + request_id})  # not theirs
+    with session_scope() as db:
+        assert db.query(TelegramRequest).one().status == "waiting"
+    b.button({**tap, "data": "c:ask:" + request_id})  # asks once more
+    labels = [x["text"] for x in api.sent[-1][1]["reply_markup"]["inline_keyboard"][0]]
+    assert labels == ["✔ Yes, cancel", "↩ Keep checking"]
+    b.button({**tap, "data": "c:no:" + request_id})
+    assert api.sent[-1][1]["reply_markup"]["inline_keyboard"][0][0]["text"] == "✖ Cancel check"
+    b.button({**tap, "data": "c:yes:" + request_id})
+    assert "was cancelled" in api.sent[-1][1]["text"] and "reply_markup" not in api.sent[-1][1]
+    with session_scope() as db:
+        assert db.query(TelegramRequest).one().status == "cancelled"
+        assert db.query(Analysis).one().status == "cancelled"
+    count = len(api.sent)
+    b.deliver()
+    assert len(api.sent) == count  # nothing more about the cancelled file
+    b.handle(message(document=apk(api, name="again.apk")))  # and the next file is accepted
+    assert "Cancel check" in str(api.sent[-1][1].get("reply_markup"))
 
 
 def test_already_checked_file_is_answered_at_once_and_is_free(bot, monkeypatch):
@@ -103,7 +181,7 @@ def test_already_checked_file_is_answered_at_once_and_is_free(bot, monkeypatch):
     b.deliver()
     # Another user sends the same file: instant answer, not counted against any limit.
     b.handle(message(user=2002, document=apk(api, name="photo.jpg.apk")))
-    assert "already checked" in api.texts()[-2]
+    assert "already checked" in api.texts()[-1]
     assert "photo.jpg.apk" in api.texts()[-1]  # each user sees the name they sent
     with session_scope() as db:
         assert db.query(TelegramRequest).filter(TelegramRequest.cached.is_(True)).count() == 1
@@ -255,3 +333,52 @@ def test_files_sent_while_waiting_lead_to_a_block(bot):
             assert core.blocked(db.get(TelegramUser, 1001))
     finally:
         second.unlink(missing_ok=True)
+
+
+def test_status_recovers_interrupted_private_delivery(bot, monkeypatch):
+    from apps.api.aegis.config import settings
+
+    b, api = bot
+    monkeypatch.setattr(settings(), "automatic_ai", False)
+    b.handle(message(document=apk(api, name="my<test>.apk")))
+    with session_scope() as db:
+        req = db.query(TelegramRequest).one()
+        sid = req.sample_id
+        db.delete(req)
+        run = db.query(Analysis).one()
+        run.status = "running"
+        db.query(Stage).filter(Stage.name == "android").one().status = "running"
+    b.handle(message(user=2002, text="/status"))
+    assert "No check found" in api.texts()[-1]
+    b.handle({**message(text="/status"), "chat": {"id": -123}})
+    assert "private chat" in api.texts()[-1]
+    b.handle(message(text="/status"))
+    assert "Inspecting Android code" in api.texts()[-1]
+    assert "my_test_.apk" in api.texts()[-1]
+    first = len(api.sent)
+    b.handle(message(text="/status"))
+    # A second /status moves the progress message down instead of adding another one.
+    assert api.sent[first][0] == "deleteMessage"
+    with session_scope() as db:
+        assert db.query(TelegramRequest).one().chat_id == 1001
+    finish_check(sid)
+    b.deliver()
+    assert "pdf:" in str(api.sent[-2][1].get("reply_markup"))
+    b.handle(message(text="/status"))
+    assert "pdf:" in str(api.sent[-1][1].get("reply_markup"))
+
+
+def test_intake_exception_is_visible_but_does_not_leak_internal_errors(bot, monkeypatch):
+    from services.analysis import submit
+
+    def fail(*args):
+        raise TypeError("internal model mismatch")
+
+    b, api = bot
+    monkeypatch.setattr(submit, "register_upload", fail)
+    b.handle(message(document=apk(api), lang="ru"))
+    assert "Не удалось" in api.texts()[-1]
+    assert "/status" in api.texts()[-1]
+    assert "internal" not in api.texts()[-1]
+    with session_scope() as db:
+        assert db.query(TelegramRequest).count() == 0

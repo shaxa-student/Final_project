@@ -132,7 +132,12 @@ def test_score_uses_run_evidence_not_manual_verdict(client, sample):
     assert data["risk_level"] == "High"
 
 
-def test_automatic_report_scheduled_once(sample, monkeypatch):
+def test_automatic_report_scheduled_once(client, user, monkeypatch):
+    from pathlib import Path
+
+    sample = client.post(
+        "/api/v1/samples/upload?language=uz", content=Path("fixtures/ingestion.apk").read_bytes()
+    ).json()
     from apps.api.aegis.models import Report
     from services.analysis.briefing import automatic_report_id
 
@@ -152,6 +157,7 @@ def test_automatic_report_scheduled_once(sample, monkeypatch):
     assert queued == [automatic_report_id(run_id)]
     with SessionLocal() as db:
         assert db.get(Report, queued[0]).analysis_id == run_id
+        assert db.get(Report, queued[0]).data["language"] == "uz"
 
 
 def test_reupload_rescans_finished_file_but_reuses_active_run(client, sample):
@@ -665,3 +671,39 @@ def test_ai_gate_is_off_by_default(sample, monkeypatch):
         db.commit()
     tasks.investigate.apply(args=["any"], throw=True)
     assert ran == ["any"]
+
+
+def test_late_runtime_cannot_modify_new_analysis_or_mix_reports(sample, user, monkeypatch):
+    from apps.api.aegis.models import Report, Sample, SandboxTask
+    from services.analysis import runtime_findings
+    from services.reports.render import snapshot
+
+    sid, original = sample["sample"]["id"], sample["analysis_id"]
+    monkeypatch.setattr(runtime_findings, "assess_runtime", lambda _: {"score": 90, "findings": [{}]})
+    with SessionLocal() as db:
+        new = Analysis(sample_id=sid, status="completed")
+        db.add(new)
+        db.flush()
+        late = SandboxTask(sample_id=sid, status="failed", data={"analysis_id": original})
+        current = SandboxTask(sample_id=sid, status="failed", data={"analysis_id": new.id})
+        old_ai = Investigation(
+            sample_id=sid,
+            user_id=user["id"],
+            model="test",
+            question="test",
+            status="completed",
+            result={"analysis_id": original},
+        )
+        db.add_all([late, current, old_ai])
+        db.flush()
+        saved = db.get(Sample, sid)
+        before = saved.score
+        tasks.apply_runtime_score(db, late)
+        assert saved.score == before
+        data = snapshot(db, Report(sample_id=sid, analysis_id=new.id, data={"sections": ["dynamic", "ai"]}))
+        assert data["briefing"]["dynamic"]["id"] == current.id
+        assert [r["id"] for r in data["dynamic_analysis"]] == [current.id]
+        assert not data["ai_narratives"]
+        old = snapshot(db, Report(sample_id=sid, analysis_id=original, data={"sections": ["dynamic", "ai"]}))
+        assert old["briefing"]["dynamic"]["id"] == late.id
+        assert [r["id"] for r in old["ai_narratives"]] == [old_ai.id]

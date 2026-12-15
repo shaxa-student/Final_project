@@ -104,6 +104,7 @@ class Submission(Identity, Base):
 
 class Analysis(Identity, Base):
     __tablename__ = "analyses"
+    language: Mapped[str] = mapped_column(String(2), default="en", server_default="en")
     sample_id: Mapped[str] = mapped_column(ForeignKey("samples.id"), index=True)
     status: Mapped[str] = mapped_column(String(30), default="queued", index=True)
     cancelled: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -264,6 +265,8 @@ class TelegramRequest(Identity, Base):
     status: Mapped[str] = mapped_column(String(20), default="waiting", index=True)
     cached: Mapped[bool] = mapped_column(Boolean, default=False)
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # The live progress message that is edited while the file is checked.
+    card_message_id: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
 
 
 class TelegramEvent(Identity, Base):

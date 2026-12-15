@@ -540,3 +540,22 @@ def test_android_resource_heavy_archive_is_accepted_with_bounded_entry_limit(cli
         ).status_code
         == 422
     )
+
+
+def test_password_needs_eight_characters():
+    with TestClient(app) as anon:
+        short = anon.post(
+            "/api/v1/auth/register", json={"email": "short@example.test", "password": "abc1234"}
+        )
+        assert short.status_code == 422
+        assert "abc1234" not in short.text
+        assert short.json()["detail"] == "Use a password with 8 to 256 characters."
+        ok = anon.post("/api/v1/auth/register", json={"email": "eight@example.test", "password": "abcd1234"})
+        assert ok.status_code == 201
+        anon.headers["X-CSRF-Token"] = ok.json()["csrf"]
+        assert (
+            anon.post(
+                "/api/v1/auth/login", json={"email": "eight@example.test", "password": "abcd1234"}
+            ).status_code
+            == 200
+        )

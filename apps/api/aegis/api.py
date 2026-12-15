@@ -12,8 +12,9 @@ from uuid import uuid4
 import httpx
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from sqlalchemy import Text, delete, func, literal_column, or_, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -79,6 +80,18 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-CSRF-Token", "X-Filename", "X-Archive-Password"],
 )
 api = APIRouter(prefix="/api/v1")
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # Never reflect submitted values (including passwords) or validator context.
+    fields = {str(error["loc"][-1]) for error in exc.errors() if error.get("loc")}
+    message = "Check the submitted values and try again."
+    if "email" in fields:
+        message = "Enter a valid email address."
+    elif "password" in fields:
+        message = "Use a password with 8 to 256 characters."
+    return JSONResponse({"detail": message}, status_code=422)
 
 
 @app.middleware("http")
@@ -323,7 +336,12 @@ def pending_limit(db, actor):
 
 
 @api.post("/samples/upload", status_code=202)
-async def upload(request: Request, actor: Actor = Depends(analyst), db: Session = Depends(get_db)):
+async def upload(
+    request: Request,
+    language: Literal["en", "uz", "ru"] = "en",
+    actor: Actor = Depends(analyst),
+    db: Session = Depends(get_db),
+):
     rate_limit(db, "upload:" + actor.workspace_id, 20)
     pending_limit(db, actor)
 
@@ -331,30 +349,21 @@ async def upload(request: Request, actor: Actor = Depends(analyst), db: Session 
         # Lock after streaming: holding a synchronous DB lock across awaits could deadlock uploads.
         db.get(Workspace, actor.workspace_id, with_for_update=True)
         pending_limit(db, actor)
-        existing = db.scalar(
-            select(Sample.id).where(
-                Sample.workspace_id == actor.workspace_id, Sample.sha256 == values["sha256"]
+        # Restoring a purged file consumes space again. A live duplicate costs nothing.
+        used = db.scalar(
+            select(func.coalesce(func.sum(Sample.size), 0)).where(
+                Sample.workspace_id == actor.workspace_id,
+                Sample.file_deleted_at.is_(None),
+                Sample.sha256 != values["sha256"],
             )
-        )
-        used = db.scalar(
-            select(func.coalesce(func.sum(Sample.size), 0)).where(Sample.workspace_id == actor.workspace_id)
-        )
-        if not existing and used + values["size"] > s.workspace_quota_bytes:
-            raise HTTPException(413, "Workspace storage quota exceeded")
-
-    values = await ingest(request, accept)
-    existing = db.scalar(
-        select(Sample.id).where(Sample.workspace_id == actor.workspace_id, Sample.sha256 == values["sha256"])
-    )
-    if not existing:
-        used = db.scalar(
-            select(func.coalesce(func.sum(Sample.size), 0)).where(Sample.workspace_id == actor.workspace_id)
         )
         if used + values["size"] > s.workspace_quota_bytes:
             raise HTTPException(413, "Workspace storage quota exceeded")
+
+    values = await ingest(request, accept)
     from services.analysis.submit import register_upload
 
-    sample, run, deduplicated = register_upload(db, actor.workspace_id, actor.user.id, values)
+    sample, run, deduplicated = register_upload(db, actor.workspace_id, actor.user.id, values, language)
     audit(db, actor, "sample.upload", sample.id)
     db.commit()
     if run.status == "queued":
@@ -436,6 +445,7 @@ def dashboard(actor: Actor = Depends(authenticate), db: Session = Depends(get_db
         "storage_bytes": db.scalar(
             select(func.coalesce(func.sum(Sample.size), 0)).where(
                 Sample.workspace_id == actor.workspace_id,
+                Sample.file_deleted_at.is_(None),
                 Sample.mime == "application/vnd.android.package-archive",
             )
         ),
@@ -551,7 +561,7 @@ def analyze(
     require_file(sample)
     rate_limit(db, "analysis:" + actor.workspace_id, 10)
     pending_limit(db, actor)
-    run = tasks.enqueue_analysis(db, sample, body.stages)
+    run = tasks.enqueue_analysis(db, sample, body.stages, body.language)
     audit(db, actor, "analysis.start", run.id)
     db.commit()
     tasks.dispatch(run.id)
@@ -876,12 +886,20 @@ def report_create(body: ReportRequest, actor: Actor = Depends(analyst), db: Sess
 @api.get("/samples/{sample_id}/reports")
 def report_list(sample_id: str, actor: Actor = Depends(authenticate), db: Session = Depends(get_db)):
     own_sample(db, sample_id, actor)
-    return [
-        {k: v for k, v in row_dict(r).items() if k != "data"}
-        for r in db.scalars(
-            select(Report).where(Report.sample_id == sample_id).order_by(Report.created_at.desc())
+    # Poll metadata without loading every report's full evidence snapshot.
+    query = (
+        select(
+            Report.id,
+            Report.sample_id,
+            Report.analysis_id,
+            Report.status,
+            Report.diagnostic,
+            Report.created_at,
         )
-    ]
+        .where(Report.sample_id == sample_id)
+        .order_by(Report.created_at.desc())
+    )
+    return [dict(row) for row in db.execute(query).mappings()]
 
 
 @api.get("/reports/{report_id}")
@@ -932,8 +950,9 @@ def submit_sandbox(
             client.health()
         finally:
             client.close()
-    except (Unavailable, httpx.HTTPError) as exc:
-        raise HTTPException(503, "Android sandbox unavailable: " + str(exc)[:200]) from None
+    except (Unavailable, httpx.HTTPError):
+        logging.getLogger(__name__).exception("Sandbox unavailable")
+        raise HTTPException(503, "Android sandbox unavailable") from None
     rate_limit(db, "sandbox:" + actor.workspace_id, 2)
     run = latest(db, sample_id)
     r = SandboxTask(sample_id=sample_id, data={"analysis_id": run.id if run else None})
